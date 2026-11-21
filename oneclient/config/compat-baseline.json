@@ -1,0 +1,2458 @@
+{
+	"exploint": {
+		"path:packets/allowdemoscreen": false
+	},
+	"tooltipscroll": {
+		"path:category.tooltipscroll.general/entry.tooltipscroll.invertxscroll": false,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.scrollspeedkeys": 5,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.smoothness": 0.25,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.resetonunlock": true,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.canscroll": true,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.scrollspeed": 10,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.matrix_compatibility": false,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.usewasd": false,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.uselshift": true,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.startontop": false,
+		"path:category.tooltipscroll.general/entry.tooltipscroll.invertyscroll": false
+	},
+	"legacy_skin_layers": {
+		"path:layers/hat": true,
+		"path:rendering/fast_render": true,
+		"path:layers/jacket": true,
+		"path:scaling/body_voxel_width": 1.05,
+		"path:scaling/head_voxel_size": 1.18,
+		"path:skulls/skull_voxel_size": 1.1,
+		"path:scaling/first_person_scaling": 1.1,
+		"path:scaling/base_voxel_size": 1.15,
+		"path:rendering/render_distance": 14,
+		"path:skulls/skulls": true,
+		"path:compatibility/iris_compatibility_mode": false,
+		"path:layers/left_pants_leg": true,
+		"path:layers/left_sleeve": true,
+		"path:compatibility/compatibility_mode": true,
+		"path:layers/right_pants_leg": true,
+		"path:compatibility/sodium_workaround": false,
+		"path:layers/right_sleeve": true,
+		"path:skulls/skull_items": true
+	},
+	"legacy_waveycapes": {
+		"path:movement/gravity": 25,
+		"path:movement/strafe_multiplier": 2,
+		"path:movement/height_multiplier": 6
+	},
+	"itemphysiclite": {
+		"path:itemphysicconfig/toggle_mod": false,
+		"path:itemphysicconfig/falling_rotation_speed": 1.0
+	},
+	"config": {
+		"path:hud/togglesprint/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/daycounterhud/hud.background_rounding": 10,
+		"path:hud/iphud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/packdisplayhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playercounthud/simple_text_hud.order": 0,
+		"path:hud/memoryhud/justification": 1,
+		"path:general/title_screen_button_mode": 1,
+		"path:hypixel-mods/autotip/hidetipmessages": false,
+		"path:hud/fpshud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/fireworks_spark/customcolor": false,
+		"path:api.category/api.badge_options/badgetext": "",
+		"path:hypixel-mods/levelhead/textcolor": {
+			"value": [
+				184, 
+				134, 
+				11, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/inventoryhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/slime/customcolor": false,
+		"path:hud/tab_overlay_hud/shadow": true,
+		"path:hud/playerhud/hud.round_background": false,
+		"path:hud/arrowhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/autogg/onbwp": false,
+		"path:hud/daycounterhud/shadow": true,
+		"path:hud/actionbarhud/hud.hide": false,
+		"path:rendering/particles/drip_water/count": 1,
+		"path:axolotlextras.hacks/axolotlextras.espinvisible": true,
+		"path:hypixel-mods/autoboop/enabled": false,
+		"path:hud/cpshud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.self_unknown": "died",
+		"path:hud/cpshud/rightcps": false,
+		"path:hud/reachhud/shadow": true,
+		"path:hud/iphud/hud.round_background": false,
+		"path:hud/tab_overlay_hud/showfooter": true,
+		"path:hud/memoryhud/hud.background_rounding": 10,
+		"path:hud/arrowhud/hud.background_padding": 0,
+		"path:hud/armorhud/outline": false,
+		"path:hud/resourcecounter/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rpc/showservernamemode": 2,
+		"path:hud/keystrokehud/heldbackgroundcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/hud_link_creation_enabled": true,
+		"path:hud/daycounterhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/tab_overlay_hud/alwaysshowheadlayer": false,
+		"path:hud/mousemovementhud/hud.background_rounding": 10,
+		"path:rendering/particles/flame/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/autogg/onmmc": false,
+		"path:hud/xphud/hud.background_rounding": 10,
+		"path:hud/chathud/anchorpoint": 0,
+		"path:hud/pinghud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/tpshud/scale": 0.74,
+		"path:hud/tpshud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.nametaghealth": true,
+		"path:hud/speedhud/show_brackets": false,
+		"path:hud/packdisplayhud/hud.round_background": false,
+		"path:hud/combohud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.fall": "fall",
+		"path:rendering/motionblur/enabled": false,
+		"path:hypixel-mods/levelhead/levelheadmode": 1,
+		"path:hud/playerhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.custom_tab_footer": true,
+		"path:rendering/particles/mob_spell_ambient/customcolor": false,
+		"path:rendering/particles/splash/showparticle": true,
+		"path:hud/iconhud/outline": false,
+		"path:hud/coordshud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/actionbarhud/scale": 1.0,
+		"path:hud/pinghud/anchorpoint": 0,
+		"path:hud/keystrokehud/scale": 1.0,
+		"path:rendering/particles/cloud/count": 1,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/background": true,
+		"path:rendering/particles/heart/count": 1,
+		"path:hud/togglesprint/sprinttoggled": true,
+		"path:axolotlextras/axolotlextras.reliablestats": true,
+		"path:rendering/particles/largesmoke/count": 1,
+		"path:rendering/particles/slime/showparticle": true,
+		"path:axolotlextras.hacks/axolotlextras.labelsizenametags": 60,
+		"path:rendering/fpslimiter/reducefps": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.column.ws": true,
+		"path:hud/memoryhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/pinghud/scale": 1.0,
+		"path:rendering/particles/suspended/count": 1,
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.golem": "golem moment",
+		"path:axolotlextras.hacks/axolotlextras.labelsizeprojectiles": 100,
+		"path:hud/compasshud/showdegrees": true,
+		"path:hud/tpshud/hud.background_rounding": 10,
+		"path:api.category/detailedlogging": false,
+		"path:rendering/zoom/zoomscrolling": true,
+		"path:hud/tab_overlay_hud/hud.background_rounding": 10,
+		"path:hud/chathud/chathistorylength": 100,
+		"path:rendering/fpslimiter/unfocusedvolumemultiplier": 0.25,
+		"path:hypixel-mods/autogg/printgg": false,
+		"path:hypixel-mods/autogg/printgf": false,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/hud.background_rounding": 10,
+		"path:hud/fpshud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/xphud/hud.background_padding": 0,
+		"path:axolotlextras.hacks/axolotlextras.hackkeynote": true,
+		"path:axolotlextras.hacks/axolotlextras.fireballwarning": true,
+		"path:hud/reachhud/hud.height": 13,
+		"path:rendering/particles/cloud/showparticle": true,
+		"path:rendering/particles/portal/customcolor": false,
+		"path:axolotlextras.hacks/axolotlextras.radarself": true,
+		"path:rendering/particles/spell/customcolor": false,
+		"path:rendering/nametagoptions/useshadows": false,
+		"path:hud/resourcecounter/hud.background_padding": 0,
+		"path:hypixel-mods/autogg/glhfstring": "glhf",
+		"path:axolotlextras/axolotlextras.archbedwars": true,
+		"path:general/debuglogoutput": false,
+		"path:hud/iphud/hud.background_rounding": 10,
+		"path:rendering/particles/slime/count": 1,
+		"path:axolotlextras.hacks/axolotlextras.radarnames": false,
+		"path:axolotlextras/axolotlextras.togglewithouthud": true,
+		"path:axolotlextras.hacks/axolotlextras.radargrid": true,
+		"path:axolotlextras.hacks/axolotlextras.rushteammates": false,
+		"path:axolotlextras.hacks/axolotlextras.fireballsound": true,
+		"path:hud/debugcountershud/debugcounters.ccount": true,
+		"path:hud/coordshud/shadow": true,
+		"path:general/datetime_format": "yyyy/MM/dd HH:mm:ss",
+		"path:hud/chathud/shadow": true,
+		"path:axolotlextras.hacks/axolotlextras.noblindness": true,
+		"path:hud/tab_overlay_hud/hud.round_background": false,
+		"path:hud/cpshud/show_brackets": false,
+		"path:rendering/particles/blockcrack/showparticle": true,
+		"path:rendering/particles/barrier/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/irltimehud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/actionbarhud/anchorpoint": 0,
+		"path:rendering/particles/blockcrack/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/inventoryhud/anchorpoint": 4,
+		"path:hud/bossbarhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/splash/count": 1,
+		"path:hud/playercounthud/anchorpoint": 0,
+		"path:rendering/particles/portal/showparticle": true,
+		"path:axolotlextras.hacks/axolotlextras.radarteammates": true,
+		"path:axolotlextras.hacks/axolotlextras.gengold": false,
+		"path:axolotlextras.hacks/axolotlextras.rushalert": true,
+		"path:hud/compasshud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/togglesprint/hud.background_padding": 0,
+		"path:hud/bossbarhud/scale": 1.0,
+		"path:axolotlextras.hacks/axolotlextras.trailstyle": 0,
+		"path:hud/cpshud/scale": 0.93,
+		"path:hypixel-mods/bedwars/bedwars_resources/outline": false,
+		"path:hud/rescale_grab_corner_color": {
+			"value": [
+				243, 
+				141, 
+				163, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/arrowhud/background": true,
+		"path:api.category/friendrequestsenabled": true,
+		"path:hud/inventoryhud/inventoryhud.item_background_color": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.displayarmor": true,
+		"path:axolotlextras/axolotlextras.nofog": true,
+		"path:rendering/particles/spell/count": 1,
+		"path:hud/debugcountershud/anchorpoint": 0,
+		"path:hud/playercounthud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:api.category/api.account/api.account.settings.retain_usernames": true,
+		"path:rendering/particles/mob_spell_ambient/showparticle": true,
+		"path:rendering/particles/snowballpoof/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/lava/count": 1,
+		"path:hud/reachhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/instant_spell/showparticle": true,
+		"path:hypixel-mods/bedwars/bedwars.overridemessages": true,
+		"path:hud/irltimehud/hud.background_rounding": 10,
+		"path:hud/itemupdatehud/hud.hide_if_empty": true,
+		"path:api.category/api.pluralkit/api.pk_token": "",
+		"path:rendering/particles/townaura/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/togglesprint/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/droplet/count": 1,
+		"path:axolotlextras/axolotlextras.normalmessages": true,
+		"path:hud/playerhud/autohide": false,
+		"path:axolotlextras.hacks/axolotlextras.beddefenseown": false,
+		"path:axolotlextras/axolotlextras.oldthirdperson": false,
+		"path:hypixel-mods/autotip/enabled": false,
+		"path:hypixel-mods/bedwars/bedwars_resources/background": true,
+		"path:axolotlextras.hacks/axolotlextras.obsidianalert": true,
+		"path:hud/actionbarhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/drip_water/showparticle": true,
+		"path:rendering/particles/townaura/showparticle": true,
+		"path:hud/crosshairhud/blockcolor": {
+			"value": [
+				51, 
+				153, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/fpshud/show_brackets": false,
+		"path:hud/upgradedisplay/outline": false,
+		"path:rendering/particles/mobappearance/showparticle": true,
+		"path:hud/togglesprint/scale": 1.0,
+		"path:hud/bossbarhud/anchorpoint": 1,
+		"path:hud/tab_overlay_hud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playerhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/wake/count": 1,
+		"path:hud/playercounthud/hud.background_rounding": 10,
+		"path:hud/reachhud/decimalplaces": 0,
+		"path:hud/upgradedisplay/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iconhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/potionshud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/fpslimiter/hiddenvolumemultiplier": 0.0,
+		"path:hud/irltimehud/scale": 1.0,
+		"path:api.category/api.account/api.account.settings.allow_friends_image_access": true,
+		"path:hud/compasshud/width": 240,
+		"path:rendering/menublur/enabled": false,
+		"path:rendering/flatitems": false,
+		"path:axolotlextras/axolotlextras.chatstats": true,
+		"path:axolotlextras.hacks/axolotlextras.enemyarmor": true,
+		"path:axolotlextras.hacks/axolotlextras.radarshape": 0,
+		"path:hypixel-mods/removelobbyjoinmessages": false,
+		"path:axolotlextras.hacks/axolotlextras.playeresp": true,
+		"path:rendering/particles/snowshovel/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playerhud/scale": 1.0,
+		"path:hud/inventoryhud/outline": false,
+		"path:rendering/particles/drip_lava/count": 1,
+		"path:hud/keystrokehud/hud.background_rounding": 10,
+		"path:hud/cpshud/outline": false,
+		"path:axolotlextras.hacks/axolotlextras.radarrotate": true,
+		"path:rendering/particles/take/customcolor": false,
+		"path:rendering/particles/angry_villager/showparticle": true,
+		"path:hud/memoryhud/graphusedcolor": {
+			"value": [
+				191, 
+				34, 
+				34, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/speedhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/fpshud/hud.background_padding": 0,
+		"path:hud/tab_overlay_hud/showplayerheads": true,
+		"path:rendering/particles/take/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/scrollabletooltips/enabled": false,
+		"path:hud/speedhud/simple_text_hud.order": 0,
+		"path:axolotlextras/axolotlextras.oldblockhitting": false,
+		"path:hud/xphud/outline": false,
+		"path:rendering/particles/flame/customcolor": false,
+		"path:hud/potionshud/scale": 1.1,
+		"path:hud/memoryhud/hud.round_background": false,
+		"path:hud/playerhud/hud.background_padding": 0,
+		"path:rendering/particles/magic_crit/count": 1,
+		"path:hypixel-mods/bedwars/bedwars.hardcorehearts": true,
+		"path:hud/cpshud/shadow": true,
+		"path:hud/coordshud/anchorpoint": 1,
+		"path:hud/chathud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				128
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/explode/count": 1,
+		"path:hud/irltimehud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/angry_villager/count": 1,
+		"path:rendering/particles/note/count": 1,
+		"path:axolotlextras.hacks/axolotlextras.radarborder": true,
+		"path:hud/bossbarhud/hud.hide": false,
+		"path:rendering/particles/cloud/customcolor": false,
+		"path:axolotlextras.hacks/axolotlextras.pearllanding": true,
+		"path:hud/crosshairhud/entitycolor": {
+			"value": [
+				191, 
+				34, 
+				34, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rpc/showactivity": true,
+		"path:rendering/particles/mob_spell_ambient/count": 1,
+		"path:rendering/particles/lava/showparticle": true,
+		"path:rendering/particles/fireworks_spark/count": 1,
+		"path:hud/iconhud/hud.background_padding": 0,
+		"path:hud/mousemovementhud/hud.background_padding": 0,
+		"path:hud/playercounthud/justification": 1,
+		"path:general/screenshotutils/enabled": false,
+		"path:hud/arrowhud/hud.hide_if_empty": true,
+		"path:hud/pinghud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/pinghud/justification": 1,
+		"path:hypixel-mods/cache_mode": 0,
+		"path:hud/itemupdatehud/anchorpoint": 0,
+		"path:rendering/tnttime/decimalplaces": 2,
+		"path:hud/tab_overlay_hud/numericalping": false,
+		"path:hud/combohud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/togglesprint/hud.background_rounding": 10,
+		"path:rendering/particles/explode/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.labelsizebeds": 25,
+		"path:rendering/motionblur/strength": 50.0,
+		"path:hud/tpshud/simple_text_hud.order": 0,
+		"path:rendering/particles/largeexplode/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/heart/showparticle": true,
+		"path:rendering/particles/largesmoke/showparticle": true,
+		"path:rendering/blockoutlines/outlinewidth": 1,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.column_margin": 3,
+		"path:hud/coordshud/background": true,
+		"path:axolotlextras/axolotlextras.quickplayhypixelonly": false,
+		"path:hud/scoreboardhud/toppadding": 0,
+		"path:hud/playercounthud/background": true,
+		"path:hud/itemupdatehud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/menublur/strength": 8,
+		"path:hud/armorhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/inventoryhud/background": true,
+		"path:api.category/api.add_shortcut_buttons": true,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.column.kdr": true,
+		"path:axolotlextras.hacks/axolotlextras.trajectories": true,
+		"path:hud/upgradedisplay/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/mob_spell/count": 1,
+		"path:hud/upgradedisplay/hud.background_rounding": 10,
+		"path:hud/cpshud/anchorpoint": 0,
+		"path:hypixel-mods/bedwars/bedwars.showchattime": true,
+		"path:hud/armorhud/shadow": true,
+		"path:rendering/particles/smoke/customcolor": false,
+		"path:rendering/particles/take/count": 1,
+		"path:hud/speedhud/anchorpoint": 0,
+		"path:hud/resourcecounter/outline": false,
+		"path:hypixel-mods/nickhider/hideownskin": false,
+		"path:axolotlextras.hacks/axolotlextras.radarsize": 96,
+		"path:api.category/api.badge_options/custombadge": false,
+		"path:hud/itemupdatehud/outline": false,
+		"path:rendering/particles/crit/alwayscrit": false,
+		"path:hud/memoryhud/showgraph": true,
+		"path:axolotlextras.hacks/axolotlextras.obsidianwaypoints": true,
+		"path:rendering/customsky": true,
+		"path:hud/inventoryhud/dynamic": false,
+		"path:hud/scoreboardhud/hud.round_background": false,
+		"path:hud/daycounterhud/anchorpoint": 0,
+		"path:rendering/particles/crit/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iphud/outline": false,
+		"path:hud/debugcountershud/outline": false,
+		"path:rendering/particles/enchantmenttable/count": 1,
+		"path:rendering/menublur/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/levelhead/enabled": true,
+		"path:rendering/menublur/fadetime": 1,
+		"path:hud/mousemovementhud/outline": false,
+		"path:hud/compasshud/majorindicator": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/resourcecounter/anchorpoint": 0,
+		"path:rendering/particles/enchantmenttable/showparticle": true,
+		"path:rendering/particles/bubble/count": 1,
+		"path:rendering/particles/portal/count": 1,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/iconcrack/count": 1,
+		"path:rendering/scrollabletooltips/inverse": false,
+		"path:hud/potionshud/hud.background_rounding": 10,
+		"path:hud/xphud/mode": 0,
+		"path:rendering/particles/smoke/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.espstyle": 0,
+		"path:api.category/api.update_notifications": false,
+		"path:axolotlextras.hacks/axolotlextras.radar": true,
+		"path:hud/coordshud/scale": 1.0,
+		"path:hud/inventoryhud/hud.hide": false,
+		"path:hud/pinghud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/crit/customcolor": false,
+		"path:hud/iphud/scale": 1.0,
+		"path:rendering/particles/explode/customcolor": false,
+		"path:rendering/particles/enabled": false,
+		"path:hud/fpshud/outline": false,
+		"path:hud/combohud/hud.height": 13,
+		"path:hud/irltimehud/hud.round_background": false,
+		"path:hud/potionshud/showeffectnames": true,
+		"path:general/screenshotutils/autoexec": 0,
+		"path:axolotlextras.hacks/axolotlextras.radarbedfallback": true,
+		"path:hypixel-mods/autoboop/autoboop.filterlist.mode": 0,
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.combat": "rekt",
+		"path:axolotlextras/axolotlextras.hypixelapikey": "",
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/background": true,
+		"path:hud/tab_overlay_hud/background": true,
+		"path:api.category/api.account/api.account.settings.show_activity": true,
+		"path:hud/compasshud/degreescolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.geniron": false,
+		"path:hud/coordshud/firsttextcolor": {
+			"value": [
+				51, 
+				153, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/cloudheight": 128,
+		"path:rendering/particles/bubble/showparticle": true,
+		"path:axolotlextras.hacks/axolotlextras.radariconsize": 100,
+		"path:rendering/minimalviewbob": true,
+		"path:hypixel-mods/bedwars/bedwars.tabrenderlatencyicon": false,
+		"path:hud/crosshairhud/hud.hide": false,
+		"path:general/auth/auth.showbutton": false,
+		"path:hud/tpshud/justification": 1,
+		"path:axolotlextras.hacks/axolotlextras.invissound": true,
+		"path:hud/scoreboardhud/scorecolor": {
+			"value": [
+				255, 
+				85, 
+				85, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/memoryhud/showtext": false,
+		"path:general/configstyle": 1,
+		"path:hud/coordshud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playercounthud/show_brackets": false,
+		"path:hud/speedhud/outline": false,
+		"path:hud/armorhud/show_max_durability_num": false,
+		"path:hud/packdisplayhud/outline": false,
+		"path:hud/fpshud/hud.height": 13,
+		"path:hud/hotbarhud/anchorpoint": 7,
+		"path:hud/debugcountershud/hud.round_background": false,
+		"path:hud/reachhud/simple_text_hud.order": 0,
+		"path:hypixel-mods/bedwars/bedwars.bedwarslevelheadmode": 13,
+		"path:hud/irltimehud/hud.height": 13,
+		"path:hud/memoryhud/graphfreecolor": {
+			"value": [
+				53, 
+				219, 
+				103, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/blockoutlines/color": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				102
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/keystrokehud/shadow": false,
+		"path:hud/actionbarhud/timeshown": 60,
+		"path:rendering/particles/suspended/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/daycounterhud/hud.background_padding": 0,
+		"path:hud/packdisplayhud/scale": 1.0,
+		"path:api.category/api.badge_options/showbadges": true,
+		"path:hud/iphud/anchorpoint": 0,
+		"path:rendering/particles/magic_crit/showparticle": true,
+		"path:hud/tpshud/outline": false,
+		"path:hud/combohud/show_brackets": false,
+		"path:api.category/api.allow_friends_server_join": false,
+		"path:hud/actionbarhud/customtextcolor": false,
+		"path:hud/debugcountershud/shadow": true,
+		"path:hud/upgradedisplay/axolotlextras.ud.onlybedwars": true,
+		"path:hud/tpshud/hud.background_padding": 0,
+		"path:rendering/particles/mobappearance/count": 1,
+		"path:rendering/particles/lava/customcolor": false,
+		"path:hud/tab_overlay_hud/anchorpoint": 1,
+		"path:hud/fpshud/anchorpoint": 0,
+		"path:hud/tab_overlay_hud/outline": false,
+		"path:hypixel-mods/autogg/onhypixel": false,
+		"path:hud/debugcountershud/background": true,
+		"path:axolotlextras.hacks/axolotlextras.nametagdistance": true,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/hud.background_rounding": 10,
+		"path:hud/cpshud/hud.height": 13,
+		"path:rendering/fpslimiter/restoreonhover": true,
+		"path:hypixel-mods/bedwars/bedwars_resources/scale": 1.0,
+		"path:axolotlextras/axolotlextras.kdrlevelhead": true,
+		"path:rendering/particles/reddust/count": 1,
+		"path:hud/togglesprint/sneaktoggled": false,
+		"path:hud/daycounterhud/hud.height": 13,
+		"path:hud/inventoryhud/inventoryhud.always_show_item_backgrounds": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.background_rounding": 10,
+		"path:rendering/particles/snowshovel/customcolor": false,
+		"path:hud/combohud/anchorpoint": 0,
+		"path:hud/xphud/anchorpoint": 0,
+		"path:axolotlextras.hacks/axolotlextras.espcolor": 0,
+		"path:axolotlextras.hacks/axolotlextras.labelsizewaypoints": 100,
+		"path:rendering/particles/instant_spell/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:general/screenshotutils/screenshot_utils.mode": 0,
+		"path:hypixel-mods/nickhider/hideothernames": false,
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.projectile": "shot",
+		"path:hud/debugcountershud/scale": 1.0,
+		"path:hud/pinghud/simple_text_hud.order": 0,
+		"path:hud/crosshairhud/defaultcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iphud/hud.background_padding": 0,
+		"path:hud/daycounterhud/show_brackets": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/outline": false,
+		"path:hud/tab_overlay_hud/custom_background_color": false,
+		"path:rendering/particles/witch_magic/count": 1,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/keystrokehud/heldoutlinecolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/itemupdatehud/background": true,
+		"path:hud/irltimehud/outline": false,
+		"path:rendering/hitcolor": {
+			"value": [
+				255, 
+				0, 
+				0, 
+				77
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/magic_crit/alwayscrit": false,
+		"path:hud/tpshud/shadow": true,
+		"path:rendering/particles/enchantmenttable/customcolor": false,
+		"path:api.category/api.display_notes": true,
+		"path:hud/resourcecounter/hud.background_rounding": 10,
+		"path:rendering/particles/footstep/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/debugcountershud/hud.hide": false,
+		"path:rendering/particles/crit/showparticle": true,
+		"path:rendering/titles/titles.padding": 4,
+		"path:hud/playerhud/dynamicrotation": true,
+		"path:hypixel-mods/bedwars/bedwars_resources/hud.background_rounding": 10,
+		"path:rendering/particles/mob_spell/customcolor": false,
+		"path:hud/mousemovementhud/scale": 1.0,
+		"path:rendering/particles/mobappearance/customcolor": false,
+		"path:rendering/particles/angry_villager/customcolor": false,
+		"path:rendering/particles/footstep/customcolor": false,
+		"path:rendering/particles/witch_magic/customcolor": false,
+		"path:hud/armorhud/armorhud.custom_durability_num_color": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.padding": 3,
+		"path:rendering/fpslimiter/rungconunfocus": false,
+		"path:hud/itemupdatehud/hud.background_rounding": 10,
+		"path:rendering/particles/happy_villager/showparticle": true,
+		"path:hud/enabled": true,
+		"path:hud/reachhud/outline": false,
+		"path:hud/mousemovementhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/splash/customcolor": false,
+		"path:hud/packdisplayhud/hud.background_padding": 0,
+		"path:hypixel-mods/nickhider/hiddennameself": "You",
+		"path:rendering/beams/showbeaconbeams": true,
+		"path:rendering/particles/barrier/showparticle": true,
+		"path:axolotlextras.hacks/axolotlextras.nametags": true,
+		"path:rendering/particles/note/showparticle": true,
+		"path:hud/keystrokehud/background": true,
+		"path:hud/coordshud/hud.round_background": false,
+		"path:rendering/particles/cloud/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/levelhead/background": false,
+		"path:hud/speedhud/simple_text_hud.separator": " ",
+		"path:rendering/particles/blockdust/showparticle": true,
+		"path:hud/upgradedisplay/shadow": true,
+		"path:rendering/particles/hugeexplosion/count": 1,
+		"path:rendering/particles/iconcrack/customcolor": false,
+		"path:hud/arrowhud/shadow": true,
+		"path:hud/potionshud/mode": 2,
+		"path:hud/scoreboardhud/hud.background_rounding": 10,
+		"path:hud/itemupdatehud/itemupdatehud.bracket_color": {
+			"value": [
+				50, 
+				50, 
+				50, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/debugcountershud/hud.background_padding": 0,
+		"path:hud/compasshud/minorindicator": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				204
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/pinghud/background": true,
+		"path:hud/playercounthud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/potionshud/cardinalorder": 0,
+		"path:axolotlextras.hacks/axolotlextras.trajectorythrown": true,
+		"path:hud/iconhud/anchorpoint": 0,
+		"path:hypixel-mods/skyblock/rotationlocked": false,
+		"path:hud/arrowhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/motionblur/inguis": false,
+		"path:hud/inventoryhud/inventoryhud.item_background": true,
+		"path:axolotlextras.hacks/axolotlextras.espteammates": true,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.row_margin": 1,
+		"path:axolotlextras.hacks/axolotlextras.obsidiansound": true,
+		"path:hud/itemupdatehud/shadow": true,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/resourcecounter/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/arrowhud/hud.round_background": false,
+		"path:rendering/particles/drip_water/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playerhud/background": true,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/bedwars_teamupgrades.renderwhenrelevant": true,
+		"path:axolotlextras.hacks/axolotlextras.radarinvisible": true,
+		"path:hud/togglesprint/background": true,
+		"path:hud/mousemovementhud/background": true,
+		"path:rendering/nohurtcam": false,
+		"path:hud/iphud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/coordshud/secondtextcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/suspended/customcolor": false,
+		"path:rendering/particles/smoke/showparticle": true,
+		"path:rendering/particles/snowshovel/count": 1,
+		"path:hypixel-mods/bedwars/bedwars_resources/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.radarcenter": 1,
+		"path:hud/armorhud/scale": 1.01,
+		"path:hud/hotbarhud/hud.hide": false,
+		"path:hud/speedhud/background": true,
+		"path:axolotlextras/axolotlextras.chatstat": 1,
+		"path:freelook/perspective.alt": 2,
+		"path:hud/cpshud/cpskeybind": false,
+		"path:hud/reachhud/minwidth": 53,
+		"path:hud/scoreboardhud/hud.hide": false,
+		"path:hud/potionshud/hud.background_padding": 0,
+		"path:hud/compasshud/shadow": true,
+		"path:hud/pinghud/hud.background_rounding": 10,
+		"path:rendering/particles/slime/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/memoryhud/anchorpoint": 0,
+		"path:hud/keystrokehud/keystrokes.animation_time": 100,
+		"path:rendering/particles/magic_crit/customcolor": false,
+		"path:hud/iconhud/scale": 1.0,
+		"path:hud/iconhud/hud.round_background": false,
+		"path:hud/combohud/justification": 1,
+		"path:hud/reachhud/hud.background_rounding": 10,
+		"path:rendering/removevignette": false,
+		"path:hud/speedhud/justification": 1,
+		"path:hud/irltimehud/justification": 1,
+		"path:hud/pinghud/hud.background_padding": 0,
+		"path:hud/debugcountershud/debugcounters.ecount": false,
+		"path:rendering/particles/barrier/count": 1,
+		"path:hud/togglesprint/togglesprint.hide_instead_of_placeholder": true,
+		"path:rendering/particles/note/customcolor": false,
+		"path:hud/armorhud/hud.round_background": false,
+		"path:hud/irltimehud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iconhud/hud.background_rounding": 10,
+		"path:axolotlextras.hacks/axolotlextras.beddefense": true,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/toggle": true,
+		"path:hud/debugcountershud/debugcounters.pcount": false,
+		"path:hud/coordshud/minimal": false,
+		"path:hypixel-mods/nickhider/hideownname": false,
+		"path:hud/tpshud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/packdisplayhud/iconsonly": false,
+		"path:axolotlextras/axolotlextras.archfkdr": true,
+		"path:rendering/particles/spell/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/upgradedisplay/hud.background_padding": 0,
+		"path:axolotlextras.hacks/axolotlextras.traillabels": true,
+		"path:api.category/api.pluralkit/api.pk_autoproxy": false,
+		"path:rendering/particles/largesmoke/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/xphud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/witch_magic/showparticle": true,
+		"path:hud/tpshud/minwidth": 53,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/keystrokehud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/heart/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.rushdistance": 0,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.round_background": false,
+		"path:rendering/titles/titles.scaling": false,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/hud.round_background": false,
+		"path:rendering/scrollabletooltips/scrollamount": 5,
+		"path:api.category/api.pluralkit/api.pk_autoproxy_member": "",
+		"path:hud/armorhud/anchorpoint": 2,
+		"path:rendering/zoom/toggle": false,
+		"path:hud/cpshud/hud.background_rounding": 10,
+		"path:hud/potionshud/outline": false,
+		"path:hud/reachhud/hud.round_background": false,
+		"path:hud/speedhud/hud.background_padding": 0,
+		"path:hud/coordshud/decimalplaces": 0,
+		"path:hud/armorhud/hud.hide_if_empty": true,
+		"path:hud/coordshud/coordshud.show_nether_conversions": false,
+		"path:hud/scoreboardhud/background": true,
+		"path:rendering/particles/happy_villager/count": 1,
+		"path:hud/fpshud/justification": 1,
+		"path:axolotlextras.hacks/axolotlextras.generatorcounts": true,
+		"path:hud/combohud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/upgradedisplay/background": true,
+		"path:axolotlextras.hacks/axolotlextras.labelsizearmor": 50,
+		"path:hud/inventoryhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/togglesprint/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.trailchat": true,
+		"path:rendering/particles/snowshovel/showparticle": true,
+		"path:freelook/invert": false,
+		"path:hud/packdisplayhud/shadow": true,
+		"path:hud/inventoryhud/hud.round_background": false,
+		"path:hud/upgradedisplay/scale": 1.0,
+		"path:rendering/particles/droplet/customcolor": false,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:general/confirm_disconnect": false,
+		"path:hud/tab_overlay_hud/pingcolor1": {
+			"value": [
+				0, 
+				255, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/daycounterhud/outline": false,
+		"path:hud/tab_overlay_hud/pingcolor2": {
+			"value": [
+				0, 
+				136, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/armorhud/show_durability_num": false,
+		"path:hud/combohud/hud.background_rounding": 10,
+		"path:hud/cpshud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/tab_overlay_hud/pingcolor0": {
+			"value": [
+				0, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/reachhud/hud.background_padding": 0,
+		"path:hud/crosshairhud/applyblend": true,
+		"path:hud/tpshud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.invisneedpotion": true,
+		"path:hud/xphud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/scrollabletooltips/aligntobottom": false,
+		"path:hypixel-mods/bedwars/bedwars.custom_tab_header": true,
+		"path:rendering/blockoutlines/enabled": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/shadow": true,
+		"path:rendering/fpslimiter/enabled": false,
+		"path:rendering/particles/lava/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/cpshud/justification": 1,
+		"path:rendering/particles/drip_lava/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/crosshairhud/scale": 1.0,
+		"path:hud/combohud/minwidth": 53,
+		"path:hud/combohud/hud.round_background": false,
+		"path:hud/resourcecounter/axolotlextras.rc.enderchest": true,
+		"path:hud/crosshairhud/crosshair_type": 4,
+		"path:hud/togglesprint/placeholder": "",
+		"path:hud/tab_overlay_hud/tablist.small_ping_text": false,
+		"path:axolotlextras.hacks/axolotlextras.rushsound": true,
+		"path:rendering/particles/iconcrack/showparticle": true,
+		"path:hud/resourcecounter/scale": 0.92,
+		"path:hud/arrowhud/hud.background_rounding": 10,
+		"path:hud/pinghud/shadow": true,
+		"path:hud/resourcecounter/hud.round_background": false,
+		"path:axolotlextras/axolotlextras.ignoreserverblocks": true,
+		"path:hud/memoryhud/outline": false,
+		"path:hud/arrowhud/dynamic": false,
+		"path:axolotlextras/axolotlextras.hudcorners": 2,
+		"path:rendering/particles/reddust/showparticle": true,
+		"path:rendering/blockoutlines/block_outlines.fill_color": {
+			"value": [
+				64, 
+				16, 
+				37, 
+				165
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/togglesprint/outline": false,
+		"path:hud/compasshud/anchorpoint": 1,
+		"path:hypixel-mods/bedwars/bedwars.custom_tab_list": true,
+		"path:rendering/zoom/decreasesensitivity": true,
+		"path:rendering/particles/snowballpoof/showparticle": true,
+		"path:axolotlextras/axolotlextras.oldsneak": false,
+		"path:rendering/particles/flame/count": 1,
+		"path:freelook/toggle.alt": false,
+		"path:hud/togglesprint/togglesprint": true,
+		"path:hud/speedhud/hud.background_rounding": 10,
+		"path:hud/arrowhud/scale": 1.0,
+		"path:axolotlextras.hacks/axolotlextras.radarrange": 1,
+		"path:api.category/api.badge_options/tab_badge_mode": 0,
+		"path:hud/armorhud/armorhud.durability_num_color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/irltimehud/dateformat": "HH:mm:ss",
+		"path:hud/chathud/scrollbarcolor": {
+			"value": [
+				204, 
+				204, 
+				204, 
+				112
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/daycounterhud/scale": 1.0,
+		"path:hud/crosshairhud/entity_crosshair_type": 5,
+		"path:hud/cpshud/simple_text_hud.order": 0,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.auto_activate": true,
+		"path:rendering/scrollabletooltips/shifthorizontalscroll": true,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/shadow": true,
+		"path:rendering/particles/mob_spell/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iphud/hud.height": 13,
+		"path:hud/tpshud/background": false,
+		"path:rendering/hide_chat": false,
+		"path:hud/togglesprint/minwidth": 100,
+		"path:hud/crosshairhud/showinf5": false,
+		"path:freelook/toggle": false,
+		"path:api.category/api.channels.invites.enabled": false,
+		"path:rpc/showtime": true,
+		"path:hud/fpshud/hud.background_rounding": 10,
+		"path:rendering/particles/depthsuspend/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/debugcountershud/hud.background_rounding": 10,
+		"path:axolotlextras.hacks/axolotlextras.esprange": 3,
+		"path:hud/playerhud/hud.background_rounding": 10,
+		"path:axolotlextras/axolotlextras.quickplay": true,
+		"path:hud/upgradedisplay/axolotlextras.ud.showcost": true,
+		"path:rendering/particles/magic_crit/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/cpshud/hud.round_background": false,
+		"path:rendering/particles/wake/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/potionshud/background": false,
+		"path:rendering/particles/note/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/daycounterhud/hud.round_background": false,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/scale": 1.0,
+		"path:hud/bossbarhud/shadow": true,
+		"path:hud/armorhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/inventoryhud/background_rounding": 9,
+		"path:rendering/particles/blockcrack/customcolor": false,
+		"path:hud/irltimehud/hud.background_padding": 0,
+		"path:hypixel-mods/nickhider/hideotherskins": false,
+		"path:hud/pinghud/show_brackets": false,
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.void": "yeeted into void",
+		"path:rendering/particles/wake/customcolor": false,
+		"path:axolotlextras.hacks/axolotlextras.labelsizegenerators": 50,
+		"path:rendering/particles/crit/count": 1,
+		"path:axolotlextras.hacks/axolotlextras.radarheight": true,
+		"path:hud/iphud/iphud.show_icon": false,
+		"path:hud/resourcecounter/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/bedwars.session_stats.show_hud": true,
+		"path:hud/armorhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/compasshud/invert_direction": false,
+		"path:rendering/particles/take/showparticle": true,
+		"path:rendering/particles/depthsuspend/customcolor": false,
+		"path:rendering/particles/wake/showparticle": true,
+		"path:hud/iphud/shadow": true,
+		"path:hud/upgradedisplay/hud.round_background": false,
+		"path:hud/packdisplayhud/background": true,
+		"path:hud/xphud/background": true,
+		"path:hud/togglesprint/hud.height": 13,
+		"path:hud/xphud/shadow": true,
+		"path:hud/reachhud/show_brackets": false,
+		"path:hud/scoreboardhud/topbackgroundcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				102
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/armorhud/background": true,
+		"path:axolotlextras.hacks/axolotlextras.esptracers": false,
+		"path:rendering/particles/instant_spell/customcolor": false,
+		"path:hud/playercounthud/hud.background_padding": 0,
+		"path:hud/debugcountershud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/iphud/background": true,
+		"path:rendering/particles/drip_water/customcolor": false,
+		"path:hud/hud.hud_link_line_width": 3.0,
+		"path:hypixel-mods/bedwars/bedwars_resources/hud.hide_if_empty": true,
+		"path:axolotlextras.hacks/axolotlextras.trailtime": 1,
+		"path:hud/daycounterhud/minwidth": 53,
+		"path:hud/iphud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/mousemovementhud/anchorpoint": 0,
+		"path:hud/chathud/background": true,
+		"path:rendering/particles/spell/showparticle": true,
+		"path:hud/upgradedisplay/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/bedwars.session_stats.value_color": {
+			"value": [
+				51, 
+				153, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:api.category/statusupdatenotifs": true,
+		"path:axolotlextras.hacks/axolotlextras.invisalert": true,
+		"path:rendering/particles/blockdust/count": 1,
+		"path:hud/reachhud/simple_text_hud.separator": " ",
+		"path:hud/memoryhud/shadow": true,
+		"path:general/customwindowtitle": true,
+		"path:hud/armorhud/hud.background_rounding": 10,
+		"path:freelook/perspective": 1,
+		"path:hud/scoreboardhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/droplet/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/drip_lava/customcolor": false,
+		"path:hud/togglesprint/randomplaceholder": false,
+		"path:hud/combohud/scale": 1.0,
+		"path:hud/scoreboardhud/scores": true,
+		"path:hud/togglesprint/justification": 1,
+		"path:hud/speedhud/horizontal": true,
+		"path:hud/tab_overlay_hud/showheader": true,
+		"path:axolotlextras/axolotlextras.modernmenus": true,
+		"path:hud/speedhud/scale": 1.0,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/background": true,
+		"path:rendering/particles/blockcrack/count": 1,
+		"path:rendering/particles/splash/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/chathud/linespacing": 0,
+		"path:hypixel-mods/autogg/onpvpl": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/anchorpoint": 0,
+		"path:rendering/particles/flame/showparticle": true,
+		"path:hud/fpshud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/itemupdatehud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.trajectorybow": true,
+		"path:rendering/particles/mob_spell/showparticle": true,
+		"path:hud/itemupdatehud/hud.round_background": false,
+		"path:hud/coordshud/hud.background_padding": 0,
+		"path:hud/daycounterhud/justification": 1,
+		"path:rendering/particles/snowballpoof/count": 1,
+		"path:hud/inventoryhud/scale": 1.0,
+		"path:rendering/particles/heart/customcolor": false,
+		"path:hud/irltimehud/anchorpoint": 0,
+		"path:hud/memoryhud/scale": 1.0,
+		"path:hud/tpshud/simple_text_hud.separator": " ",
+		"path:hud/playercounthud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/keystrokehud/hud.round_background": false,
+		"path:hud/packdisplayhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:general/nightmode": false,
+		"path:hypixel-mods/bedwars/enabled": true,
+		"path:hud/memoryhud/hud.background_padding": 0,
+		"path:hud/keystrokehud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/speedhud/hud.round_background": false,
+		"path:hud/potionshud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/coordshud/outline": false,
+		"path:hud/irltimehud/shadow": true,
+		"path:hud/tpshud/hud.height": 13,
+		"path:hud/chathud/keep_messages_on_disconnect": false,
+		"path:hud/crosshairhud/overridef3": false,
+		"path:rendering/particles/witch_magic/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/armorhud/armorhud.reverse_armor_order": false,
+		"path:hud/memoryhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:api.category/api.privacy_policy_accepted": 1,
+		"path:hud/togglesprint/anchorpoint": 0,
+		"path:rendering/particles/fireworks_spark/showparticle": true,
+		"path:hud/combohud/shadow": true,
+		"path:hud/combohud/hud.background_padding": 0,
+		"path:rendering/particles/hugeexplosion/customcolor": false,
+		"path:rendering/particles/bubble/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/compasshud/scale": 1.0,
+		"path:rendering/particles/townaura/count": 1,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/anchorpoint": 0,
+		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.self_void": "voided",
+		"path:hud/tpshud/hud.round_background": false,
+		"path:rendering/blockoutlines/block_outlines.fill": false,
+		"path:hud/keystrokehud/outline": false,
+		"path:hud/hotbarhud/shadow": true,
+		"path:hud/iconhud/iconhud.mode": 2,
+		"path:hud/arrowhud/anchorpoint": 0,
+		"path:hud/tab_overlay_hud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/outline": false,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/blockdust/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/timechanger/time": 4325,
+		"path:hud/chathud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playercounthud/outline": false,
+		"path:hud/memoryhud/background": true,
+		"path:api.category/api.account/api.account.settings.show_last_online": true,
+		"path:hud/fpshud/simple_text_hud.order": 0,
+		"path:hud/scoreboardhud/shadow": true,
+		"path:hud/playercounthud/scale": 1.0,
+		"path:rendering/particles/largeexplode/customcolor": false,
+		"path:hud/crosshairhud/container_crosshair_type": 5,
+		"path:rendering/particles/hugeexplosion/showparticle": true,
+		"path:hud/coordshud/coordshud.separator": ", ",
+		"path:rendering/particles/snowballpoof/customcolor": false,
+		"path:rendering/hit_color_on_armor": false,
+		"path:hud/combohud/background": true,
+		"path:hud/xphud/minimal": false,
+		"path:general/loadingbgcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/reachhud/justification": 1,
+		"path:hud/playerhud/rotation": 0.0,
+		"path:rendering/nametagoptions/showownnametag": false,
+		"path:general/screenshotutils/screenshot_utils.mode.toast.border_color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/compasshud/semicardinalcolor": {
+			"value": [
+				170, 
+				170, 
+				170, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras.hacks/axolotlextras.inviswaypoints": true,
+		"path:hud/resourcecounter/shadow": true,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/reachhud/scale": 1.0,
+		"path:hud/tpshud/show_brackets": false,
+		"path:hud/daycounterhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/hud.background_padding": 0,
+		"path:hud/xphud/hud.round_background": false,
+		"path:hud/togglesprint/shadow": true,
+		"path:hud/itemupdatehud/hud.background_padding": 0,
+		"path:hud/resourcecounter/axolotlextras.rc.icons": true,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.column.level": false,
+		"path:hud/potionshud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/cpshud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.column.wlr": true,
+		"path:hud/itemupdatehud/timeout": 6,
+		"path:hud/speedhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras/axolotlextras.archnamelookup": true,
+		"path:axolotlextras/axolotlextras.kdrtab": true,
+		"path:hud/xphud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/coordshud/show_biome": false,
+		"path:rendering/particles/reddust/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:axolotlextras/axolotlextras.keepinventorycentered": true,
+		"path:hud/xphud/scale": 1.0,
+		"path:rendering/particles/barrier/customcolor": false,
+		"path:hypixel-mods/autogg/gfstring": "gf",
+		"path:hud/armorhud/hud.background_padding": 0,
+		"path:rendering/particles/depthsuspend/count": 1,
+		"path:hud/reachhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/potionshud/hud.round_background": false,
+		"path:axolotlextras.hacks/axolotlextras.radaropacity": 50,
+		"path:axolotlextras.hacks/axolotlextras.genemerald": true,
+		"path:hud/packdisplayhud/anchorpoint": 0,
+		"path:hud/memoryhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/scoreboardhud/text_alpha": 255,
+		"path:rendering/particles/happy_villager/customcolor": false,
+		"path:hud/iconhud/background": false,
+		"path:rendering/particles/reddust/customcolor": false,
+		"path:hypixel-mods/bedwars/bedwars_resources/hud.background_padding": 0,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.background_padding": 0,
+		"path:axolotlextras.hacks/axolotlextras.hiddentrail": false,
+		"path:hud/playerhud/anchorpoint": 0,
+		"path:hud/fpshud/hud.round_background": false,
+		"path:hud/bossbarhud/text": true,
+		"path:axolotlextras.hacks/axolotlextras.armorheld": true,
+		"path:rendering/particles/angry_villager/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playercounthud/hud.height": 13,
+		"path:hud/chathud/animate_chat": false,
+		"path:rendering/particles/suspended/showparticle": true,
+		"path:rendering/particles/explode/showparticle": true,
+		"path:hud/cpshud/hud.background_padding": 0,
+		"path:rendering/particles/largesmoke/customcolor": false,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/hud.background_padding": 0,
+		"path:rendering/inventory.potion_effect_offset": true,
+		"path:general/game_menu_screen_button_mode": 1,
+		"path:hud/playercounthud/simple_text_hud.separator": " ",
+		"path:freelook/mode": 1,
+		"path:hud/togglesprint/hud.round_background": false,
+		"path:hud/arrowhud/outline": false,
+		"path:rendering/fpslimiter/unfocusedfps": 10,
+		"path:hud/mousemovementhud/hud.round_background": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/scale": 1.0,
+		"path:hud/scoreboardhud/anchorpoint": 5,
+		"path:rendering/particles/footstep/count": 1,
+		"path:general/custom_loading_bg_color": false,
+		"path:api.category/enabled": true,
+		"path:rendering/particles/iconcrack/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/potionshud/shadow": true,
+		"path:api.category/api.send_status_updates": true,
+		"path:axolotlextras/axolotlextras.oldfirstperson": false,
+		"path:rendering/nametagoptions/nametagbackground": true,
+		"path:rendering/particles/portal/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars_resources/bedwars_resources.renderwhenrelevant": true,
+		"path:hud/keystrokehud/anchorpoint": 0,
+		"path:hud/resourcecounter/axolotlextras.rc.total": true,
+		"path:hud/coordshud/coordshud.separator.color": {
+			"value": [
+				51, 
+				153, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars_resources/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/scoreboardhud/outline": true,
+		"path:rendering/particles/largeexplode/showparticle": true,
+		"path:rendering/particles/drip_lava/showparticle": true,
+		"path:hud/itemupdatehud/scale": 1.0,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/anchorpoint": 0,
+		"path:hud/combohud/outline": false,
+		"path:hud/keystrokehud/heldtextcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/packdisplayhud/hud.background_rounding": 10,
+		"path:hud/irltimehud/show_brackets": false,
+		"path:axolotlextras.hacks/axolotlextras.gendiamond": true,
+		"path:hud/tab_overlay_hud/pingcolor5": {
+			"value": [
+				255, 
+				0, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:api.category/api.account/api.account.settings.show_registered": true,
+		"path:hud/coordshud/coordshud.delimiter": " ",
+		"path:rendering/particles/hugeexplosion/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/resourcecounter/background": true,
+		"path:hud/tab_overlay_hud/pingcolor3": {
+			"value": [
+				255, 
+				255, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/tab_overlay_hud/pingcolor4": {
+			"value": [
+				255, 
+				136, 
+				0, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/reachhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/fpshud/minwidth": 53,
+		"path:hypixel-mods/bedwars/bedwars.removeannoyingmessages": true,
+		"path:hud/playercounthud/shadow": true,
+		"path:hud/pinghud/simple_text_hud.separator": " ",
+		"path:hud/keystrokehud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/inventoryhud/hud.background_padding": 0,
+		"path:rendering/zoom/zoomdivisor": 3.0,
+		"path:hud/upgradedisplay/axolotlextras.ud.mode": 0,
+		"path:hud/reachhud/background": true,
+		"path:axolotlextras.hacks/axolotlextras.fireballblocks": true,
+		"path:rendering/zoom/smoothcamera": false,
+		"path:hud/fpshud/scale": 1.0,
+		"path:rendering/zoom/zoomspeed": 7.5,
+		"path:rendering/particles/depthsuspend/showparticle": true,
+		"path:hud/tab_overlay_hud/hud.background_padding": 0,
+		"path:hud/playercounthud/minwidth": 53,
+		"path:hud/speedhud/hud.height": 13,
+		"path:hud/reachhud/anchorpoint": 0,
+		"path:hud/pinghud/outline": false,
+		"path:hud/pinghud/hud.round_background": false,
+		"path:hypixel-mods/bedwars/bedwars.showhunger": false,
+		"path:hud/daycounterhud/background": true,
+		"path:hud/upgradedisplay/anchorpoint": 0,
+		"path:hud/compasshud/cardinalcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/cpshud/background": true,
+		"path:rendering/dynamicfov": true,
+		"path:hud/resourcecounter/axolotlextras.rc.onlybedwars": true,
+		"path:rendering/particles/fireworks_spark/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/cpshud/simple_text_hud.separator": " ",
+		"path:hud/fpshud/background": true,
+		"path:hud/itemupdatehud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/bedwars/bedwars.bedwarslevelhead": true,
+		"path:hud/togglesprint/show_brackets": false,
+		"path:axolotlextras/axolotlextras.privacylock": true,
+		"path:axolotlextras/axolotlextras.transparentui": true,
+		"path:rendering/particles/mobappearance/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/irltimehud/background": true,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/outline": false,
+		"path:hypixel-mods/bedwars/bedwars_resources/hud.round_background": false,
+		"path:hud/iconhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/packdisplayhud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/playerhud/outline": false,
+		"path:hud/irltimehud/minwidth": 53,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/bedwars.stats_overlay.column.fkdr": true,
+		"path:hud/debugcountershud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/speedhud/shadow": true,
+		"path:hud/bossbarhud/bar": true,
+		"path:hud/memoryhud/showallocated": false,
+		"path:api.category/api.pluralkit/api.pk_proxymode": 0,
+		"path:hypixel-mods/autogg/ggstring": "gg",
+		"path:rendering/particles/droplet/showparticle": true,
+		"path:hud/pinghud/hud.height": 13,
+		"path:hud/scoreboardhud/scale": 1.0,
+		"path:hypixel-mods/bedwars/bedwars_resources/anchorpoint": 0,
+		"path:hypixel-mods/nickhider/hiddennameothers": "Player",
+		"path:hud/armorhud/armorhud.main_hand_item_position": 0,
+		"path:hud/scoreboardhud/backgroundcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				76
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/instant_spell/count": 1,
+		"path:hud/cpshud/minwidth": 53,
+		"path:rendering/particles/mob_spell_ambient/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/fpshud/simple_text_hud.separator": " ",
+		"path:hud/daycounterhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/chathud/scale": 1.0,
+		"path:hud/speedhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/pinghud/refreshtime": 4,
+		"path:rendering/norain": false,
+		"path:rendering/particles/happy_villager/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/smoke/count": 1,
+		"path:rendering/particles/bubble/customcolor": false,
+		"path:hud/armorhud/cardinalorder": 2,
+		"path:hud/potionshud/anchorpoint": 0,
+		"path:hud/potionshud/potionshud.timer_text_color": {
+			"value": [
+				127, 
+				127, 
+				127, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/coordshud/hud.background_rounding": 10,
+		"path:hud/arrowhud/textcolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/blockdust/customcolor": false,
+		"path:hud/armorhud/showprotectionlevel": true,
+		"path:hud/speedhud/minwidth": 53,
+		"path:hud/compasshud/lookingbox": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				128
+			],
+			"class": "java.awt.Color"
+		},
+		"path:rendering/particles/largeexplode/count": 1,
+		"path:hud/mousemovementhud/bgcolor": {
+			"value": [
+				0, 
+				0, 
+				0, 
+				100
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hypixel-mods/autogg/printglhf": false,
+		"path:rendering/particles/footstep/showparticle": true,
+		"path:hud/actionbarhud/shadow": true,
+		"path:rendering/particles/townaura/customcolor": false,
+		"path:hypixel-mods/bedwars/bedwars_teamupgrades/hud.round_background": false,
+		"path:axolotlextras.hacks/axolotlextras.radaredge": true,
+		"path:hud/tpshud/anchorpoint": 0,
+		"path:hud/scoreboardhud/hud.background_padding": 0,
+		"path:hud/pinghud/minwidth": 53,
+		"path:hud/playercounthud/hud.round_background": false,
+		"path:hud/fpshud/shadow": true,
+		"path:hypixel-mods/bedwars/bedwars.session_statistics/scale": 1.0,
+		"path:rendering/particles/enchantmenttable/color": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		},
+		"path:hud/debugcountershud/outlinecolor": {
+			"value": [
+				255, 
+				255, 
+				255, 
+				255
+			],
+			"class": "java.awt.Color"
+		}
+	}
+}

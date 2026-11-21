@@ -1,0 +1,117 @@
+{
+	"showInScreens": true,
+	"showShadow": false,
+	"borderColor": -16777216,
+	"layoutRefH": 319.0,
+	"bgChroma": false,
+	"dotColor": {
+		"value": [
+			255, 
+			85, 
+			85, 
+			255
+		],
+		"class": "org.polyfrost.compose.render.PolyColor"
+	},
+	"customScale": 1.0,
+	"relativeY": 42.5,
+	"shadowChroma": false,
+	"relativeX": 22.833313,
+	"borderSize": 1.0,
+	"section": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.Section",
+		"value": "BottomRight"
+	},
+	"anchorOffsetY": 0.0,
+	"anchorOffsetX": 0.0,
+	"showBackground": true,
+	"movedByPlayer": true,
+	"showKey": -1,
+	"locked": false,
+	"shadowColor": 1073741824,
+	"dotRadius": 9.0,
+	"middleDotRadius": 5.0,
+	"anchorTargetId": "",
+	"textAlign": 1,
+	"snakeThickness": 5.0,
+	"drawMiddleDot": true,
+	"snakeHeadColor": {
+		"value": [
+			85, 
+			255, 
+			255, 
+			255
+		],
+		"class": "org.polyfrost.compose.render.PolyColor"
+	},
+	"snakeHeadRadius": 4.5,
+	"staticWidth": true,
+	"snakeMs": 750.0,
+	"textColor": -1,
+	"bgChromaSpeed": 1.0,
+	"borderChromaSpeed": 1.0,
+	"borderEnabled": false,
+	"layoutRefW": 549.0,
+	"textUnderline": false,
+	"padBottom": 0.0,
+	"sensitivity": 1.0,
+	"alignment": {
+		"class": "org.polyfrost.compose.layout.PolyAlign",
+		"value": "Center"
+	},
+	"fullShadow": false,
+	"dotType": 0,
+	"toggleKey": -1,
+	"shadowOffsetX": 2.0,
+	"staticW": 48.0,
+	"shadowOffsetY": 2.0,
+	"hidden": false,
+	"anchorPoint": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.HudAnchor",
+		"value": "TopLeft"
+	},
+	"selfAnchorPoint": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.HudAnchor",
+		"value": "Auto"
+	},
+	"showInChat": true,
+	"keepBgWhenHidden": false,
+	"rawInput": false,
+	"scale": 60.0,
+	"caseType": 0,
+	"posSchema": 1,
+	"padRight": 0.0,
+	"bgColor": -2147483648,
+	"drawSnakeHead": true,
+	"textWeight": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.Weight",
+		"value": "Regular"
+	},
+	"padLeft": 0.0,
+	"mergeBackground": true,
+	"padTop": 0.0,
+	"showInF3": true,
+	"showInTab": true,
+	"textChroma": false,
+	"textScale": 1.0,
+	"useGuiScale": true,
+	"shadowChromaSpeed": 1.0,
+	"growthAnchor": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.HudAnchor",
+		"value": "Auto"
+	},
+	"mergeAcrossColours": false,
+	"fixedGuiScale": 1.0,
+	"staticH": 48.0,
+	"textChromaSpeed": 1.0,
+	"textItalic": false,
+	"textBold": false,
+	"borderChroma": false,
+	"hudClass": "org.polyfrost.evergreenhud.client.hud.mouse.MouseStrokesHud",
+	"mergeDiagonally": false,
+	"font": {
+		"class": "org.polyfrost.oneconfig.api.hud.v1.Font",
+		"value": "Minecraft"
+	},
+	"bgRadius": 4.0
+}

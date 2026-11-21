@@ -1,0 +1,110 @@
+{
+  "formatVersion": 1,
+  "name": "LWJGL 2",
+  "type": "release",
+  "uid": "org.lwjgl",
+  "version": "2.9.4+legacyfabric.18",
+  "volatile": true,
+  "libraries": [
+    {
+      "name": "net.java.jinput:jinput:2.0.5",
+      "downloads": {
+        "artifact": {
+          "sha1": "39c7796b469a600f72380316f6b1f11db6c2c7c4",
+          "size": 208338,
+          "url": "https://libraries.minecraft.net/net/java/jinput/jinput/2.0.5/jinput-2.0.5.jar"
+        }
+      }
+    },
+    {
+      "name": "net.java.jutils:jutils:1.0.0",
+      "downloads": {
+        "artifact": {
+          "sha1": "e12fe1fda814bd348c1579329c86943d2cd3c6a6",
+          "size": 7508,
+          "url": "https://libraries.minecraft.net/net/java/jutils/jutils/1.0.0/jutils-1.0.0.jar"
+        }
+      }
+    },
+    {
+      "name": "net.java.jinput:jinput-platform:2.0.5",
+      "downloads": {
+        "classifiers": {
+          "natives-linux": {
+            "sha1": "7ff832a6eb9ab6a767f1ade2b548092d0fa64795",
+            "size": 10362,
+            "url": "https://libraries.minecraft.net/net/java/jinput/jinput-platform/2.0.5/jinput-platform-2.0.5-natives-linux.jar"
+          }
+        }
+      },
+      "extract": {
+        "exclude": [
+          "META-INF/"
+        ]
+      },
+      "natives": {
+        "linux": "natives-linux"
+      }
+    },
+    {
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl/lwjgl/2.9.4+legacyfabric.18/lwjgl-2.9.4+legacyfabric.18.jar",
+          "sha1": "79f6fff1b28e0299326dc310b994a5e93779b38e",
+          "size": 1081488,
+          "url": "https://meta.polyfrost.org/maven/org/lwjgl/lwjgl/lwjgl/2.9.4+legacyfabric.18/lwjgl-2.9.4+legacyfabric.18.jar"
+        }
+      },
+      "name": "org.lwjgl.lwjgl:lwjgl:2.9.4+legacyfabric.18"
+    },
+    {
+      "downloads": {
+        "artifact": {
+          "path": "org/lwjgl/lwjgl/lwjgl_util/2.9.4+legacyfabric.18/lwjgl_util-2.9.4+legacyfabric.18.jar",
+          "sha1": "867f59f4e94163e420fac1336799cf137ea8e9c0",
+          "size": 180575,
+          "url": "https://meta.polyfrost.org/maven/org/lwjgl/lwjgl/lwjgl_util/2.9.4+legacyfabric.18/lwjgl_util-2.9.4+legacyfabric.18.jar"
+        }
+      },
+      "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.4+legacyfabric.18"
+    },
+    {
+      "downloads": {
+        "classifiers": {
+          "natives-linux": {
+            "path": "org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-linux.jar",
+            "sha1": "6ed724df87dac7e24441d4f4d5a3ae4d2f4d3835",
+            "size": 4354380,
+            "url": "https://meta.polyfrost.org/maven/org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-linux.jar"
+          },
+          "natives-windows": {
+            "path": "org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-windows.jar",
+            "sha1": "e8d2adfd584efeb837f61e2914c979fd2c40e880",
+            "size": 2491157,
+            "url": "https://meta.polyfrost.org/maven/org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-windows.jar"
+          },
+          "natives-osx": {
+            "path": "org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-osx.jar",
+            "sha1": "c033470fce6c1faf2fae0b44415c503bf6a54eaf",
+            "size": 1600188,
+            "url": "https://meta.polyfrost.org/maven/org/lwjgl/lwjgl/lwjgl-platform/2.9.4+legacyfabric.18/lwjgl-platform-2.9.4+legacyfabric.18-natives-osx.jar"
+          }
+        }
+      },
+      "extract": {
+        "exclude": [
+          "META-INF/"
+        ]
+      },
+      "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.4+legacyfabric.18",
+      "natives": {
+        "osx-arm64": "natives-osx",
+        "linux-arm32": "natives-linux",
+        "linux": "natives-linux",
+        "windows": "natives-windows",
+        "linux-arm64": "natives-linux",
+        "osx": "natives-osx"
+      }
+    }
+  ]
+}

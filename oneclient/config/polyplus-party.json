@@ -1,0 +1,23 @@
+{
+	"pingMarkerScale": 100.0,
+	"partySceneSharing": {
+		"class": "org.polyfrost.polyplus.client.party.SceneSharing",
+		"value": "ASK"
+	},
+	"migratedFromSplitConfigs": true,
+	"partyShareServer": true,
+	"pingsSound": true,
+	"partySceneConsents": "",
+	"partyKeepOwnBackdrop": false,
+	"partyPlayTogetherJoin": true,
+	"socialMenuSize": {
+		"class": "org.polyfrost.polyplus.client.gui.gamesocial.SocialMenuSize",
+		"value": "MEDIUM"
+	},
+	"pingsEnabled": true,
+	"partyHostJoin": {
+		"class": "org.polyfrost.polyplus.client.party.HostJoinPolicy",
+		"value": "ASK"
+	},
+	"pingsShowOthers": true
+}

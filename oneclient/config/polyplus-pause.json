@@ -1,0 +1,33 @@
+{
+	"pauseWidgetPanels": "",
+	"flatPausePlayerPreview": true,
+	"compactPauseMenuPanel": false,
+	"pausePerformanceWidget": true,
+	"spotlightCameraPan": false,
+	"pauseSceneWidget": true,
+	"pauseVignette": true,
+	"focusLossPauseStyle": {
+		"class": "org.polyfrost.polyplus.client.gui.pausescreen.FocusPauseStyle",
+		"value": "SAME"
+	},
+	"classicOpenAnimation": true,
+	"pauseWidgetOrder": "",
+	"migratedFromSplitConfigs": true,
+	"widgetsMigrated": true,
+	"classicWidgetCorner": {
+		"class": "org.polyfrost.polyplus.client.gui.pausescreen.PauseWidgetCorner",
+		"value": "BOTTOM_LEFT"
+	},
+	"pauseWidgets": "polyplus:media,polyplus:scene,polyplus:performance,polyplus:recording",
+	"pauseRecordingWidget": true,
+	"compactWidgetCorner": {
+		"class": "org.polyfrost.polyplus.client.gui.pausescreen.PauseWidgetCorner",
+		"value": "TOP_RIGHT"
+	},
+	"pauseScreenStyle": {
+		"class": "org.polyfrost.polyplus.client.gui.pausescreen.PauseScreenStyle",
+		"value": "STEP_BACK_FLAT"
+	},
+	"vanillaPausePlayerPanel": false,
+	"replacePauseLanButton": true
+}

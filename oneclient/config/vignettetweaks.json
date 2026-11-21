@@ -1,0 +1,70 @@
+{
+	"maximumStrength": 100.0,
+	"Hunger": {
+		"maximumStrength": 100,
+		"threshold": 50,
+		"color": {
+			"value": [
+				36, 
+				255, 
+				0, 
+				255
+			],
+			"class": "org.polyfrost.compose.render.PolyColor"
+		},
+		"strengthRange": [
+			0.0, 
+			100.0
+		],
+		"enabled": false,
+		"minimumStrength": 0
+	},
+	"strengthRange": [
+		0.0, 
+		100.0
+	],
+	"strength": 50,
+	"Health": {
+		"maximumStrength": 100,
+		"threshold": 50,
+		"color": {
+			"value": [
+				255, 
+				0, 
+				0, 
+				255
+			],
+			"class": "org.polyfrost.compose.render.PolyColor"
+		},
+		"strengthRange": [
+			0.0, 
+			100.0
+		],
+		"enabled": false,
+		"minimumStrength": 0
+	},
+	"Air": {
+		"maximumStrength": 100,
+		"threshold": 50,
+		"color": {
+			"value": [
+				0, 
+				86, 
+				255, 
+				255
+			],
+			"class": "org.polyfrost.compose.render.PolyColor"
+		},
+		"strengthRange": [
+			0.0, 
+			100.0
+		],
+		"enabled": false,
+		"minimumStrength": 0
+	},
+	"type": 1,
+	"enabled": false,
+	"minimumStrength": 0.0,
+	"strengthMultiplier": 1.0,
+	"rangeMigrated": true
+}

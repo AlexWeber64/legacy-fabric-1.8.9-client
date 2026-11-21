@@ -1,0 +1,480 @@
+{
+  "comment": "OneClient 1.8.9 (Ornithe) bundles hud, performance, qol and utility as downloaded on 2026-11-18, plus AxolotlClient 3.2.2. soundfix is installed disabled because AxolotlClient patches a different version.",
+  "files": [
+    {
+      "path": "mods/argentum-1.0.3-beta.13.jar",
+      "url": "https://github.com/Polyfrost/Argentum/releases/download/v1.0.3-beta.13/argentum-1.0.3-beta.13.jar",
+      "sha1": "037fb99aad6531a61e8b72a9ec633ce424448d3c",
+      "size": 1919963
+    },
+    {
+      "path": "mods/argentum-extras-1.0.3-beta.13.jar",
+      "url": "https://github.com/Polyfrost/Argentum/releases/download/v1.0.3-beta.13/argentum-extras-1.0.3-beta.13.jar",
+      "sha1": "da3bb75f1c01bbc3ba7ba40e004205354e51f6a2",
+      "size": 59672
+    },
+    {
+      "path": "mods/asynclogger-2.2.3+1.8.9-ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/zvNzKfGF/versions/LQj9vOzN/asynclogger-2.2.3%2B1.8.9-ornithe.jar",
+      "sha1": "a6263dd3adf0da1f7db07218c4c0ca451493b1bd",
+      "size": 595329
+    },
+    {
+      "path": "mods/autotext-0.1.0+1.8.9.jar",
+      "url": "https://github.com/Polyfrost/AutoText/releases/download/0.1.0/autotext-0.1.0%2B1.8.9.jar",
+      "sha1": "e6b76005497276152bd54a851c840b0ab10fd5f7",
+      "size": 196189
+    },
+    {
+      "path": "mods/behindyouv3-3.5.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/sAFPANmp/versions/VWJEMLGa/behindyouv3-3.5.2%2B1.8.9.jar",
+      "sha1": "ea7443105a184fe1bc2b9973d8841f63ccd5e04d",
+      "size": 100074
+    },
+    {
+      "path": "mods/BetterHurtCam-1.15.3+mc1.8.9-ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/DQKdq5re/versions/LkOyvGps/BetterHurtCam-1.15.3%2Bmc1.8.9-ornithe.jar",
+      "sha1": "54784110a28d29189e03514a8558e628800621b3",
+      "size": 31553
+    },
+    {
+      "path": "mods/betternightvision-1.0.5+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/CaQ3SZNi/versions/o6Zw4Wkl/betternightvision-1.0.5%2B1.8.9-fabric.jar",
+      "sha1": "4e585c417e42cc8ed4dd77f1808825e7d076c5d5",
+      "size": 9314
+    },
+    {
+      "path": "mods/betterscreens-2.1.1-hotfix.3+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/PBbfPJZN/versions/FmsDiYZ1/betterscreens-2.1.1-hotfix.3%2B1.8.9-fabric.jar",
+      "sha1": "d562678035927d844963766a5a77324cbcab1ef1",
+      "size": 51935
+    },
+    {
+      "path": "mods/blockhighlight-2.93.1+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/Eps2maQC/versions/NrJfExvs/blockhighlight-2.93.1%2B1.8.9.jar",
+      "sha1": "a70108512290d701185d779ca61a153d1e88ed1a",
+      "size": 984652
+    },
+    {
+      "path": "mods/cera-1.0.3-beta.13.jar",
+      "url": "https://github.com/Polyfrost/Argentum/releases/download/v1.0.3-beta.13/cera-1.0.3-beta.13.jar",
+      "sha1": "60f6ac4b841b1e02380a9a06f131d11eb838d686",
+      "size": 1053487
+    },
+    {
+      "path": "mods/ChatBlock-1.8.0-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/aMcWnMHI/versions/3k55WkrK/ChatBlock-1.8.0-1.8.9_ornithe.jar",
+      "sha1": "20d6be4cbd7aebca20086f65def882c1530ce15f",
+      "size": 70438
+    },
+    {
+      "path": "mods/chatting-3.2.7+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/8pJYUDNi/versions/OIzhj2nD/chatting-3.2.7%2B1.8.9.jar",
+      "sha1": "3d528c29b4092cc53c545f8c74177146f860704a",
+      "size": 228639
+    },
+    {
+      "path": "mods/chattweaks-1.2.4+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/8LNT47ZH/versions/VauQj0h5/chattweaks-1.2.4%2B1.8.9.jar",
+      "sha1": "97e410255bbe78eb5c61e3770b1352549d573726",
+      "size": 104755
+    },
+    {
+      "path": "mods/colorsaturation-1.3.3+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/fLNnSWgM/versions/jTEJFtzX/colorsaturation-1.3.3%2B1.8.9.jar",
+      "sha1": "34b299e5546e850fa1dc88375a4e4f3fa53d5525",
+      "size": 77572
+    },
+    {
+      "path": "mods/compose-bundle-2.1.0+compose.1.13.0-alpha02-ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/eHe8QhtD/versions/UT20wpS8/compose-bundle-2.1.0%2Bcompose.1.13.0-alpha02-ornithe.jar",
+      "sha1": "f38f49990310d7daf137d8952403c30d83f26530",
+      "size": 12066383
+    },
+    {
+      "path": "mods/confirmdisconnect-1.1.9+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/qyu2y7wG/versions/FcHLLU4p/confirmdisconnect-1.1.9%2B1.8.9-fabric.jar",
+      "sha1": "e9cd3efebd41a9d43bc642ea0f8350eb4d2b3104",
+      "size": 29621
+    },
+    {
+      "path": "mods/confirmresetkeys-1.0.1+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/y0E9vcbS/versions/aKh1E787/confirmresetkeys-1.0.1%2B1.8.9-fabric.jar",
+      "sha1": "d33de5c9cf4a52e11a3242ab7fde7b2914a1b3f0",
+      "size": 24607
+    },
+    {
+      "path": "mods/countdown-2.1.5+mc1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/pQFm0mAJ/versions/b5TvKVBj/countdown-2.1.5%2Bmc1.8.9.jar",
+      "sha1": "259430b5f53d87dc027e2d7cbe02db3787f1d3d7",
+      "size": 12326
+    },
+    {
+      "path": "mods/CrashPatch-2.2.5+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/nZ3E8WQz/versions/l4Mfryqb/CrashPatch-2.2.5%2B1.8.9.jar",
+      "sha1": "3fb623dfd2388bed68eba17480ded4f58fca0ea3",
+      "size": 870349
+    },
+    {
+      "path": "mods/damagetint-3.7.4+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/6zatK8W5/versions/OMa1HJkF/damagetint-3.7.4%2B1.8.9.jar",
+      "sha1": "e24129f5a101457f6c93470b9599c22efc529b5a",
+      "size": 55813
+    },
+    {
+      "path": "mods/droppeditemtweaks-2.0.1-hotfix.1+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/8sg2XRWF/versions/T5e0O3e5/droppeditemtweaks-2.0.1-hotfix.1%2B1.8.9-fabric.jar",
+      "sha1": "9fdddcbec23467d7649dfe72240951c1d2ee8a9f",
+      "size": 252967
+    },
+    {
+      "path": "mods/dynamic-fps-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/rCItxJku/versions/DpiAzkoT/dynamic-fps-1.0.0.jar",
+      "sha1": "4b7de672ca2ec46b8a8e20862dd635ae025702eb",
+      "size": 196953
+    },
+    {
+      "path": "mods/evergreenhud-3.9.19+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/1yIQcc2b/versions/wb2rrWOD/evergreenhud-3.9.19%2B1.8.9.jar",
+      "sha1": "94336d8ec985cfff13f615bad6e0f77f0698410e",
+      "size": 1132635
+    },
+    {
+      "path": "mods/exploint-1.1.0+mc1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/mL0gJygK/versions/tJQcfbYI/exploint-1.1.0%2Bmc1.8.9.jar",
+      "sha1": "6a2e3e80a10a6763d74ff9e1e914843b8b13ac0a",
+      "size": 13087
+    },
+    {
+      "path": "mods/fabric-language-kotlin-1.14.2+kotlin.2.4.21.jar",
+      "url": "https://github.com/FabricMC/fabric-language-kotlin/releases/download/1.14.2%2Bkotlin.2.4.21/fabric-language-kotlin-1.14.2%2Bkotlin.2.4.21.jar",
+      "sha1": "f1d4ab6ecd54d9782521333a87eb50724ecb03e0",
+      "size": 8142878
+    },
+    {
+      "path": "mods/forgecompat-1.1.5+1.8.9.jar",
+      "url": "https://github.com/Polyfrost/ForgeCompat/releases/download/v1.1.5/forgecompat-1.1.5%2B1.8.9.jar",
+      "sha1": "45b8f2c7b9676674215f2aded19de57e8250c3f6",
+      "size": 4544550
+    },
+    {
+      "path": "mods/fovchanger-1.0.6+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/JyeqOA7R/versions/ZsfT9fj9/fovchanger-1.0.6%2B1.8.9.jar",
+      "sha1": "1d6b1a3e49a8089df905919c6e39fa5bd7d31947",
+      "size": 12989
+    },
+    {
+      "path": "mods/freelook-2.3.3+mc1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/S1v2ASLQ/versions/sJNZiPAQ/freelook-2.3.3%2Bmc1.8.9.jar",
+      "sha1": "283a75c439ee263439401da39f8b358696f188f9",
+      "size": 29800
+    },
+    {
+      "path": "mods/fullbright-1.1.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/p6m1u5Bu/versions/sJppla7e/fullbright-1.1.2%2B1.8.9.jar",
+      "sha1": "2b2694cfed8cf40cbb0eb9df9780fab462b4c0b2",
+      "size": 19687
+    },
+    {
+      "path": "mods/glintcolorizer-3.0.3+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/SevsTfWN/versions/YRSGH5FH/glintcolorizer-3.0.3%2B1.8.9.jar",
+      "sha1": "de78469225afdb23a57757c16e0cb975cf6e4ff1",
+      "size": 49274
+    },
+    {
+      "path": "mods/HyBedWars-1.1.2-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/PpCuCnXh/versions/cQnyWSbv/HyBedWars-1.1.2-1.8.9_ornithe.jar",
+      "sha1": "a7fcc6f217f8866f96ac42fe2a795ff0892c11ec",
+      "size": 229594
+    },
+    {
+      "path": "mods/HyBridge-1.0.1-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/TdlcEuAc/versions/6ymUW9wR/HyBridge-1.0.1-1.8.9_ornithe.jar",
+      "sha1": "566e0ab48ec37e009ff10ff7354b642467f1bdfe",
+      "size": 65201
+    },
+    {
+      "path": "mods/HyChatter-1.0.1-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/Kgbfmh7g/versions/97cP0kqT/HyChatter-1.0.1-1.8.9_ornithe.jar",
+      "sha1": "469a430235ef61a09736e420b9594f6642b6238a",
+      "size": 281350
+    },
+    {
+      "path": "mods/HyInfo-3.1.0-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/4dNGXeZO/versions/XEDatAre/HyInfo-3.1.0-1.8.9_ornithe.jar",
+      "sha1": "c540190b24c8fce8f45f15392bf2ffd9ac07112d",
+      "size": 89153
+    },
+    {
+      "path": "mods/HyLobby-1.0.2-1.8.9_ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/eyD1lgpB/versions/ohApd2dK/HyLobby-1.0.2-1.8.9_ornithe.jar",
+      "sha1": "370b8811c2537ad639d4d1d47fde2d0fcd0bd482",
+      "size": 160429
+    },
+    {
+      "path": "mods/Keyyyyyyyy-3.2.0+fabric.jar",
+      "url": "https://cdn.modrinth.com/data/KMtOZMrU/versions/LrMQqTQI/Keyyyyyyyy-3.2.0%2Bfabric.jar",
+      "sha1": "c4ba44399a9fb1f4e42c9f32bf535230fde5fd45",
+      "size": 9145
+    },
+    {
+      "path": "mods/LegacyGuiBlur-6.3.5+mc1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/DAQQfcTq/versions/bHRuBgnb/LegacyGuiBlur-6.3.5%2Bmc1.8.9-fabric.jar",
+      "sha1": "6f441dd4eb79bccf0f9472b23c73348cc1f51af8",
+      "size": 34939
+    },
+    {
+      "path": "mods/LegacySkinLayers-1.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/Ni3Wk7yd/versions/FtcyuO6E/LegacySkinLayers-1.0.1.jar",
+      "sha1": "464768a9db5dda5395434a5bc2a747d428fd27ad",
+      "size": 81401
+    },
+    {
+      "path": "mods/LegacyWaveyCapes-1.0.1.jar",
+      "url": "https://cdn.modrinth.com/data/Hmd9emlf/versions/SGUMDDh1/LegacyWaveyCapes-1.0.1.jar",
+      "sha1": "9c731446e86494cf6a12b07da88c79602716c32a",
+      "size": 81080
+    },
+    {
+      "path": "mods/mountopacity-1.2.3-hotfix.1+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/ranjG9Zq/versions/gmHZZe0a/mountopacity-1.2.3-hotfix.1%2B1.8.9-fabric.jar",
+      "sha1": "6aaa8e3cbaa84de4600f0b2f932f46cc14550275",
+      "size": 24411
+    },
+    {
+      "path": "mods/numericalenchantments-1.0.2+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/HeyHGg62/versions/RsOSfP2Y/numericalenchantments-1.0.2%2B1.8.9-fabric.jar",
+      "sha1": "06aca14d17663cd919a25badc8c52cbba0289ef4",
+      "size": 10898
+    },
+    {
+      "path": "mods/O-ItemPhysicLite-1.1.1.jar",
+      "url": "https://cdn.modrinth.com/data/hEEywddE/versions/jIZ9eX42/O-ItemPhysicLite-1.1.1.jar",
+      "sha1": "ecf6924048c380ee3049baf06cdb2507e2250c79",
+      "size": 7281
+    },
+    {
+      "path": "mods/OneConfig-1.8.9-ornithe-1.8.0.jar",
+      "url": "https://cdn.modrinth.com/data/AibBIVmj/versions/3Vc4G99C/OneConfig-1.8.9-ornithe-1.8.0.jar",
+      "sha1": "fabd645ac4b38f7dd0f95079b761d4cfa4369bce",
+      "size": 15857628
+    },
+    {
+      "path": "mods/ornithe-standard-libraries-0.22.2.jar",
+      "url": "https://cdn.modrinth.com/data/EHGtwpJv/versions/hZiJswqZ/ornithe-standard-libraries-0.22.2.jar",
+      "sha1": "a82b050cd50e118fb4f8579f8dc1d37d6f942dd9",
+      "size": 5386281
+    },
+    {
+      "path": "mods/overflowanimations-5.1.11+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/4Hfmgaef/versions/8Kjz2TjY/overflowanimations-5.1.11%2B1.8.9-fabric.jar",
+      "sha1": "47b73426fa5fdd9d11425851a153c8ab8d8d2ab9",
+      "size": 510250
+    },
+    {
+      "path": "mods/overflowparticles-1.2.6+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/61g97TVF/versions/ZQjMV2Sb/overflowparticles-1.2.6%2B1.8.9.jar",
+      "sha1": "fbcfb913d2c6be7b03e3789140fbd3c92fea1857",
+      "size": 136582
+    },
+    {
+      "path": "mods/overlaytweaks-2.0.1+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/wql2D9Gj/versions/Ux9YRGsA/overlaytweaks-2.0.1%2B1.8.9-fabric.jar",
+      "sha1": "d536b25c1384e6d3bd482594e717b8785beebf4e",
+      "size": 17127
+    },
+    {
+      "path": "mods/packed_packs-2.3.2+1.8.9.jar",
+      "url": "https://github.com/awruff/packed_packs/releases/download/2.3.2%2B1.8.9/packed_packs-2.3.2%2B1.8.9.jar",
+      "sha1": "61ae4d7715e9932a60fe5e9a22c214973ab9d7b8",
+      "size": 122920
+    },
+    {
+      "path": "mods/polyblur-2.2.11+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/xT45UG5o/versions/Dez1w99Z/polyblur-2.2.11%2B1.8.9.jar",
+      "sha1": "4d78ee69701c5d29e6e10178a38e58943bc9b3a7",
+      "size": 105991
+    },
+    {
+      "path": "mods/polycrosshair-2.0.10+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/obfJASPU/versions/J99fTULP/polycrosshair-2.0.10%2B1.8.9.jar",
+      "sha1": "140030e8032557f4651591fbab5546b3dfb19d28",
+      "size": 212696
+    },
+    {
+      "path": "mods/polyhitbox-1.4.3+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/Mptc0jo6/versions/Fkit1WYB/polyhitbox-1.4.3%2B1.8.9.jar",
+      "sha1": "926bb18b7a45f8514283011c554f5312f7cadc6a",
+      "size": 116227
+    },
+    {
+      "path": "mods/polynametag-1.2.6+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/HK3p7LMj/versions/c1ZEQhZT/polynametag-1.2.6%2B1.8.9.jar",
+      "sha1": "e028ddc502e59209123b758adf1183327ed2bf9c",
+      "size": 91362
+    },
+    {
+      "path": "mods/polyplus-2.1.6+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/Iw9mZi4a/versions/e9DRUIQx/polyplus-2.1.6%2B1.8.9.jar",
+      "sha1": "a076813d8ba8c97ae95971a741d7c294517c2bda",
+      "size": 75189065
+    },
+    {
+      "path": "mods/polysprint-1.3.5+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/i9xRThb3/versions/QM7WKr4K/polysprint-1.3.5%2B1.8.9.jar",
+      "sha1": "f53270070ce967a91b852bab6e6c7a2a932b2ecd",
+      "size": 98966
+    },
+    {
+      "path": "mods/polytime-1.3.4+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/m3kNp1iP/versions/hY0TFU60/polytime-1.3.4%2B1.8.9.jar",
+      "sha1": "58873314ff46ba65d3c8b40aae01e7a019396650",
+      "size": 142821
+    },
+    {
+      "path": "mods/polyweather-1.3.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/r8Cr8YRg/versions/I2XTVZ46/polyweather-1.3.2%2B1.8.9.jar",
+      "sha1": "e6851af3a39f1009e01a75f678762a9e108778a6",
+      "size": 85875
+    },
+    {
+      "path": "mods/PolyZoom-1.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/KRkUREPv/versions/K8JEvM6g/PolyZoom-1.0.3.jar",
+      "sha1": "2bf38bdb417a622fc5ae6ad726295454b0b03782",
+      "size": 18062
+    },
+    {
+      "path": "mods/pylon-0.2.8.jar",
+      "url": "https://cdn.modrinth.com/data/wx17t6U9/versions/zz9ReJww/pylon-0.2.8.jar",
+      "sha1": "e55a4b020393888d52f275e6ab298bb429427dbd",
+      "size": 15312680
+    },
+    {
+      "path": "mods/REDACTION-2.1.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/Gapz72zt/versions/WyJsBwqw/REDACTION-2.1.2%2B1.8.9.jar",
+      "sha1": "73f2dda565bd5a5c86a55d71c0c8a7a477c1f6dd",
+      "size": 606441
+    },
+    {
+      "path": "mods/rendertweaks-2.2.0-hotfix.1+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/1je3wJFn/versions/sd1v92qR/rendertweaks-2.2.0-hotfix.1%2B1.8.9-fabric.jar",
+      "sha1": "411aa22811d6bd076cc4b123d72e5f64e73b5dd3",
+      "size": 40937
+    },
+    {
+      "path": "mods/Sarcio-1.2.0-beta.1.jar",
+      "url": "https://github.com/Polyfrost/Sarcio/releases/download/v1.2.0-beta.1/Sarcio-1.2.0-beta.1.jar",
+      "sha1": "8721cbd5a59592c0e63f9f38d159ba68e41d216d",
+      "size": 3197918
+    },
+    {
+      "path": "mods/sciophobia-1.2.6+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/UlfKEvQE/versions/MhGkEwKe/sciophobia-1.2.6%2B1.8.9-fabric.jar",
+      "sha1": "b0dfe91fdba2179eb1985c4a92cd04bac16ae6b9",
+      "size": 26328
+    },
+    {
+      "path": "mods/screencapper-2.1.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/yzNFLSqx/versions/GKNsXl41/screencapper-2.1.2%2B1.8.9.jar",
+      "sha1": "451fcd993f5ded8e4a6ae82720bba678101844a1",
+      "size": 607431
+    },
+    {
+      "path": "mods/scrolltweaks-1.0.7+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/8MEn1Qsz/versions/oLNeNkt9/scrolltweaks-1.0.7%2B1.8.9-fabric.jar",
+      "sha1": "4464a247945913fdd5041424a604fb870744fe6b",
+      "size": 33898
+    },
+    {
+      "path": "mods/shaketweaks-1.2.3+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/plzVz20Z/versions/8FWaMoL7/shaketweaks-1.2.3%2B1.8.9-fabric.jar",
+      "sha1": "4910927789b7eadffffff2c3d57637f9772e634f",
+      "size": 11663
+    },
+    {
+      "path": "mods/slipstream-1.8.9-0.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/XDGYMuZ6/versions/7yvc7d4F/slipstream-1.8.9-0.1.0.jar",
+      "sha1": "f4fc1592fff35640b87969b7457bf3d2b7e25ce6",
+      "size": 194995
+    },
+    {
+      "path": "mods/smartsearch-1.2.2-ornithe.jar",
+      "url": "https://cdn.modrinth.com/data/N5EQhK31/versions/93KATZ6d/smartsearch-1.2.2-ornithe.jar",
+      "sha1": "dc50192fb900bf65c81665194d6d61d9975649fe",
+      "size": 61225918
+    },
+    {
+      "path": "mods/smoothscrollingrefurbished-1.10.0+1.8.9.jar",
+      "url": "https://github.com/awruff/SmoothScrollingRefurbished/releases/download/1.10.0%2Bmc1.8.9/smoothscrollingrefurbished-1.10.0+1.8.9.jar",
+      "sha1": "8294da44aebe17939980843b9aa387af493625d3",
+      "size": 12180
+    },
+    {
+      "path": "mods/smoothskies-2.12.2+1.8.9-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/uvlgIwBD/versions/3WSoosE4/smoothskies-2.12.2%2B1.8.9-fabric.jar",
+      "sha1": "a29df4413daf5a1ac5819dbe27658f3f9dbb7555",
+      "size": 13867
+    },
+    {
+      "path": "mods/soundfix-1.2.0+mc1.8.9.jar",
+      "url": "https://github.com/saadndm/soundfix/releases/download/v1.2.0/soundfix-1.2.0%2Bmc1.8.9.jar",
+      "sha1": "fb1217c0f8ecfae251cd40b38b02cd7c4679cc78",
+      "size": 95252,
+      "disabled": true
+    },
+    {
+      "path": "mods/soundtweaks-1.0.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/7hJZhArg/versions/7m7R8syM/soundtweaks-1.0.2%2B1.8.9.jar",
+      "sha1": "e2a8b8b9a06599dac52455531bb0bc23a0847946",
+      "size": 25336
+    },
+    {
+      "path": "mods/spark-1.10.194-ornithe-1.8.9.jar",
+      "url": "https://github.com/Polyfrost/spark/releases/download/1.10.194%2Bmc1.8.9/spark-1.10.194-ornithe-1.8.9.jar",
+      "sha1": "54911edd440ec0e3df4443da98522a226562c67f",
+      "size": 4102542
+    },
+    {
+      "path": "mods/tipper-1.0.2+mc1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/Uwb6VzvA/versions/8e99E1el/tipper-1.0.2%2Bmc1.8.9.jar",
+      "sha1": "cca91651603866d779c1dbc0ce8c248efdac2af7",
+      "size": 94347
+    },
+    {
+      "path": "mods/Tooltip-Scroll-Ornithe-1.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/krmfSula/versions/hBrad5vH/Tooltip-Scroll-Ornithe-1.1.0.jar",
+      "sha1": "8b246cbb0f7f0e7e87a812994ae5b2349992178c",
+      "size": 27567
+    },
+    {
+      "path": "mods/vanillahud-3.5.10+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/pWXJaKrX/versions/Q0t8u1yL/vanillahud-3.5.10%2B1.8.9.jar",
+      "sha1": "d0539f0612488a1db712e5f6906770f3f7573bfa",
+      "size": 223727
+    },
+    {
+      "path": "mods/vignettetweaks-2.1.4+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/SIRG6coC/versions/OUiStn7a/vignettetweaks-2.1.4%2B1.8.9.jar",
+      "sha1": "1eea7cbdb7a6a60662ce9e01cad386bd5f8c7761",
+      "size": 18016
+    },
+    {
+      "path": "mods/WindowsPriorityBoost-1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/7ZoK90Xo/versions/ZKOItDNB/WindowsPriorityBoost-1.0.0.jar",
+      "sha1": "1d069d8c141083ac762451ca48514fb3868a976c",
+      "size": 3130093
+    },
+    {
+      "path": "resourcepacks/NewDefault+mc1.8.9.zip",
+      "url": "https://github.com/awruff/NewDefault/releases/download/build.1%2Bmc1.8.9/NewDefault%2Bmc1.8.9.zip",
+      "sha1": "3c2adaa32cf142aa5fd9d7ea02cfa48685e3d529",
+      "size": 2031137
+    },
+    {
+      "path": "mods/AxolotlClient-3.2.2+1.8.9.jar",
+      "url": "https://cdn.modrinth.com/data/p2rxzX0q/versions/GURKlmNL/AxolotlClient-3.2.2%2B1.8.9.jar",
+      "sha1": "335a450929daa6b151a44cf39170da3619ea057e",
+      "size": 12087609
+    }
+  ]
+}
