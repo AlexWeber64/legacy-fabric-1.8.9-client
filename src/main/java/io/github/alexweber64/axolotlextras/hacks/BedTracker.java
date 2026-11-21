@@ -281,7 +281,7 @@ final class BedTracker {
 			if (dx * dx + dz * dz > PLAYER_REACH * PLAYER_REACH || Math.abs(dy) > 6) {
 				continue;
 			}
-			if (HackRenderer.isNpc(player) || (player != client.player && client.getNetworkHandler() != null
+			if (HackMath.isNpc(player.getUuid()) || (player != client.player && client.getNetworkHandler() != null
 				&& client.getNetworkHandler().getOnlinePlayer(player.getUuid()) == null)) {
 				continue; // an NPC
 			}

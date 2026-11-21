@@ -11,9 +11,7 @@
 		"HackWorldRenderMixin",
 		"HackHudMixin",
 		"NoBlindnessMixin",
-		"HiddenTrailMixin",
-		"ArchTabMixin",
-		"ArchTooltipMixin"
+		"HiddenTrailMixin"
 	],
 	"injectors": {
 		"defaultRequire": 0

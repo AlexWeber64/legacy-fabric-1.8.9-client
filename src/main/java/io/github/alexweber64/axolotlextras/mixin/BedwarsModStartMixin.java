@@ -2,9 +2,6 @@ package io.github.alexweber64.axolotlextras.mixin;
 
 import io.github.alexweber64.axolotlextras.ChatText;
 import io.github.alexweber64.axolotlextras.ExtrasLog;
-import io.github.alexweber64.axolotlextras.ExtrasModule;
-import io.github.alexweber64.axolotlextras.bedwars.ArchMc;
-import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.GameStartWatcher;
 import io.github.axolotlclient.AxolotlClient;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsGame;
@@ -16,7 +13,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
@@ -40,32 +36,12 @@ public abstract class BedwarsModStartMixin {
 	@Unique
 	private final GameStartWatcher axolotlextras$startWatcher = new GameStartWatcher();
 
-	@Unique
-	private final ArchMc.ChatTranslator axolotlextras$archChat = new ArchMc.ChatTranslator();
-
 	@Inject(method = "onMessage", at = @At("HEAD"), require = 0)
 	private void axolotlextras$startOnBanner(ReceiveChatMessageEvent event, CallbackInfo ci) {
 		String line = ChatText.plain(event.getFormattedMessage());
 		if (axolotlextras$startWatcher.onLine(line) && currentGame == null && isEnabled() && targetTick < 0) {
 			targetTick = Minecraft.getInstance().gui.getTicks() + 10;
 			ExtrasLog.LOGGER.info("[Extras] Bed Wars game start seen (" + axolotlextras$startWatcher.lastTitle() + ")");
-		} else if (ExtrasModule.ARCH_BEDWARS.get() && ArchMc.isCountdownEnd(line) && currentGame == null && isEnabled()
-			&& targetTick < 0 && ArchStats.onArch()) {
-			// Arch prints no start banner: the game begins about a second after the countdown ends
-			targetTick = Minecraft.getInstance().gui.getTicks() + 30;
-			ExtrasLog.LOGGER.info("[Extras] Bed Wars game start seen (Arch MC countdown)");
 		}
-	}
-
-	/**
-	 * On Arch MC, AxolotlClient reads each chat line in Hypixel's wording (beds, eliminations, deaths, the end of the game),
-	 * so it can follow the game. Only what AxolotlClient reads changes, not the chat that is shown.
-	 */
-	@ModifyVariable(method = "onMessage", at = @At(value = "STORE"), ordinal = 0, require = 0)
-	private String axolotlextras$archWording(String rawMessage) {
-		if (rawMessage == null || !ExtrasModule.ARCH_BEDWARS.get() || !ArchStats.onArch()) {
-			return rawMessage;
-		}
-		return axolotlextras$archChat.toHypixel(rawMessage);
 	}
 }

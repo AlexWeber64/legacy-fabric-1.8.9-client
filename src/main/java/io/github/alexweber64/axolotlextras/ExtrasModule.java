@@ -3,8 +3,6 @@ package io.github.alexweber64.axolotlextras;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.alexweber64.axolotlextras.bedwars.ArchMc;
-import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.ChatStat;
 import io.github.alexweber64.axolotlextras.bedwars.ResourceCounterHud;
 import io.github.alexweber64.axolotlextras.bedwars.StatAnnouncer;
@@ -345,18 +343,6 @@ public class ExtrasModule extends AbstractModule {
 	/** Bed Wars tab list shows the kill/death ratio to the left of the health number. On by default. */
 	public static final BooleanOption KDR_TAB = new BooleanOption("axolotlextras.kdrTab", true);
 
-	/** Arch MC: its Bed Wars games are followed like Hypixel's (start, beds, deaths, end). On by default. */
-	public static final BooleanOption ARCH_BEDWARS = new BooleanOption("axolotlextras.archBedWars", true);
-
-	/** Arch MC: FKDR (from the Hypixel API) after names in the tab list and in the team menu. On by default. */
-	public static final BooleanOption ARCH_FKDR = new BooleanOption("axolotlextras.archFkdr", true);
-
-	/**
-	 * Arch MC: for players without a Mojang UUID, find it from the name at api.mojang.com before asking Hypixel. Sends
-	 * player names to Mojang. On by default.
-	 */
-	public static final BooleanOption ARCH_NAME_LOOKUP = new BooleanOption("axolotlextras.archNameLookup", true);
-
 	/**
 	 * Shows Hypixel's own text for deaths, broken beds, eliminated teams and disconnects instead of AxolotlClient's short
 	 * rewritten ones, with the stats it added still shown next to them. On by default.
@@ -410,7 +396,7 @@ public class ExtrasModule extends AbstractModule {
 	public void init() {
 		CATEGORY.add(new GenericOption("axolotlextras.openMenu", "axolotlextras.openMenuLabel",
 			() -> client.openScreen(new ExtrasScreen(client.screen))));
-		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, ARCH_BEDWARS, ARCH_FKDR, ARCH_NAME_LOOKUP, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
+		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
 			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY);
 		AxolotlClient.config().addCategory(CATEGORY);
 
@@ -489,11 +475,9 @@ public class ExtrasModule extends AbstractModule {
 
 		Events.RECEIVE_CHAT_MESSAGE.register(event -> {
 			String line = ChatText.plain(event.getFormattedMessage());
-			boolean archStart = ARCH_BEDWARS.get() && ArchMc.isCountdownEnd(line) && ArchStats.onArch();
-			if (GAME_START.onLine(line) || archStart) {
+			if (GAME_START.onLine(line)) {
 				resourceCounter.onGameStart();
-				// Arch prints no start banner, only "The game starts in 1 second!": you reach your island a second later
-				HackRenderer.onGameStart(archStart ? 60 : 40);
+				HackRenderer.onGameStart();
 				upgradeDisplay.onGameStart();
 				if (CHAT_STATS.get()) {
 					STAT_ANNOUNCER.onGameStart();

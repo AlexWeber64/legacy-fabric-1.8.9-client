@@ -64,15 +64,6 @@ public final class StatsLoader {
 		}
 	});
 
-	/** Returned while no key can work, without asking Hypixel. */
-	private static final Entry NO_KEY = new Entry();
-
-	static {
-		NO_KEY.state = State.UNKNOWN;
-	}
-
-	/** The key Hypixel last refused, so it is not tried again for every player. A new key is tried right away. */
-	private static volatile String rejectedKey;
 	private static volatile long pausedUntil;
 	private static volatile boolean keyProblemLogged;
 	private static volatile boolean pauseLogged;
@@ -86,9 +77,6 @@ public final class StatsLoader {
 	 * @param uuid the player's UUID without dashes
 	 */
 	public static Entry lookup(String uuid) {
-		if (keyUnusable()) {
-			return NO_KEY;
-		}
 		long now = System.currentTimeMillis();
 		Entry entry = ENTRIES.get(uuid);
 		if (entry == null) {
@@ -157,11 +145,8 @@ public final class StatsLoader {
 			}
 			if (outcome.kind == Kind.BAD_KEY) {
 				logKeyProblem("Hypixel did not accept the API key");
-				rejectedKey = key.trim();
 				if (entry.values == null) {
 					entry.state = State.UNKNOWN;
-					// asked again once a new key is set
-					ENTRIES.remove(uuid, entry);
 				}
 				return;
 			}
@@ -280,12 +265,6 @@ public final class StatsLoader {
 		} catch (NumberFormatException e) {
 			return fallback;
 		}
-	}
-
-	/** No API key is set, or Hypixel refused the one that is. */
-	public static boolean keyUnusable() {
-		String key = key();
-		return key == null || key.equals(rejectedKey);
 	}
 
 	private static String key() {

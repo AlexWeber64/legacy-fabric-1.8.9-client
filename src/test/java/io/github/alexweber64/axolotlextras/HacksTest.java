@@ -198,10 +198,6 @@ class HacksTest {
 		assertEquals(7, TeamGuess.fromTeamPrefix("§8§lS §8Alex"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("§f§lW §r§fSteve"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("§lW §rSteve"));
-		// Arch MC: Gray is a light gray "G", spectators a light gray "S"
-		assertEquals(7, TeamGuess.fromTeamPrefix("§7§lG §7GrayPlayer77"));
-		assertEquals(-1, TeamGuess.fromTeamPrefix("§7§lS§7 §7SpecPlayer_YT"));
-		assertEquals(-1, TeamGuess.fromTeamPrefix("§7§lS §7SpecPlayer_YT"));
 		assertEquals(2, TeamGuess.fromTeamPrefix("§a§lG §aTestPlayer"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("W Steve"));
 		// Spectators and eliminated players: plain gray, no letter.

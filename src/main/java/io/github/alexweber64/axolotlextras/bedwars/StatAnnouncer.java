@@ -131,9 +131,6 @@ public final class StatAnnouncer {
 	/** A player the loader found no stats for (nicked, or no valid key) will not get any, so there is no point in waiting. */
 	private static boolean settledWithoutStats(BedwarsPlayer p) {
 		try {
-			if (ArchStats.onArch() && !ArchMc.isMojangUuid(p.getProfile().br$getId())) {
-				return true;
-			}
 			return StatsLoader.isSettled(p.getProfile().br$getId().toString().replace("-", ""));
 		} catch (RuntimeException e) {
 			return false;
@@ -144,10 +141,6 @@ public final class StatAnnouncer {
 	private static String valueFor(ChatStat stat, BedwarsPlayer player) {
 		BedwarsPlayerStats s = player.getStats();
 		if (s == null || !(s instanceof StatsOrigin) || ((StatsOrigin) s).axolotlextras$isGenerated()) {
-			return null;
-		}
-		// Arch MC gives most players offline UUIDs, which Hypixel knows nothing about: their "stats" are all zero, not real
-		if (ArchStats.onArch() && !ArchMc.isMojangUuid(player.getProfile().br$getId())) {
 			return null;
 		}
 		return stat.format(new ChatStat.Counts(s.getKills(), s.getDeaths(), s.getFinalKills(), s.getFinalDeaths(),

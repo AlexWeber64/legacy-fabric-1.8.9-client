@@ -216,7 +216,7 @@ final class Projectiles {
 		Trajectory.Collider blocks = blockCollider(world);
 		List<PlayerEntity> others = new ArrayList<>();
 		for (PlayerEntity player : world.players) {
-			if (player != me && !player.removed && player.isAlive() && !HackRenderer.isNpc(player)) {
+			if (player != me && !player.removed && player.isAlive() && !HackMath.isNpc(player.getUuid())) {
 				others.add(player);
 			}
 		}

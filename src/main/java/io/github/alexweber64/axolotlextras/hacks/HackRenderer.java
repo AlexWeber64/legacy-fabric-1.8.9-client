@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
-import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.ResourceMath;
 import io.github.alexweber64.axolotlextras.ui.RoundedRect;
 import io.github.axolotlclient.AxolotlClient;
@@ -97,11 +96,6 @@ public final class HackRenderer {
 	/** True once names carry team colours: the sidebar shows your team, or the game start was seen. */
 	private static boolean gameRunning;
 	/**
-	 * Whether a version 2 UUID marks an NPC (Hypixel). Off on Arch MC, which hands real players UUIDs of its own; NPCs
-	 * there are still left out by the tab list check.
-	 */
-	private static boolean npcByUuid = true;
-	/**
 	 * True once your own name had a Bed Wars team prefix ("§9§lB You") in this world. Then every player in the game has
 	 * one, and a player without it is a spectator, an eliminated player or a player waiting to respawn (Hypixel turns
 	 * their name gray for that, and they reappear next to your bed still gray for a moment). It stays true while you are
@@ -154,16 +148,11 @@ public final class HackRenderer {
 
 	/** A Bed Wars game started: two seconds from now you stand on your own island, which tells which bed is yours. */
 	public static void onGameStart() {
-		onGameStart(40);
-	}
-
-	/** @param ticksToIsland how long after the start line you stand on your own island */
-	public static void onGameStart(int ticksToIsland) {
 		ownBedSpot = null;
 		ownBedBroken = false;
 		spawn = null;
 		spawnTick = -1;
-		spawnCountdown = ticksToIsland;
+		spawnCountdown = 40;
 	}
 
 	// ------------------------------------------------------------------------------------------------------------ tick
@@ -176,7 +165,6 @@ public final class HackRenderer {
 			return;
 		}
 		ticks++;
-		npcByUuid = !ArchStats.onArch();
 		if (spawnCountdown >= 0 && spawnCountdown-- == 0) {
 			spawn = new double[] {client.player.x, client.player.z};
 			spawnTick = ticks;
@@ -729,7 +717,7 @@ public final class HackRenderer {
 			if (player == client.player || player == camera || player.removed || (!dying && !player.isAlive())) {
 				continue;
 			}
-			if (isNpc(player)) {
+			if (HackMath.isNpc(player.getUuid())) {
 				continue;
 			}
 			if (client.getNetworkHandler() != null && client.getNetworkHandler().getOnlinePlayer(player.getUuid()) == null) {
@@ -783,11 +771,6 @@ public final class HackRenderer {
 		}
 		int team = TeamGuess.ofPlayer(player.getDisplayName().getFormattedString(), prefixesInUse);
 		return ownTeam != TeamGuess.UNKNOWN && team == ownTeam;
-	}
-
-	/** An NPC by its UUID, where the server's UUIDs tell (see {@link #npcByUuid}). */
-	static boolean isNpc(PlayerEntity player) {
-		return npcByUuid && HackMath.isNpc(player.getUuid());
 	}
 
 	/** See {@link #prefixesInUse}. */
