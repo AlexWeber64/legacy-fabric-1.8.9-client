@@ -57,7 +57,7 @@ class GameStartWatcherTest {
 	@Test
 	void theEndOfAGameIsNotAStart() {
 		// Lines from a doubles game end on 2026-11-17: the same banner and title as a start.
-		assertEquals(0, starts("Cyverno was killed by _Raiinn. FINAL KILL!", "You have been eliminated!", BAR,
+		assertEquals(0, starts("TestPlayer was killed by _Raiinn. FINAL KILL!", "You have been eliminated!", BAR,
 			"                                  Bed Wars", "", "                  Red - [VIP] _Raiinn, [MVP++] HADN0T", "",
 			"                        1st Killer - Noricake - 9", "                       2nd Killer - hqndscme - 9", "", BAR));
 		assertEquals(0, starts(BAR, "Bed Wars", "", "1st Killer - Noricake - 9", BAR));
@@ -72,6 +72,6 @@ class GameStartWatcherTest {
 	@Test
 	void twoGamesInARowStartTwice() {
 		assertEquals(2, starts(BAR, "Bed Wars", "", "Protect your bed and destroy the enemy beds.", BAR,
-			"Sending you to mini82AQ!", "Cyverno has joined (3/16)!", BAR, "Bed Wars Lucky Blocks", BAR));
+			"Sending you to mini82AQ!", "TestPlayer has joined (3/16)!", BAR, "Bed Wars Lucky Blocks", BAR));
 	}
 }

@@ -1,9 +1,9 @@
 package io.github.alexweber64.axolotlextras.mixin;
 
-import com.mojang.blaze3d.platform.GlStateManager;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import io.github.alexweber64.axolotlextras.perf.FrameBench;
 import net.minecraft.client.render.GameRenderer;
+import net.minecraft.client.render.platform.GlStateManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,7 +22,7 @@ public class GameRendererMixin {
 		FrameBench.onFrame();
 	}
 
-	@Inject(method = "renderFog", at = @At("RETURN"))
+	@Inject(method = "setupFog", at = @At("RETURN"))
 	private void axolotlextras$noFog(int mode, float tickDelta, CallbackInfo ci) {
 		if (ExtrasModule.NO_FOG.get()) {
 			GlStateManager.disableFog();

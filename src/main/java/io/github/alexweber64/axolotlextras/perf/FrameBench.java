@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.perf;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.io.IOException;
 import java.lang.management.GarbageCollectorMXBean;
 import java.lang.management.ManagementFactory;
@@ -12,14 +13,14 @@ import java.util.Locale;
 
 import io.github.axolotlclient.AxolotlClient;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.particle.ParticleType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
+import net.minecraft.client.options.KeyBinding;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.decoration.ArmorStandEntity;
-import net.minecraft.entity.passive.VillagerEntity;
-import net.minecraft.entity.player.ClientPlayerEntity;
+import net.minecraft.entity.living.ArmorStandEntity;
+import net.minecraft.entity.living.mob.passive.VillagerEntity;
+import net.minecraft.entity.particle.ParticleType;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 
@@ -50,7 +51,7 @@ public final class FrameBench {
 	private static final java.util.Random RANDOM = new java.util.Random(42);
 	private static final java.util.List<Entity> SCENE_ENTITIES = new java.util.ArrayList<>();
 	private static final ParticleType[] PARTICLE_TYPES = {
-		ParticleType.SMOKE_LARGE, ParticleType.EXPLOSION, ParticleType.FIRE, ParticleType.CRIT};
+		ParticleType.SMOKE_LARGE, ParticleType.EXPLOSION_NORMAL, ParticleType.FLAME, ParticleType.CRIT};
 
 	private FrameBench() {
 	}
@@ -63,7 +64,7 @@ public final class FrameBench {
 	public static void start(String name, int seconds, int particles) {
 		scene = particles >= 0;
 		if (scene && SCENE_ENTITIES.isEmpty()) {
-			spawnScene(MinecraftClient.getInstance());
+			spawnScene(Minecraft.getInstance());
 		}
 		particlesPerTick = particles;
 		sceneTicks = 0;
@@ -75,7 +76,7 @@ public final class FrameBench {
 		gcCountStart = gcCount();
 		gcMillisStart = gcMillis();
 		running = true;
-		AxolotlClient.LOGGER.info("[Extras] BENCH started: " + label + " for " + seconds + " s");
+		ExtrasLog.LOGGER.info("[Extras] BENCH started: " + label + " for " + seconds + " s");
 	}
 
 	public static boolean isRunning() {
@@ -87,7 +88,7 @@ public final class FrameBench {
 	 * name tags, 16 invisible armor stands with visible names (the hologram lines over generators) and 16 item drops. They
 	 * exist on this client only, so they cost rendering time but no server time, and appear instantly.
 	 */
-	private static void spawnScene(MinecraftClient client) {
+	private static void spawnScene(Minecraft client) {
 		if (client.world == null || client.player == null) {
 			return;
 		}
@@ -111,19 +112,19 @@ public final class FrameBench {
 			addToScene(client, new ItemEntity(client.world, 0, 0, 0, new ItemStack(Items.IRON_INGOT)),
 				px - 8 + (i % 4) * 5, py + 0.5, pz - 6 + (i / 4) * 4);
 		}
-		AxolotlClient.LOGGER.info("[Extras] BENCH scene: " + SCENE_ENTITIES.size() + " entities (32 villagers, 16 named armor stands, 16 items)");
+		ExtrasLog.LOGGER.info("[Extras] BENCH scene: " + SCENE_ENTITIES.size() + " entities (32 villagers, 16 named armor stands, 16 items)");
 	}
 
-	private static void addToScene(MinecraftClient client, Entity entity, double x, double y, double z) {
-		entity.refreshPositionAndAngles(x, y, z, RANDOM.nextInt(360), 0);
-		if (client.world.spawnEntity(entity)) {
+	private static void addToScene(Minecraft client, Entity entity, double x, double y, double z) {
+		entity.setPositionAndAngles(x, y, z, RANDOM.nextInt(360), 0);
+		if (client.world.addEntity(entity)) {
 			SCENE_ENTITIES.add(entity);
 		}
 	}
 
 	/** Removes the entities {@link #spawnScene} added. */
 	public static void clearScene() {
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		for (Entity entity : SCENE_ENTITIES) {
 			if (client.world != null) {
 				client.world.removeEntity(entity);
@@ -133,20 +134,20 @@ public final class FrameBench {
 	}
 
 	/** Called once per client tick: plays the movement scene while a recording with a scene is running. */
-	public static void onTick(MinecraftClient client) {
-		if (!running || !scene || client.player == null || client.world == null || client.currentScreen != null) {
+	public static void onTick(Minecraft client) {
+		if (!running || !scene || client.player == null || client.world == null || client.screen != null) {
 			return;
 		}
-		ClientPlayerEntity player = client.player;
+		LocalClientPlayerEntity player = client.player;
 		sceneTicks++;
 		ForcedInput.install(client);
 		ForcedInput.forward = true;
 		ForcedInput.jump = true;
-		KeyBinding.setKeyPressed(client.options.sprintKey.getCode(), true);
+		KeyBinding.set(client.options.sprintKey.getKeyCode(), true);
 		float direction = (sceneTicks / 80) % 2 == 0 ? 1f : -1f;
-		player.prevYaw = player.yaw;
+		player.lastYaw = player.yaw;
 		player.yaw += 3.5f * direction;
-		player.prevPitch = player.pitch;
+		player.lastPitch = player.pitch;
 		player.pitch = (float) (10 * Math.sin(sceneTicks * 0.05));
 		for (int i = 0; i < particlesPerTick; i++) {
 			double x = player.x + (RANDOM.nextDouble() - 0.5) * 8;
@@ -157,7 +158,7 @@ public final class FrameBench {
 		}
 		if (sceneTicks % 5 == 0) {
 			try {
-				particlePeak = Math.max(particlePeak, Integer.parseInt(client.particleManager.getDebugString().trim()));
+				particlePeak = Math.max(particlePeak, Integer.parseInt(client.particleManager.getDebugInfo().trim()));
 			} catch (NumberFormatException ignored) {
 				// the count is only reported when it can be read
 			}
@@ -169,9 +170,9 @@ public final class FrameBench {
 			return;
 		}
 		scene = false;
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		ForcedInput.releaseAll();
-		KeyBinding.setKeyPressed(client.options.sprintKey.getCode(), false);
+		KeyBinding.set(client.options.sprintKey.getKeyCode(), false);
 	}
 
 	/** Called once per frame, at the start of the game renderer. */
@@ -199,7 +200,7 @@ public final class FrameBench {
 		BenchStats stats = BenchStats.compute(ms, count);
 		String line = String.format(Locale.ROOT, "%s | %s | gc runs=%d gc ms=%d%s", label, stats,
 			gcCount() - gcCountStart, gcMillis() - gcMillisStart, hadScene ? " particlesPeak=" + particlePeak : "");
-		AxolotlClient.LOGGER.info("[Extras] BENCH " + line);
+		ExtrasLog.LOGGER.info("[Extras] BENCH " + line);
 		try {
 			Path dir = FabricLoader.getInstance().getConfigDir().resolve("axolotl-extras-bench");
 			Files.createDirectories(dir);
@@ -211,7 +212,7 @@ public final class FrameBench {
 			}
 			Files.write(dir.resolve(label + ".csv"), csv.toString().getBytes(StandardCharsets.UTF_8));
 		} catch (IOException e) {
-			AxolotlClient.LOGGER.error("[Extras] BENCH could not write results: " + e);
+			ExtrasLog.LOGGER.error("[Extras] BENCH could not write results: " + e);
 		}
 	}
 

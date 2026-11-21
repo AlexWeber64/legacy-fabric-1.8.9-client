@@ -2,12 +2,13 @@ package io.github.alexweber64.axolotlextras.hacks;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import io.github.axolotlclient.bridge.util.AxoIdentifier;
+import io.github.axolotlclient.bridge.render.AxoRenderContext;
+import net.minecraft.client.Minecraft;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
-import io.github.axolotlclient.AxolotlClientConfig.options.Option;
-import io.github.axolotlclient.modules.hud.gui.AbstractHudEntry;
+import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
+import io.github.axolotlclient.modules.hud.gui.entry.AbstractHudEntry;
 import io.github.axolotlclient.modules.hud.util.DrawPosition;
-import net.minecraft.util.Identifier;
 
 /**
  * The radar's place in AxolotlClient's HUD editor, so it can be dragged like any HUD module. It is shown whenever the
@@ -16,7 +17,9 @@ import net.minecraft.util.Identifier;
  */
 public class RadarHud extends AbstractHudEntry {
 
-	public static final Identifier ID = new Identifier("axolotlextras", "extrasradar");
+	private final Minecraft mc = Minecraft.getInstance();
+
+	public static final AxoIdentifier ID = AxoIdentifier.of("axolotlextras", "extrasradar");
 
 	public RadarHud() {
 		super(100, 100);
@@ -34,16 +37,16 @@ public class RadarHud extends AbstractHudEntry {
 	}
 
 	@Override
-	public void render(float delta) {
+	public void render(AxoRenderContext ctx, float delta) {
 		DrawPosition pos = fitSize();
 		HackRenderer.renderRadar(pos.x, pos.y, delta);
 	}
 
 	/** In the HUD editor: the usual hover box, and the radar itself on top (the world is there behind the editor). */
 	@Override
-	public void renderPlaceholder(float delta) {
+	public void renderPlaceholder(AxoRenderContext ctx, float delta) {
 		DrawPosition pos = fitSize();
-		renderPlaceholderBackground();
+		renderPlaceholderBackground(ctx);
 		HackRenderer.renderRadar(pos.x, pos.y, delta);
 	}
 
@@ -85,7 +88,7 @@ public class RadarHud extends AbstractHudEntry {
 	}
 
 	@Override
-	public Identifier getId() {
+	public AxoIdentifier getId() {
 		return ID;
 	}
 }

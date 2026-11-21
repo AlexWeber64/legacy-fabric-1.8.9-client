@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.hacks;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
 import java.util.ArrayList;
@@ -9,37 +10,37 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-
-import com.mojang.blaze3d.platform.GlStateManager;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
+import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.ResourceMath;
 import io.github.alexweber64.axolotlextras.ui.RoundedRect;
 import io.github.axolotlclient.AxolotlClient;
-import io.github.axolotlclient.AxolotlClientConfig.options.IntegerOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
 import io.github.axolotlclient.modules.hud.util.ItemUtil;
 import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.particle.ParticleType;
-import net.minecraft.client.util.Window;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.render.Window;
+import net.minecraft.client.render.platform.GlStateManager;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.decoration.ArmorStandEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.effect.StatusEffect;
-import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.living.ArmorStandEntity;
+import net.minecraft.entity.living.LivingEntity;
+import net.minecraft.entity.living.effect.StatusEffect;
+import net.minecraft.entity.living.effect.StatusEffectInstance;
+import net.minecraft.entity.living.player.PlayerEntity;
+import net.minecraft.entity.particle.ParticleType;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.PotionItem;
-import net.minecraft.scoreboard.AbstractTeam;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.scoreboard.ScoreboardPlayerScore;
-import net.minecraft.scoreboard.Team;
+import net.minecraft.scoreboard.ScoreboardScore;
+import net.minecraft.scoreboard.team.AbstractTeam;
+import net.minecraft.scoreboard.team.Team;
 import net.minecraft.text.LiteralText;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -96,6 +97,11 @@ public final class HackRenderer {
 	/** True once names carry team colours: the sidebar shows your team, or the game start was seen. */
 	private static boolean gameRunning;
 	/**
+	 * Whether a version 2 UUID marks an NPC (Hypixel). Off on Arch MC, which hands real players UUIDs of its own; NPCs
+	 * there are still left out by the tab list check.
+	 */
+	private static boolean npcByUuid = true;
+	/**
 	 * True once your own name had a Bed Wars team prefix ("§9§lB You") in this world. Then every player in the game has
 	 * one, and a player without it is a spectator, an eliminated player or a player waiting to respawn (Hypixel turns
 	 * their name gray for that, and they reappear next to your bed still gray for a moment). It stays true while you are
@@ -148,16 +154,21 @@ public final class HackRenderer {
 
 	/** A Bed Wars game started: two seconds from now you stand on your own island, which tells which bed is yours. */
 	public static void onGameStart() {
+		onGameStart(40);
+	}
+
+	/** @param ticksToIsland how long after the start line you stand on your own island */
+	public static void onGameStart(int ticksToIsland) {
 		ownBedSpot = null;
 		ownBedBroken = false;
 		spawn = null;
 		spawnTick = -1;
-		spawnCountdown = 40;
+		spawnCountdown = ticksToIsland;
 	}
 
 	// ------------------------------------------------------------------------------------------------------------ tick
 
-	public static void tick(MinecraftClient client) {
+	public static void tick(Minecraft client) {
 		WATCH.tick();
 		ClientWorld world = client.world;
 		if (world == null || client.player == null) {
@@ -165,6 +176,7 @@ public final class HackRenderer {
 			return;
 		}
 		ticks++;
+		npcByUuid = !ArchStats.onArch();
 		if (spawnCountdown >= 0 && spawnCountdown-- == 0) {
 			spawn = new double[] {client.player.x, client.player.z};
 			spawnTick = ticks;
@@ -243,8 +255,8 @@ public final class HackRenderer {
 	 * you are dead (your name is gray then); then the Bed Wars sidebar ("R Red: YOU"); then your name colour, but only
 	 * after the game start: in the waiting lobby names are in rank colours (VIP is green), which used to make you "Green".
 	 */
-	private static void findOwnTeam(MinecraftClient client, ClientWorld world) {
-		String ownName = client.player.getName().asFormattedString();
+	private static void findOwnTeam(Minecraft client, ClientWorld world) {
+		String ownName = client.player.getDisplayName().getFormattedString();
 		int team = TeamGuess.fromTeamPrefix(ownName);
 		if (team != TeamGuess.UNKNOWN) {
 			prefixesInUse = true;
@@ -265,13 +277,13 @@ public final class HackRenderer {
 	/** The team on the sidebar line that has "YOU" on it, or {@link TeamGuess#UNKNOWN}. */
 	private static int sidebarTeam(ClientWorld world) {
 		Scoreboard scoreboard = world.getScoreboard();
-		ScoreboardObjective sidebar = scoreboard.getObjectiveForSlot(1);
+		ScoreboardObjective sidebar = scoreboard.getDisplayObjective(1);
 		if (sidebar == null) {
 			return TeamGuess.UNKNOWN;
 		}
-		for (ScoreboardPlayerScore score : scoreboard.getAllPlayerScores(sidebar)) {
-			String name = score.getPlayerName();
-			int team = TeamGuess.fromSidebarLine(Team.decorateName(scoreboard.getPlayerTeam(name), name));
+		for (ScoreboardScore score : scoreboard.getScores(sidebar)) {
+			String name = score.getOwner();
+			int team = TeamGuess.fromSidebarLine(Team.getMemberDisplayName(scoreboard.getTeamOfMember(name), name));
 			if (team != TeamGuess.UNKNOWN) {
 				return team;
 			}
@@ -283,7 +295,7 @@ public final class HackRenderer {
 	 * Watches every enemy for going invisible (flagged on your side, or gone from your side right after holding the potion);
 	 * a new mark gets a chat line (only shown here, nothing is sent).
 	 */
-	private static void trackInvisible(MinecraftClient client) {
+	private static void trackInvisible(Minecraft client) {
 		Set<String> seen = new HashSet<>();
 		boolean needPotion = ExtrasModule.INVIS_NEED_POTION.get();
 		InvisTracker.Sighting s = new InvisTracker.Sighting();
@@ -294,8 +306,8 @@ public final class HackRenderer {
 				continue;
 			}
 			s.id = player.getUuid().toString();
-			s.entityId = player.getEntityId();
-			s.name = player.getName().asFormattedString();
+			s.entityId = player.getNetworkId();
+			s.name = player.getDisplayName().getFormattedString();
 			s.team = TeamGuess.ofPlayer(s.name, prefixesInUse);
 			s.invisible = player.isInvisible();
 			s.holdingPotion = holdsInvisPotion(player);
@@ -314,13 +326,13 @@ public final class HackRenderer {
 		}
 	}
 
-	private static void announce(MinecraftClient client, InvisTracker.Mark mark) {
+	private static void announce(Minecraft client, InvisTracker.Mark mark) {
 		if (mark == null) {
 			return;
 		}
 		LOG.info("[axolotl-extras] Invisibility Alert: {} ({})", mark.name.replaceAll("\u00a7.", ""),
 			mark.vanished ? "gone from your side after holding the potion" : "still sent, flagged invisible");
-		client.inGameHud.getChatHud().addMessage(new LiteralText("\u00a7bInvis \u00a7f" + mark.name
+		client.gui.getChat().addMessage(new LiteralText("\u00a7bInvis \u00a7f" + mark.name
 			+ " \u00a77went invisible " + markDistance(client, mark.x, mark.z)));
 		if (ExtrasModule.INVIS_SOUND.get()) {
 			client.player.playSound("note.pling", 1f, 0.8f);
@@ -335,13 +347,13 @@ public final class HackRenderer {
 	}
 
 	/** True when the hidden trail should take server events now. */
-	private static boolean trailActive(MinecraftClient client) {
+	private static boolean trailActive(Minecraft client) {
 		return ExtrasModule.HIDDEN_TRAIL.get() && gameRunning && client.world != null && client.player != null;
 	}
 
 	/** A sound the server played: a crumb when it tells where a player stands and nobody loaded is there. */
 	public static void onServerSound(String sound, double x, double y, double z) {
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		HiddenTrail.Kind kind = HiddenTrail.soundKind(sound);
 		if (kind == null || !trailActive(client) || explained(client, x, y, z)) {
 			return;
@@ -351,7 +363,7 @@ public final class HackRenderer {
 
 	/** A particle the server sent: footstep particles count like footstep sounds. */
 	public static void onServerParticle(ParticleType type, double x, double y, double z) {
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		if (type != ParticleType.FOOTSTEP || !trailActive(client) || explained(client, x, y, z)) {
 			return;
 		}
@@ -360,9 +372,9 @@ public final class HackRenderer {
 
 	/** A block being broken: a crumb when the one breaking it is not loaded on your side. */
 	public static void onBlockBreaking(int entityId, BlockPos pos, int progress) {
-		MinecraftClient client = MinecraftClient.getInstance();
-		if (progress < 0 || progress > 9 || !trailActive(client) || entityId == client.player.getEntityId()
-			|| client.world.getEntityById(entityId) != null) {
+		Minecraft client = Minecraft.getInstance();
+		if (progress < 0 || progress > 9 || !trailActive(client) || entityId == client.player.getNetworkId()
+			|| client.world.getEntity(entityId) != null) {
 			return;
 		}
 		addCrumb(client, pos.getX(), pos.getY(), pos.getZ(), HiddenTrail.Kind.BREAK, INVIS.byEntityId(entityId),
@@ -373,10 +385,10 @@ public final class HackRenderer {
 	 * True when a loaded player or mob (not an armor stand: generators carry those) stands at the spot, so the sound is
 	 * theirs. You count, too. Invisible ones do not: their steps go on the trail as well.
 	 */
-	private static boolean explained(MinecraftClient client, double x, double y, double z) {
-		for (Entity entity : client.world.getLoadedEntities()) {
+	private static boolean explained(Minecraft client, double x, double y, double z) {
+		for (Entity entity : client.world.getEntities()) {
 			if (!(entity instanceof LivingEntity) || entity instanceof ArmorStandEntity
-				|| (entity != MinecraftClient.getInstance().player && entity.isInvisible())) {
+				|| (entity != Minecraft.getInstance().player && entity.isInvisible())) {
 				continue;
 			}
 			double dx = entity.x - x, dz = entity.z - z, dy = y - entity.y;
@@ -391,7 +403,7 @@ public final class HackRenderer {
 	 * Adds a crumb. Who it is: the given mark, or else the only invisibility mark there is (with two or more there is no
 	 * telling), or nobody.
 	 */
-	private static void addCrumb(MinecraftClient client, double x, double y, double z, HiddenTrail.Kind kind,
+	private static void addCrumb(Minecraft client, double x, double y, double z, HiddenTrail.Kind kind,
 		InvisTracker.Mark who, String what) {
 		if (who == null && INVIS.marks().size() == 1) {
 			who = INVIS.marks().get(0);
@@ -408,7 +420,7 @@ public final class HackRenderer {
 				Math.round(x * 10) / 10.0, Math.round(y * 10) / 10.0, Math.round(z * 10) / 10.0, trailLogLeft);
 		}
 		if (fresh && ExtrasModule.TRAIL_CHAT.get()) {
-			client.inGameHud.getChatHud().addMessage(new LiteralText("\u00a7dHidden \u00a7f"
+			client.gui.getChat().addMessage(new LiteralText("\u00a7dHidden \u00a7f"
 				+ (crumb.name == null ? "player" : crumb.name) + " \u00a77" + verb(kind) + " "
 				+ markDistance(client, crumb.x, crumb.z)));
 		}
@@ -471,7 +483,7 @@ public final class HackRenderer {
 	}
 
 	/** "Hidden 3s 14m NE" (or the name, when known) over the newest crumb of each walk. */
-	private static List<HudLabel> trailLabels(MinecraftClient client) {
+	private static List<HudLabel> trailLabels(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
 		for (HiddenTrail.Crumb c : TRAIL.heads()) {
 			HudLabel label = new HudLabel(c.x, c.y + 1.0, c.z);
@@ -484,14 +496,14 @@ public final class HackRenderer {
 
 	/** The player holds a potion with the invisibility effect (the held item is sent to everyone who can see them). */
 	private static boolean holdsInvisPotion(PlayerEntity player) {
-		ItemStack held = player.getStackInHand();
+		ItemStack held = player.getDisplayItemInHand();
 		if (held == null || !(held.getItem() instanceof PotionItem)) {
 			return false;
 		}
-		List<StatusEffectInstance> effects = ((PotionItem) held.getItem()).getCustomPotionEffects(held);
+		List<StatusEffectInstance> effects = ((PotionItem) held.getItem()).getPotionEffects(held);
 		if (effects != null) {
 			for (StatusEffectInstance effect : effects) {
-				if (effect.getEffectId() == StatusEffect.INVISIBILITY.id) {
+				if (effect.getId() == StatusEffect.INVISIBILITY.id) {
 					return true;
 				}
 			}
@@ -500,7 +512,7 @@ public final class HackRenderer {
 	}
 
 	/** "23m NE" from you to a spot. */
-	private static String markDistance(MinecraftClient client, double x, double z) {
+	private static String markDistance(Minecraft client, double x, double z) {
 		double dx = x - client.player.x, dz = z - client.player.z;
 		return Math.round(Math.sqrt(dx * dx + dz * dz)) + "m " + HackMath.compass(dx, dz);
 	}
@@ -537,7 +549,7 @@ public final class HackRenderer {
 	}
 
 	/** "Name invis 12s 23m NE" over each invisibility mark. */
-	private static List<HudLabel> invisLabels(MinecraftClient client) {
+	private static List<HudLabel> invisLabels(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
 		for (InvisTracker.Mark mark : INVIS.marks()) {
 			HudLabel label = new HudLabel(mark.x, mark.y + 2.3, mark.z);
@@ -555,14 +567,14 @@ public final class HackRenderer {
 			RESOURCE_ICONS[ResourceMath.EMERALD] = new ItemStack(Items.EMERALD);
 		}
 		CLUSTERS.clear();
-		for (Entity entity : world.getLoadedEntities()) {
+		for (Entity entity : world.getEntities()) {
 			if (!(entity instanceof ItemEntity) || entity.removed) {
 				continue;
 			}
 			// Not getItemStack(): it writes "Item entity has no item?!" to the log while the item has not arrived yet.
-			ItemStack stack = entity.getDataTracker().getStack(10);
+			ItemStack stack = entity.getSyncedData().getItem(10);
 			if (stack != null) {
-				CLUSTERS.add(entity.x, entity.y, entity.z, resourceIndex(stack.getItem()), stack.count);
+				CLUSTERS.add(entity.x, entity.y, entity.z, resourceIndex(stack.getItem()), stack.size);
 			}
 		}
 		List<HudLabel> labels = new ArrayList<>();
@@ -605,25 +617,25 @@ public final class HackRenderer {
 	 * Remembers where your bed is, and notices when it is broken: its chunk is loaded and the bed block is gone. A bed in
 	 * a chunk that is not loaded counts as still there.
 	 */
-	private static void watchOwnBed(MinecraftClient client, ClientWorld world) {
+	private static void watchOwnBed(Minecraft client, ClientWorld world) {
 		BedTracker.Info own = BEDS.ownBed(ownTeam, spawn, client.player.x, client.player.z);
 		if (own != null) {
 			ownBedSpot = new int[] {own.bed.headX, own.bed.y, own.bed.headZ};
 		} else if (ownBedSpot != null && !ownBedBroken && gameRunning
-			&& !world.getChunk(ownBedSpot[0] >> 4, ownBedSpot[2] >> 4).isEmpty()
+			&& !world.getChunkAt(ownBedSpot[0] >> 4, ownBedSpot[2] >> 4).isEmpty()
 			&& world.getBlockState(new BlockPos(ownBedSpot[0], ownBedSpot[1], ownBedSpot[2])).getBlock() != Blocks.BED) {
 			ownBedBroken = true;
 		}
 	}
 
 	/** Your bed for the radar: where it is and whether it is within your render distance. */
-	private static Radar.Bed radarBed(MinecraftClient client) {
+	private static Radar.Bed radarBed(Minecraft client) {
 		BedTracker.Info info = BEDS.ownBed(ownTeam, spawn, client.player.x, client.player.z);
 		if (info == null) {
 			return new Radar.Bed(0, 0, 0, RadarMath.BedState.NO_BED);
 		}
 		double x = info.centerX(), z = info.centerZ();
-		boolean loaded = !client.world.getChunk(info.bed.headX >> 4, info.bed.headZ >> 4).isEmpty();
+		boolean loaded = !client.world.getChunkAt(info.bed.headX >> 4, info.bed.headZ >> 4).isEmpty();
 		double distance = Math.hypot(x - client.player.x, z - client.player.z);
 		return new Radar.Bed(x, info.bed.y + 0.5, z,
 			RadarMath.bedState(true, loaded, distance, client.options.viewDistance));
@@ -635,7 +647,7 @@ public final class HackRenderer {
 	}
 
 	/** "Red obby 8/8 64m NE" over every bed with obsidian, above its Bed Defense label. */
-	private static List<HudLabel> waypointLabels(MinecraftClient client) {
+	private static List<HudLabel> waypointLabels(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
 		for (BedTracker.Info info : BEDS.waypoints()) {
 			HudLabel label = new HudLabel(info.centerX(), info.bed.y + 1.3, info.centerZ());
@@ -652,15 +664,15 @@ public final class HackRenderer {
 
 	/** Called at the end of the world pass, just before the hand is drawn. */
 	public static void onWorldRender(float tickDelta) {
-		MinecraftClient client = MinecraftClient.getInstance();
-		Entity camera = client.getCameraEntity();
+		Minecraft client = Minecraft.getInstance();
+		Entity camera = client.getCamera();
 		if (camera == null || client.world == null) {
 			return;
 		}
 		lastTickDelta = tickDelta;
-		camX = camera.prevTickX + (camera.x - camera.prevTickX) * tickDelta;
-		camY = camera.prevTickY + (camera.y - camera.prevTickY) * tickDelta;
-		camZ = camera.prevTickZ + (camera.z - camera.prevTickZ) * tickDelta;
+		camX = camera.prevX + (camera.x - camera.prevX) * tickDelta;
+		camY = camera.prevY + (camera.y - camera.prevY) * tickDelta;
+		camZ = camera.prevZ + (camera.z - camera.prevZ) * tickDelta;
 		readMatrix(GL11.GL_MODELVIEW_MATRIX, modelView);
 		readMatrix(GL11.GL_PROJECTION_MATRIX, projection);
 		VIEWPORT.clear();
@@ -705,22 +717,22 @@ public final class HackRenderer {
 	 * Other real players. Left out: NPCs (Hypixel's shopkeepers and upgrade villagers are fake players with version 2
 	 * UUIDs, a hidden name tag or "[NPC]" in the name), and players not in the tab list (hidden check bots).
 	 */
-	private static List<PlayerEntity> realPlayers(MinecraftClient client) {
+	private static List<PlayerEntity> realPlayers(Minecraft client) {
 		return realPlayers(client, false);
 	}
 
 	/** @param dying also players that are dying (their body stays a moment) */
-	private static List<PlayerEntity> realPlayers(MinecraftClient client, boolean dying) {
+	private static List<PlayerEntity> realPlayers(Minecraft client, boolean dying) {
 		List<PlayerEntity> out = new ArrayList<>();
-		Entity camera = client.getCameraEntity();
-		for (PlayerEntity player : client.world.playerEntities) {
+		Entity camera = client.getCamera();
+		for (PlayerEntity player : client.world.players) {
 			if (player == client.player || player == camera || player.removed || (!dying && !player.isAlive())) {
 				continue;
 			}
-			if (HackMath.isNpc(player.getUuid())) {
+			if (isNpc(player)) {
 				continue;
 			}
-			if (client.getNetworkHandler() != null && client.getNetworkHandler().getPlayerListEntry(player.getUuid()) == null) {
+			if (client.getNetworkHandler() != null && client.getNetworkHandler().getOnlinePlayer(player.getUuid()) == null) {
 				logLeftOut(player, "not in the tab list");
 				continue;
 			}
@@ -728,11 +740,11 @@ public final class HackRenderer {
 			// a team, too, and they are the ones that matter most. Real NPCs are still caught by the UUID, tab list and
 			// "[NPC]" checks.
 			AbstractTeam team = player.getScoreboardTeam();
-			if (team != null && team.getNameTagVisibilityRule() == AbstractTeam.VisibilityRule.NEVER && !player.isInvisible()) {
+			if (team != null && team.getNameTagVisibility() == AbstractTeam.Visibility.NEVER && !player.isInvisible()) {
 				logLeftOut(player, "hidden name tag");
 				continue;
 			}
-			String name = player.getName().asFormattedString();
+			String name = player.getDisplayName().getFormattedString();
 			if (name.contains("[NPC]")) {
 				continue;
 			}
@@ -755,22 +767,27 @@ public final class HackRenderer {
 		if (!gameRunning || LEFT_OUT_LOGGED.size() >= LEFT_OUT_LOG_LIMIT) {
 			return;
 		}
-		String name = player.getName().asFormattedString();
+		String name = player.getDisplayName().getFormattedString();
 		if (LEFT_OUT_LOGGED.add(name + "|" + reason)) {
-			AxolotlClient.LOGGER.info("[Extras] Hacks: left out " + name.replace('§', '&') + " (" + reason + ")");
+			ExtrasLog.LOGGER.info("[Extras] Hacks: left out " + name.replace('§', '&') + " (" + reason + ")");
 		}
 	}
 
 	/** A teammate: only once the game runs (in the lobby nobody is), by scoreboard team or by team prefix (or colour). */
-	private static boolean isTeammate(MinecraftClient client, PlayerEntity player) {
+	private static boolean isTeammate(Minecraft client, PlayerEntity player) {
 		if (!gameRunning) {
 			return false;
 		}
 		if (client.player.isInSameTeam(player)) {
 			return true;
 		}
-		int team = TeamGuess.ofPlayer(player.getName().asFormattedString(), prefixesInUse);
+		int team = TeamGuess.ofPlayer(player.getDisplayName().getFormattedString(), prefixesInUse);
 		return ownTeam != TeamGuess.UNKNOWN && team == ownTeam;
+	}
+
+	/** An NPC by its UUID, where the server's UUIDs tell (see {@link #npcByUuid}). */
+	static boolean isNpc(PlayerEntity player) {
+		return npcByUuid && HackMath.isNpc(player.getUuid());
 	}
 
 	/** See {@link #prefixesInUse}. */
@@ -779,7 +796,7 @@ public final class HackRenderer {
 	}
 
 	/** The players ESP, tracers, nametags and enemy armor show, after the range, invisible and teammate switches. */
-	private static List<PlayerEntity> targets(MinecraftClient client) {
+	private static List<PlayerEntity> targets(Minecraft client) {
 		double range = HackMath.optionNumber(ExtrasModule.ESP_RANGE.get(), Double.MAX_VALUE);
 		boolean invisible = ExtrasModule.ESP_INVISIBLE.get(), teammates = ExtrasModule.ESP_TEAMMATES.get();
 		List<PlayerEntity> out = new ArrayList<>();
@@ -799,7 +816,7 @@ public final class HackRenderer {
 	}
 
 	/** The ESP colour of a player, after the ESP Color switch. */
-	private static int espColor(MinecraftClient client, PlayerEntity player) {
+	private static int espColor(Minecraft client, PlayerEntity player) {
 		String mode = ExtrasModule.ESP_COLOR.get();
 		if (mode.endsWith(".distance")) {
 			return HackMath.redToGreen(Math.sqrt(player.squaredDistanceTo(client.player)) / 64);
@@ -808,26 +825,26 @@ public final class HackRenderer {
 			Float health = healthValue(client, player);
 			return health == null ? 0xFFFFFF : HackMath.redToGreen(health / Math.max(1f, player.getMaxHealth()));
 		}
-		int rgb = HackMath.teamColor(player.getName().asFormattedString());
+		int rgb = HackMath.teamColor(player.getDisplayName().getFormattedString());
 		return rgb < 0 ? 0xFFFFFF : rgb;
 	}
 
-	private static void addPlayers(MinecraftClient client, Entity camera, float tickDelta, Draw3D draw) {
+	private static void addPlayers(Minecraft client, Entity camera, float tickDelta, Draw3D draw) {
 		double[] eye = null;
 		if (ExtrasModule.ESP_TRACERS.get()) {
 			// The tracers start just in front of the eyes, so they come out of the middle of the screen.
-			double yaw = Math.toRadians(camera.prevYaw + (camera.yaw - camera.prevYaw) * tickDelta);
-			double pitch = Math.toRadians(camera.prevPitch + (camera.pitch - camera.prevPitch) * tickDelta);
+			double yaw = Math.toRadians(camera.lastYaw + (camera.yaw - camera.lastYaw) * tickDelta);
+			double pitch = Math.toRadians(camera.lastPitch + (camera.pitch - camera.lastPitch) * tickDelta);
 			eye = new double[] {-Math.sin(yaw) * Math.cos(pitch), camera.getEyeHeight() - Math.sin(pitch),
 				Math.cos(yaw) * Math.cos(pitch)};
 		}
 		for (PlayerEntity player : targets(client)) {
 			int rgb = espColor(client, player);
-			double ox = player.prevTickX + (player.x - player.prevTickX) * tickDelta - camX;
-			double oy = player.prevTickY + (player.y - player.prevTickY) * tickDelta - camY;
-			double oz = player.prevTickZ + (player.z - player.prevTickZ) * tickDelta - camZ;
+			double ox = player.prevX + (player.x - player.prevX) * tickDelta - camX;
+			double oy = player.prevY + (player.y - player.prevY) * tickDelta - camY;
+			double oz = player.prevZ + (player.z - player.prevZ) * tickDelta - camZ;
 			if (ExtrasModule.PLAYER_ESP.get()) {
-				Box box = player.getBoundingBox();
+				Box box = player.getShape();
 				double x1 = box.minX - player.x + ox - 0.05, y1 = box.minY - player.y + oy, z1 = box.minZ - player.z + oz - 0.05;
 				double x2 = box.maxX - player.x + ox + 0.05, y2 = box.maxY - player.y + oy + 0.1, z2 = box.maxZ - player.z + oz + 0.05;
 				String style = ExtrasModule.ESP_STYLE.get();
@@ -847,16 +864,16 @@ public final class HackRenderer {
 	// ------------------------------------------------------------------------------------------------------- HUD pass
 
 	/** Enemy armor over each enemy's head: their best armor piece with its Protection level, and what they hold. */
-	private static List<HudLabel> armorLabels(MinecraftClient client) {
+	private static List<HudLabel> armorLabels(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
 		float t = lastTickDelta;
 		for (PlayerEntity player : targets(client)) {
 			if (isTeammate(client, player)) {
 				continue;
 			}
-			HudLabel label = new HudLabel(player.prevTickX + (player.x - player.prevTickX) * t,
-				player.prevTickY + (player.y - player.prevTickY) * t + player.height + 0.5,
-				player.prevTickZ + (player.z - player.prevTickZ) * t);
+			HudLabel label = new HudLabel(player.prevX + (player.x - player.prevX) * t,
+				player.prevY + (player.y - player.prevY) * t + player.height + 0.5,
+				player.prevZ + (player.z - player.prevZ) * t);
 			float armorSize = size(ExtrasModule.SIZE_ARMOR);
 			// Above the name tag: half of each label's height plus a gap (the game's own name tag when ours is off).
 			label.raise = ExtrasModule.NAMETAGS.get() ? 6 * size(ExtrasModule.SIZE_NAMETAGS) + 10 * armorSize + 2 : 4 + 10 * armorSize;
@@ -865,7 +882,7 @@ public final class HackRenderer {
 				int protection = protection(player);
 				label.icon(armor, protection > 0 ? "P" + protection : "");
 			}
-			ItemStack held = ExtrasModule.ARMOR_HELD.get() ? player.getStackInHand() : null;
+			ItemStack held = ExtrasModule.ARMOR_HELD.get() ? player.getDisplayItemInHand() : null;
 			if (held != null) {
 				int sharpness = EnchantmentHelper.getLevel(Enchantment.SHARPNESS.id, held);
 				int knockback = EnchantmentHelper.getLevel(Enchantment.KNOCKBACK.id, held);
@@ -879,15 +896,15 @@ public final class HackRenderer {
 	}
 
 	/** Nametags through walls: team-coloured name, health and distance, over every other player. */
-	private static List<HudLabel> nametags(MinecraftClient client) {
+	private static List<HudLabel> nametags(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
 		float t = lastTickDelta;
 		for (PlayerEntity player : targets(client)) {
-			HudLabel label = new HudLabel(player.prevTickX + (player.x - player.prevTickX) * t,
-				player.prevTickY + (player.y - player.prevTickY) * t + player.height + 0.5,
-				player.prevTickZ + (player.z - player.prevTickZ) * t);
+			HudLabel label = new HudLabel(player.prevX + (player.x - player.prevX) * t,
+				player.prevY + (player.y - player.prevY) * t + player.height + 0.5,
+				player.prevZ + (player.z - player.prevZ) * t);
 			Float health = ExtrasModule.NAMETAG_HEALTH.get() ? healthValue(client, player) : null;
-			label.text = player.getName().asFormattedString()
+			label.text = player.getDisplayName().getFormattedString()
 				+ (health == null ? "" : " \u00a7c" + Math.round(health) + "\u2764")
 				+ (ExtrasModule.NAMETAG_DISTANCE.get()
 					? " \u00a77" + Math.round(Math.sqrt(player.squaredDistanceTo(client.player))) + "m" : "");
@@ -900,14 +917,14 @@ public final class HackRenderer {
 	 * A player's health: from the server's health score (under the name or in the tab list, as Bed Wars shows it) when there
 	 * is one, else the health the server sent for the player. Null when neither is known, so no number is made up.
 	 */
-	private static Float healthValue(MinecraftClient client, PlayerEntity player) {
+	private static Float healthValue(Minecraft client, PlayerEntity player) {
 		Scoreboard scoreboard = client.world.getScoreboard();
 		String name = player.getGameProfile().getName();
-		Map<ScoreboardObjective, ScoreboardPlayerScore> scores = scoreboard.getPlayerObjectives(name);
+		Map<ScoreboardObjective, ScoreboardScore> scores = scoreboard.getScores(name);
 		for (int slot : new int[] {2, 0}) {
-			ScoreboardObjective objective = scoreboard.getObjectiveForSlot(slot);
+			ScoreboardObjective objective = scoreboard.getDisplayObjective(slot);
 			if (objective != null && scores.containsKey(objective)) {
-				return (float) scores.get(objective).getScore();
+				return (float) scores.get(objective).get();
 			}
 		}
 		float health = player.getHealth();
@@ -918,7 +935,7 @@ public final class HackRenderer {
 	private static ItemStack bestArmor(PlayerEntity player) {
 		int[] order = {1, 0, 2, 3};
 		for (int slot : order) {
-			ItemStack stack = player.getArmorSlot(slot);
+			ItemStack stack = player.getArmor(slot);
 			if (stack != null) {
 				return stack;
 			}
@@ -930,7 +947,7 @@ public final class HackRenderer {
 	private static int protection(PlayerEntity player) {
 		int best = 0;
 		for (int slot = 0; slot < 4; slot++) {
-			ItemStack stack = player.getArmorSlot(slot);
+			ItemStack stack = player.getArmor(slot);
 			if (stack != null) {
 				best = Math.max(best, EnchantmentHelper.getLevel(Enchantment.PROTECTION.id, stack));
 			}
@@ -943,7 +960,7 @@ public final class HackRenderer {
 	 * AxolotlClient's HUD editor, which is drawn with the other HUD modules while the Radar hack is on.
 	 */
 	public static void renderRadar(int left, int top, float tickDelta) {
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		if (client.world == null || client.player == null) {
 			return;
 		}
@@ -962,7 +979,7 @@ public final class HackRenderer {
 		if (!captured) {
 			return;
 		}
-		MinecraftClient client = MinecraftClient.getInstance();
+		Minecraft client = Minecraft.getInstance();
 		if (client.world == null || client.player == null) {
 			return;
 		}
@@ -988,22 +1005,22 @@ public final class HackRenderer {
 			WATCH.end("labels (drawing)", t);
 			return;
 		}
-		int scale = new Window(client).getScaleFactor();
+		int scale = new Window(client).getScale();
 		// The farthest first, so nearer labels end up on top.
 		Collections.sort(labels, (a, b) -> Double.compare(distanceSq(b), distanceSq(a)));
 		for (HudLabel label : labels) {
 			double[] screen = HackMath.project(label.x - camX, label.y - camY, label.z - camZ, modelView, projection, viewport);
 			if (screen != null) {
 				GlStateManager.pushMatrix();
-				GlStateManager.translate((float) (screen[0] / scale),
+				GlStateManager.translatef((float) (screen[0] / scale),
 					(float) ((client.height - screen[1]) / scale) - label.raise, 0f);
-				GlStateManager.scale(label.scale, label.scale, 1f);
+				GlStateManager.scalef(label.scale, label.scale, 1f);
 				drawLabel(client, label, 0, 0);
 				GlStateManager.popMatrix();
 			}
 		}
 		GlStateManager.disableLighting();
-		GlStateManager.color(1f, 1f, 1f, 1f);
+		GlStateManager.color4f(1f, 1f, 1f, 1f);
 		WATCH.end("labels (drawing)", t);
 	}
 
@@ -1026,8 +1043,8 @@ public final class HackRenderer {
 		return dx * dx + dy * dy + dz * dz;
 	}
 
-	private static void drawLabel(MinecraftClient client, HudLabel label, int centerX, int centerY) {
-		int textWidth = label.text == null ? 0 : client.textRenderer.getStringWidth(label.text) + (label.icons.isEmpty() ? 4 : 6);
+	private static void drawLabel(Minecraft client, HudLabel label, int centerX, int centerY) {
+		int textWidth = label.text == null ? 0 : client.textRenderer.getWidth(label.text) + (label.icons.isEmpty() ? 4 : 6);
 		int width = label.icons.size() * ICON + textWidth + 4;
 		int height = label.icons.isEmpty() ? 12 : ICON + 2;
 		int left = centerX - width / 2;

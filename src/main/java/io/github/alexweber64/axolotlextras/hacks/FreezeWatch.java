@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.hacks;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.lang.management.GarbageCollectorMXBean;
 import java.lang.management.ManagementFactory;
 import java.util.HashMap;
@@ -59,7 +60,7 @@ final class FreezeWatch {
 			Long last = lastLogged.get(step);
 			if (last == null || now - last >= LOG_EVERY_MS) {
 				lastLogged.put(step, now);
-				AxolotlClient.LOGGER.warn("[Extras] Hacks: " + step + " took " + ns / 1_000_000 + " ms");
+				ExtrasLog.LOGGER.warn("[Extras] Hacks: " + step + " took " + ns / 1_000_000 + " ms");
 			}
 		}
 	}
@@ -77,7 +78,7 @@ final class FreezeWatch {
 		long now = System.currentTimeMillis();
 		long gc = gcMillis();
 		if (lastTick != 0 && now - lastTick > FREEZE_MS) {
-			AxolotlClient.LOGGER.warn("[Extras] Freeze: no game tick for " + (now - lastTick) + " ms. Garbage collection: "
+			ExtrasLog.LOGGER.warn("[Extras] Freeze: no game tick for " + (now - lastTick) + " ms. Garbage collection: "
 				+ (gc - gcAtLastTick) + " ms. All hacks together: " + totalNs / 1_000_000 + " ms, the slowest step: "
 				+ slowest + " (" + slowestNs / 1_000_000 + " ms).");
 		}
@@ -122,7 +123,7 @@ final class FreezeWatch {
 				for (int i = 0; i < stack.length && i < STACK_LINES; i++) {
 					out.append("\n\tat ").append(stack[i]);
 				}
-				AxolotlClient.LOGGER.warn(out.toString());
+				ExtrasLog.LOGGER.warn(out.toString());
 			}
 		}
 	}

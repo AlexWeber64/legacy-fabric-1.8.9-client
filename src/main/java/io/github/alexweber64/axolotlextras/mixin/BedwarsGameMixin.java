@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.mixin;
 
+import io.github.alexweber64.axolotlextras.ChatText;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -18,9 +19,9 @@ import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsGame;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayer;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayerStats;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsTeam;
-import io.github.axolotlclient.util.events.impl.ReceiveChatMessageEvent;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
+import io.github.axolotlclient.bridge.events.types.ReceiveChatMessageEvent;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.ClientPlayerEntity;
 import net.minecraft.scoreboard.ScoreboardObjective;
 import net.minecraft.text.LiteralText;
 import org.spongepowered.asm.mixin.Final;
@@ -56,8 +57,9 @@ public abstract class BedwarsGameMixin {
 	 * real stats show the kill/death ratio instead of the configured stat.
 	 */
 	@Inject(method = "getLevelHead", at = @At("HEAD"), cancellable = true)
-	private void axolotlextras$kdrLevelHead(AbstractClientPlayerEntity entity, CallbackInfoReturnable<String> cir) {
-		BedwarsPlayer player = getPlayer(entity.getUuid()).orElse(null);
+	private void axolotlextras$kdrLevelHead(io.github.axolotlclient.bridge.entity.AxoPlayer entity, CallbackInfoReturnable<String> cir) {
+		// on 1.8.9 an AxoPlayer is the vanilla player with an interface added by AxolotlClient
+		BedwarsPlayer player = getPlayer(((net.minecraft.entity.Entity) (Object) entity).getUuid()).orElse(null);
 		if (player == null) {
 			if (ExtrasModule.KDR_LEVEL_HEAD.get()) {
 				cir.setReturnValue(null);
@@ -72,16 +74,10 @@ public abstract class BedwarsGameMixin {
 		}
 	}
 
-	/** The winstreak list AxolotlClient prints at the end of a game only has players whose winstreak is real. */
-	@Redirect(method = "gameEnd",
-		at = @At(value = "INVOKE", target = "Lio/github/axolotlclient/modules/hypixel/bedwars/BedwarsPlayer;getStats()Lio/github/axolotlclient/modules/hypixel/bedwars/BedwarsPlayerStats;"))
-	private BedwarsPlayerStats axolotlextras$noMadeUpWinstreaks(BedwarsPlayer player) {
-		return realStats(player);
-	}
-
 	/** KDR to the left of the health number in the tab list. Space for it is made in PlayerListHudMixin. */
 	@Inject(method = "renderCustomScoreboardObjective", at = @At("RETURN"))
-	private void axolotlextras$kdrInTab(String playerName, ScoreboardObjective objective, int y, int endX, CallbackInfo ci) {
+	private void axolotlextras$kdrInTab(io.github.axolotlclient.bridge.render.AxoRenderContext context, String playerName,
+		int objectiveValue, int y, int endX, CallbackInfo ci) {
 		if (!ExtrasModule.KDR_TAB.get()) {
 			return;
 		}
@@ -90,16 +86,16 @@ public abstract class BedwarsGameMixin {
 			return;
 		}
 		BedwarsPlayerStats stats = realStats(player);
-		MinecraftClient mc = MinecraftClient.getInstance();
+		Minecraft mc = Minecraft.getInstance();
 		String health;
 		if (player.isAlive()) {
-			health = String.valueOf(objective.getScoreboard().getPlayerScore(playerName, objective).getScore());
+			health = String.valueOf(objectiveValue);
 		} else {
-			float seconds = Math.max(0, player.getTickAlive() - mc.inGameHud.getTicks()) / 20f;
+			float seconds = Math.max(0, player.getTickAlive() - mc.gui.getTicks()) / 20f;
 			health = String.format("%.1f", seconds) + "s";
 		}
 		String kdr = stats == null ? "?" : KdrMath.ratio(stats.getKills(), stats.getDeaths());
-		float x = endX - mc.textRenderer.getStringWidth(health) - 4 - mc.textRenderer.getStringWidth(kdr);
+		float x = endX - mc.textRenderer.getWidth(health) - 4 - mc.textRenderer.getWidth(kdr);
 		mc.textRenderer.drawWithShadow(kdr, x, (float) y, 0xAAAAAA);
 	}
 
@@ -108,7 +104,7 @@ public abstract class BedwarsGameMixin {
 	 * own text is put back, and the gold final kill count AxolotlClient showed after a teammate's final kill is added after
 	 * the killer's name (real stats only).
 	 */
-	@Inject(method = "died(Ljava/util/regex/Matcher;Ljava/lang/String;Lio/github/axolotlclient/util/events/impl/ReceiveChatMessageEvent;Lio/github/axolotlclient/modules/hypixel/bedwars/BedwarsDeathType;)V",
+	@Inject(method = "died(Ljava/util/regex/Matcher;Ljava/lang/String;Lio/github/axolotlclient/bridge/events/types/ReceiveChatMessageEvent;Lio/github/axolotlclient/modules/hypixel/bedwars/BedwarsDeathType;)V",
 		at = @At("RETURN"))
 	private void axolotlextras$hypixelDeathText(Matcher m, String rawMessage, ReceiveChatMessageEvent event,
 		BedwarsDeathType type, CallbackInfo ci) {
@@ -125,10 +121,10 @@ public abstract class BedwarsGameMixin {
 		if (killer == null || me == null || stats == null || killer.getTeam() != me.getTeam()) {
 			return;
 		}
-		String original = event.getFormattedMessage().asFormattedString();
+		String original = ChatText.formatted(event.getFormattedMessage());
 		String changed = MessageFix.appendAfterLastName(original, killer.getName(), " §6" + stats.getFinalKills());
 		if (!changed.equals(original)) {
-			event.setNewMessage(new LiteralText(changed));
+			event.setNewMessage(ChatText.literal(changed));
 		}
 	}
 
@@ -200,10 +196,10 @@ public abstract class BedwarsGameMixin {
 		if (breaker == null || me == null || stats == null || breaker.getTeam() != me.getTeam()) {
 			return;
 		}
-		String original = event.getFormattedMessage().asFormattedString();
+		String original = ChatText.formatted(event.getFormattedMessage());
 		String changed = MessageFix.appendAfterLastName(original, breaker.getName(), " §6" + stats.getBedsBroken());
 		if (!changed.equals(original)) {
-			event.setNewMessage(new LiteralText(changed));
+			event.setNewMessage(ChatText.literal(changed));
 		}
 	}
 
@@ -216,7 +212,7 @@ public abstract class BedwarsGameMixin {
 		event.setNewMessage(null);
 		String lines = axolotlextras$eliminatedLines(team);
 		if (!lines.isEmpty()) {
-			event.setNewMessage(new LiteralText(event.getFormattedMessage().asFormattedString() + lines));
+			event.setNewMessage(ChatText.literal(ChatText.formatted(event.getFormattedMessage()) + lines));
 		}
 	}
 

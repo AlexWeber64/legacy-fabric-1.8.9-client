@@ -2,10 +2,10 @@ package io.github.alexweber64.axolotlextras.mixin;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import io.github.alexweber64.axolotlextras.perf.EyeProbe;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.LocalClientPlayerEntity;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.ClientPlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,9 +33,9 @@ public abstract class SneakCameraMixin implements EyeProbe {
 	private boolean axtras$started;
 
 	@Inject(method = "tick",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/item/HeldItemRenderer;updateHeldItems()V"))
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/ItemInHandRenderer;tick()V"))
 	private void axtras$trackEyeHeight(CallbackInfo ci) {
-		Entity camera = MinecraftClient.getInstance().getCameraEntity();
+		Entity camera = Minecraft.getInstance().getCamera();
 		if (camera == null) {
 			return;
 		}
@@ -61,7 +61,7 @@ public abstract class SneakCameraMixin implements EyeProbe {
 	@Redirect(method = "transformCamera",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;getEyeHeight()F"))
 	private float axtras$oldEyeHeight(Entity entity) {
-		if (ExtrasModule.OLD_SNEAK.get() && entity instanceof ClientPlayerEntity && !((ClientPlayerEntity) entity).isSleeping()) {
+		if (ExtrasModule.OLD_SNEAK.get() && entity instanceof LocalClientPlayerEntity && !((LocalClientPlayerEntity) entity).isSleeping()) {
 			return axtras$shownHeight;
 		}
 		return entity.getEyeHeight();

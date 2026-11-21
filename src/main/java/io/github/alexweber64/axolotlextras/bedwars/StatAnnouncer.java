@@ -13,8 +13,8 @@ import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsMod;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayer;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayerStats;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsTeam;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.network.PlayerInfo;
 import net.minecraft.text.LiteralText;
 
 /**
@@ -40,7 +40,7 @@ public final class StatAnnouncer {
 		pending = -1;
 	}
 
-	public void tick(MinecraftClient client, ChatStat stat) {
+	public void tick(Minecraft client, ChatStat stat) {
 		if (pending < 0) {
 			return;
 		}
@@ -63,7 +63,7 @@ public final class StatAnnouncer {
 				return;
 			}
 			Map<String, BedwarsPlayer> players = new LinkedHashMap<>();
-			for (PlayerListEntry entry : client.player.networkHandler.getPlayerList()) {
+			for (PlayerInfo entry : client.player.networkHandler.getOnlinePlayers()) {
 				String name = entry.getProfile().getName();
 				game.get().getPlayer(name).ifPresent(p -> players.put(name, p));
 			}
@@ -93,7 +93,7 @@ public final class StatAnnouncer {
 		}
 	}
 
-	private static void print(MinecraftClient client, ChatStat stat, List<BedwarsPlayer> players) {
+	private static void print(Minecraft client, ChatStat stat, List<BedwarsPlayer> players) {
 		Collections.sort(players, new Comparator<BedwarsPlayer>() {
 			@Override
 			public int compare(BedwarsPlayer a, BedwarsPlayer b) {
@@ -117,21 +117,24 @@ public final class StatAnnouncer {
 			}
 			line.append(p.getColoredName()).append(" §7").append(value == null ? "?" : value);
 		}
-		client.inGameHud.getChatHud().addMessage(new LiteralText("§6§l" + stat.label + " of every player"));
+		client.gui.getChat().addMessage(new LiteralText("§6§l" + stat.label + " of every player"));
 		if (real == 0) {
-			client.inGameHud.getChatHud().addMessage(new LiteralText(
+			client.gui.getChat().addMessage(new LiteralText(
 				"§cNo real stats could be loaded: a valid Hypixel API key is needed (AxolotlClient options, Hypixel Mods), or Hypixel did not answer."));
 			return;
 		}
 		for (StringBuilder line : lines.values()) {
-			client.inGameHud.getChatHud().addMessage(new LiteralText(line.toString()));
+			client.gui.getChat().addMessage(new LiteralText(line.toString()));
 		}
 	}
 
 	/** A player the loader found no stats for (nicked, or no valid key) will not get any, so there is no point in waiting. */
 	private static boolean settledWithoutStats(BedwarsPlayer p) {
 		try {
-			return StatsLoader.isSettled(p.getProfile().getProfile().getId().toString().replace("-", ""));
+			if (ArchStats.onArch() && !ArchMc.isMojangUuid(p.getProfile().br$getId())) {
+				return true;
+			}
+			return StatsLoader.isSettled(p.getProfile().br$getId().toString().replace("-", ""));
 		} catch (RuntimeException e) {
 			return false;
 		}
@@ -141,6 +144,10 @@ public final class StatAnnouncer {
 	private static String valueFor(ChatStat stat, BedwarsPlayer player) {
 		BedwarsPlayerStats s = player.getStats();
 		if (s == null || !(s instanceof StatsOrigin) || ((StatsOrigin) s).axolotlextras$isGenerated()) {
+			return null;
+		}
+		// Arch MC gives most players offline UUIDs, which Hypixel knows nothing about: their "stats" are all zero, not real
+		if (ArchStats.onArch() && !ArchMc.isMojangUuid(player.getProfile().br$getId())) {
 			return null;
 		}
 		return stat.format(new ChatStat.Counts(s.getKills(), s.getDeaths(), s.getFinalKills(), s.getFinalDeaths(),

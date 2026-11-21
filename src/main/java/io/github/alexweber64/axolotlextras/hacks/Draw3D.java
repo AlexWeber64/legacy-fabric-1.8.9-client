@@ -2,11 +2,10 @@ package io.github.alexweber64.axolotlextras.hacks;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import com.mojang.blaze3d.platform.GlStateManager;
-import net.minecraft.client.render.BufferBuilder;
-import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.VertexFormats;
+import net.minecraft.client.render.platform.GlStateManager;
+import net.minecraft.client.render.vertex.BufferBuilder;
+import net.minecraft.client.render.vertex.DefaultVertexFormat;
+import net.minecraft.client.render.vertex.Tesselator;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -84,18 +83,18 @@ final class Draw3D {
 		GlStateManager.enableBlend();
 		GlStateManager.blendFuncSeparate(770, 771, 1, 0);
 
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
 		if (!quads.isEmpty()) {
-			buffer.begin(GL11.GL_QUADS, VertexFormats.POSITION_COLOR);
+			buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_COLOR);
 			emit(buffer, quads);
-			tessellator.draw();
+			tessellator.end();
 		}
 		if (!lines.isEmpty()) {
 			GL11.glLineWidth(2f);
-			buffer.begin(GL11.GL_LINES, VertexFormats.POSITION_COLOR);
+			buffer.begin(GL11.GL_LINES, DefaultVertexFormat.POSITION_COLOR);
 			emit(buffer, lines);
-			tessellator.draw();
+			tessellator.end();
 			GL11.glLineWidth(1f);
 		}
 		quads.clear();
@@ -113,14 +112,14 @@ final class Draw3D {
 		if (fog) {
 			GlStateManager.enableFog();
 		}
-		GlStateManager.color(1f, 1f, 1f, 1f);
+		GlStateManager.color4f(1f, 1f, 1f, 1f);
 		GlStateManager.popMatrix();
 	}
 
 	private static void emit(BufferBuilder buffer, List<double[]> vertices) {
 		for (double[] v : vertices) {
 			int argb = (int) (long) v[3];
-			buffer.vertex(v[0], v[1], v[2]).color(argb >> 16 & 255, argb >> 8 & 255, argb & 255, argb >>> 24).next();
+			buffer.vertex(v[0], v[1], v[2]).color(argb >> 16 & 255, argb >> 8 & 255, argb & 255, argb >>> 24).nextVertex();
 		}
 	}
 }

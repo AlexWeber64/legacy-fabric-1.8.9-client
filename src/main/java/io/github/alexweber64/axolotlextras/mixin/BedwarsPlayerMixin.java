@@ -6,7 +6,7 @@ import io.github.alexweber64.axolotlextras.bedwars.StatsOrigin;
 import io.github.alexweber64.axolotlextras.bedwars.StatsRetry;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayer;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayerStats;
-import net.minecraft.client.network.PlayerListEntry;
+import io.github.axolotlclient.bridge.AxoPlayerListEntry;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -31,7 +31,7 @@ public abstract class BedwarsPlayerMixin {
 	public abstract void setStats(BedwarsPlayerStats stats);
 
 	@Shadow
-	public abstract PlayerListEntry getProfile();
+	public abstract AxoPlayerListEntry getProfile();
 
 	@Unique
 	private final StatsRetry axolotlextras$retry = new StatsRetry();
@@ -46,7 +46,7 @@ public abstract class BedwarsPlayerMixin {
 			return;
 		}
 		try {
-			String uuid = getProfile().getProfile().getId().toString().replace("-", "");
+			String uuid = getProfile().br$getId().toString().replace("-", "");
 			if (ExtrasModule.RELIABLE_STATS.get()) {
 				StatsLoader.Entry entry = StatsLoader.lookup(uuid);
 				int[] v = entry.values;
@@ -57,11 +57,11 @@ public abstract class BedwarsPlayerMixin {
 					int gameBeds = current == null ? 0 : current.getGameBedsBroken();
 					int gameDeaths = current == null ? 0 : current.getGameDeaths();
 					int gameKills = current == null ? 0 : current.getGameKills();
-					setStats(new BedwarsPlayerStats(v[0], v[1], v[2], v[3], v[4], gameFinalKills, gameFinalDeaths, gameBeds,
-						gameDeaths, gameKills, v[10], v[11], v[12], v[13]));
+					setStats(new BedwarsPlayerStats(v[10], v[11], v[12], v[13], v[0], v[1], v[2], v.length > 14 ? v[14] : 0, v[3], v[4],
+						gameFinalKills, gameFinalDeaths, gameBeds, gameDeaths, gameKills));
 				}
 			} else {
-				BedwarsPlayerStats real = BedwarsPlayerStats.fromAPI(uuid);
+				BedwarsPlayerStats real = BedwarsPlayerStats.fromAPIAsync(uuid).getNow(java.util.Optional.empty()).orElse(null);
 				if (real != null) {
 					setStats(real);
 				}

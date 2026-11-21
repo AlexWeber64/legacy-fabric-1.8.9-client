@@ -2,7 +2,7 @@
 	"required": false,
 	"minVersion": "0.8",
 	"package": "io.github.alexweber64.axolotlextras.mixin",
-	"compatibilityLevel": "JAVA_8",
+	"compatibilityLevel": "JAVA_17",
 	"client": [
 		"BiPedModelMixin",
 		"HeldItemFeatureMixin",
@@ -11,9 +11,11 @@
 		"HackWorldRenderMixin",
 		"HackHudMixin",
 		"NoBlindnessMixin",
-		"HiddenTrailMixin"
+		"HiddenTrailMixin",
+		"ArchTabMixin",
+		"ArchTooltipMixin"
 	],
 	"injectors": {
-		"defaultRequire": 1
+		"defaultRequire": 0
 	}
 }

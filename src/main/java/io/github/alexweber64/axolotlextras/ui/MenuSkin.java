@@ -1,6 +1,6 @@
 package io.github.alexweber64.axolotlextras.ui;
 
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 
 /** The flat rounded look shared by every restyled widget. */
 public final class MenuSkin {
@@ -22,7 +22,7 @@ public final class MenuSkin {
 	 * @param centerShift how far the label's centre is moved to the left, for buttons that carry a small control on
 	 *                    their right side
 	 */
-	public static void button(MinecraftClient client, int x, int y, int width, int height, String label, boolean active,
+	public static void button(Minecraft client, int x, int y, int width, int height, String label, boolean active,
 		boolean hovered, int centerShift, Runnable between) {
 		boolean lit = active && hovered;
 		RoundedRect.fillShape(x, y, width, height, RoundedRect.SMALL, !active ? DISABLED : lit ? HOVER : NORMAL);
@@ -34,11 +34,11 @@ public final class MenuSkin {
 		}
 		int color = !active ? 0xFF6B7385 : lit ? 0xFFFFFFFF : 0xFFE6E9F0;
 		String text = label == null ? "" : label;
-		client.textRenderer.draw(text, x + (width - centerShift - client.textRenderer.getStringWidth(text)) / 2f,
+		client.textRenderer.draw(text, x + (width - centerShift - client.textRenderer.getWidth(text)) / 2f,
 			y + (height - 8) / 2f, color, false);
 	}
 
-	public static void button(MinecraftClient client, int x, int y, int width, int height, String label, boolean active,
+	public static void button(Minecraft client, int x, int y, int width, int height, String label, boolean active,
 		boolean hovered, int centerShift) {
 		button(client, x, y, width, height, label, active, hovered, centerShift, null);
 	}

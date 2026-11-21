@@ -2,7 +2,7 @@ package io.github.alexweber64.axolotlextras.mixin;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import io.github.alexweber64.axolotlextras.ui.MenuSkin;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -32,10 +32,10 @@ public abstract class ButtonWidgetMixin {
 	protected boolean hovered;
 
 	@Shadow
-	protected abstract void mouseDragged(MinecraftClient client, int mouseX, int mouseY);
+	protected abstract void renderBackground(Minecraft client, int mouseX, int mouseY);
 
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)
-	private void axolotlextras$modernButton(MinecraftClient client, int mouseX, int mouseY, CallbackInfo ci) {
+	private void axolotlextras$modernButton(Minecraft client, int mouseX, int mouseY, CallbackInfo ci) {
 		if (!ExtrasModule.MODERN_MENUS.get()) {
 			return;
 		}
@@ -45,6 +45,6 @@ public abstract class ButtonWidgetMixin {
 		}
 		hovered = mouseX >= x && mouseY >= y && mouseX < x + width && mouseY < y + height;
 		// Sliders draw their handle in the middle, under the label.
-		MenuSkin.button(client, x, y, width, height, message, active, hovered, 0, () -> mouseDragged(client, mouseX, mouseY));
+		MenuSkin.button(client, x, y, width, height, message, active, hovered, 0, () -> renderBackground(client, mouseX, mouseY));
 	}
 }

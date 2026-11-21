@@ -1,8 +1,8 @@
 package io.github.alexweber64.axolotlextras.perf;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.input.KeyboardInput;
-import net.minecraft.client.option.GameOptions;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.KeyboardInput;
+import net.minecraft.client.options.GameOptions;
 
 /**
  * Movement input for the test tools. AxolotlClient reads the real keyboard for the movement keys, so pressing them in code
@@ -19,7 +19,7 @@ public final class ForcedInput extends KeyboardInput {
 	}
 
 	/** Puts this input on the player, if it is not there yet. */
-	public static void install(MinecraftClient client) {
+	public static void install(Minecraft client) {
 		if (client.player != null && !(client.player.input instanceof ForcedInput)) {
 			client.player.input = new ForcedInput(client.options);
 		}

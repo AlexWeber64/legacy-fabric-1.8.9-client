@@ -8,8 +8,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.text.LiteralText;
 
 /**
@@ -41,7 +41,7 @@ final class RushAlert {
 	 * @param quiet     true right after the start, when everyone still stands on their own island: players are noted
 	 *                  as inside but not announced
 	 */
-	void tick(MinecraftClient client, BedTracker.Info ownBed, List<PlayerEntity> players, Set<UUID> teammates,
+	void tick(Minecraft client, BedTracker.Info ownBed, List<PlayerEntity> players, Set<UUID> teammates,
 		double radius, int tick, boolean quiet) {
 		if (ownBed == null) {
 			return;
@@ -55,8 +55,8 @@ final class RushAlert {
 					Integer last = lastAlert.get(id);
 					if (last == null || tick - last >= COOLDOWN) {
 						lastAlert.put(id, tick);
-						client.inGameHud.getChatHud().addMessage(new LiteralText(HackMath.rushMessage(
-							player.getName().asFormattedString(), teammates.contains(id), Math.round(distance))));
+						client.gui.getChat().addMessage(new LiteralText(HackMath.rushMessage(
+							player.getDisplayName().getFormattedString(), teammates.contains(id), Math.round(distance))));
 						if (ExtrasModule.RUSH_SOUND.get()) {
 							client.player.playSound("note.pling", 1f, 0.5f);
 						}

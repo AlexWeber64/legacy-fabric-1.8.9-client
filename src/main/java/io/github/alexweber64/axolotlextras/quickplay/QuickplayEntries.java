@@ -42,7 +42,7 @@ public final class QuickplayEntries {
 			new Entry("3v3v3v3", "bedwars_four_three"),
 			new Entry("4v4v4v4", "bedwars_four_four"),
 			new Entry("4v4", "bedwars_two_four")),
-		new Group("SkyWars", Items.EYE_OF_ENDER,
+		new Group("SkyWars", Items.ENDER_EYE,
 			new Entry("Solo Normal", "solo_normal"),
 			new Entry("Solo Insane", "solo_insane"),
 			new Entry("Teams Normal", "teams_normal"),

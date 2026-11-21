@@ -91,6 +91,10 @@ public final class TeamGuess {
 			return UNKNOWN;
 		}
 		int team = LETTERS.indexOf(formatted.charAt(i));
+		if (colour == '7') {
+			// Arch MC writes its Gray team as a light gray "G" and its spectators as a light gray "S"; Hypixel's Gray is "§8S"
+			return formatted.charAt(i) == 'G' ? 7 : UNKNOWN;
+		}
 		if (colour == 0) {
 			// White is the default text colour, so a white prefix may come without its colour code ("§lW Steve").
 			return team == WHITE ? WHITE : UNKNOWN;

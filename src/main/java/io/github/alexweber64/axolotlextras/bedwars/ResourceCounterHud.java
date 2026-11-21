@@ -1,34 +1,39 @@
 package io.github.alexweber64.axolotlextras.bedwars;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.util.List;
 
 import io.github.axolotlclient.AxolotlClient;
-import io.github.axolotlclient.AxolotlClientConfig.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.Option;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
 import io.github.axolotlclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.axolotlclient.modules.hud.util.DrawPosition;
 import io.github.axolotlclient.modules.hud.util.ItemUtil;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.ingame.HandledScreen;
-import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.client.gui.screen.game.inventory.InventoryMenuScreen;
+import net.minecraft.entity.living.player.PlayerInventory;
 import net.minecraft.inventory.Inventory;
-import net.minecraft.inventory.slot.Slot;
+import net.minecraft.inventory.slot.InventorySlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import io.github.axolotlclient.bridge.util.AxoIdentifier;
+import io.github.axolotlclient.bridge.render.AxoRenderContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.world.HitResult;
 
 /**
  * Bed Wars resource counter: iron, gold, diamonds and emeralds as "inventory + ender chest = total".
- * Ported from the MCRust 1.8.9 client. The ender chest count comes from Hypixel's deposit messages, which carry the new
+ * Ported from the MCRust 1.8.9 mc. The ender chest count comes from Hypixel's deposit messages, which carry the new
  * total, and is replaced by the real contents whenever the ender chest is open.
  */
 public class ResourceCounterHud extends TextHudEntry {
 
-	public static final Identifier ID = new Identifier("axolotlextras", "resourcecounter");
+	private final Minecraft mc = Minecraft.getInstance();
+
+	public static final AxoIdentifier ID = AxoIdentifier.of("axolotlextras", "resourcecounter");
 
 	private static final int ROW_HEIGHT = 18;
 
@@ -91,13 +96,13 @@ public class ResourceCounterHud extends TextHudEntry {
 
 	@Override
 	public void tick() {
-		if (client.world == null || client.player == null) {
+		if (mc.world == null || mc.player == null) {
 			// Left the world (or disconnected): nothing carries over to the next one.
 			inBedWars = false;
 			resetAll();
 			return;
 		}
-		ScoreboardObjective sidebar = client.world.getScoreboard().getObjectiveForSlot(1);
+		ScoreboardObjective sidebar = mc.world.getScoreboard().getDisplayObjective(1);
 		inBedWars = sidebar != null && ResourceMath.isBedWarsTitle(sidebar.getDisplayName());
 		if (!inBedWars) {
 			if (wasInBedWars) {
@@ -109,15 +114,15 @@ public class ResourceCounterHud extends TextHudEntry {
 		wasInBedWars = true;
 
 		java.util.Arrays.fill(inventory, 0);
-		PlayerInventory playerInventory = client.player.inventory;
-		for (ItemStack stack : playerInventory.main) {
+		PlayerInventory playerInventory = mc.player.inventory;
+		for (ItemStack stack : playerInventory.items) {
 			add(inventory, stack);
 		}
-		add(inventory, playerInventory.getCursorStack());
+		add(inventory, playerInventory.getCursorItem());
 
 		// While the ender chest is open, its real contents replace the count, every tick (so items moved inside it count).
-		Screen screen = client.currentScreen;
-		int[] real = screen instanceof HandledScreen ? readEnderChest((HandledScreen) screen) : null;
+		Screen screen = mc.screen;
+		int[] real = screen instanceof InventoryMenuScreen ? readEnderChest((InventoryMenuScreen) screen) : null;
 		if (real == null) {
 			chestOpenTicks = -1;
 			return;
@@ -125,7 +130,7 @@ public class ResourceCounterHud extends TextHudEntry {
 		if (chestOpenTicks < 0) {
 			if (!loggedRead) {
 				loggedRead = true;
-				AxolotlClient.LOGGER.info("[Extras] Resource Counter: reading the ender chest (once per game in this log)");
+				ExtrasLog.LOGGER.info("[Extras] Resource Counter: reading the ender chest (once per game in this log)");
 			}
 			chestOpenTicks = 0;
 			System.arraycopy(enderChest, 0, expectedChest, 0, expectedChest.length);
@@ -147,43 +152,43 @@ public class ResourceCounterHud extends TextHudEntry {
 	private void checkAgainstExpected(int[] real) {
 		String mismatch = ResourceMath.chestMismatch(expectedChest, real);
 		if (mismatch != null) {
-			AxolotlClient.LOGGER.info("[Extras] Resource Counter: the ender chest did not match: " + mismatch);
+			ExtrasLog.LOGGER.info("[Extras] Resource Counter: the ender chest did not match: " + mismatch);
 		}
 	}
 
 	/** @return the resources in the open ender chest, or null when no ender chest is open */
-	private int[] readEnderChest(HandledScreen screen) {
-		List<Slot> slots = screen.screenHandler.slots;
+	private int[] readEnderChest(InventoryMenuScreen screen) {
+		List<InventorySlot> slots = screen.menu.slots;
 		if (slots.isEmpty()) {
 			return null;
 		}
 		Inventory container = slots.get(0).inventory;
-		if (container == null || container instanceof PlayerInventory || container.getName() == null) {
+		if (container == null || container instanceof PlayerInventory || container.getDisplayName() == null) {
 			return null;
 		}
-		String title = container.getName().asUnformattedString();
+		String title = container.getDisplayName().getString();
 		// Hypixel's ender chest has no title, so it is also the chest you opened while looking at an ender chest block
 		// (the camera stays still while a chest is open).
 		if (!ResourceMath.isEnderChestTitle(title) && !lookingAtEnderChest()) {
 			// For debugging: a chest that looks like the ender chest but is not read as one.
 			if (title != null && title.toLowerCase().contains("ender") && !title.equals(loggedTitle)) {
 				loggedTitle = title;
-				AxolotlClient.LOGGER.info("[Extras] Resource Counter: opened \"" + title + "\", not read as the ender chest");
+				ExtrasLog.LOGGER.info("[Extras] Resource Counter: opened \"" + title + "\", not read as the ender chest");
 			}
 			return null;
 		}
 		int[] counts = new int[ResourceMath.COUNT];
-		for (int i = 0; i < container.getInvSize(); i++) {
-			add(counts, container.getInvStack(i));
+		for (int i = 0; i < container.getSize(); i++) {
+			add(counts, container.getItem(i));
 		}
 		return counts;
 	}
 
 	/** True when the crosshair is on an ender chest block. */
 	private boolean lookingAtEnderChest() {
-		BlockHitResult hit = client.result;
-		return hit != null && hit.type == BlockHitResult.Type.BLOCK && hit.getBlockPos() != null
-			&& client.world.getBlockState(hit.getBlockPos()).getBlock() == Blocks.ENDERCHEST;
+		HitResult hit = mc.crosshairTarget;
+		return hit != null && hit.type == HitResult.Type.BLOCK && hit.getPos() != null
+			&& mc.world.getBlockState(hit.getPos()).getBlock() == Blocks.ENDER_CHEST;
 	}
 
 	private static void add(int[] counts, ItemStack stack) {
@@ -192,7 +197,7 @@ public class ResourceCounterHud extends TextHudEntry {
 		}
 		int index = indexOf(stack.getItem());
 		if (index >= 0) {
-			counts[index] += Math.max(stack.count, 0);
+			counts[index] += Math.max(stack.size, 0);
 		}
 	}
 
@@ -210,20 +215,20 @@ public class ResourceCounterHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(float delta) {
+	public void render(AxoRenderContext ctx, float delta) {
 		if (onlyInBedWars.get() && !inBedWars) {
 			return;
 		}
-		super.render(delta);
+		super.render(ctx, delta);
 	}
 
 	@Override
-	public void renderComponent(float delta) {
+	public void renderComponent(AxoRenderContext ctx, float delta) {
 		draw(inventory, enderChest);
 	}
 
 	@Override
-	public void renderPlaceholderComponent(float delta) {
+	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
 		draw(new int[] {37, 12, 4, 0}, new int[] {32, 1, 0, 4});
 	}
 
@@ -241,14 +246,14 @@ public class ResourceCounterHud extends TextHudEntry {
 		for (int i = 0; i < ResourceMath.COUNT; i++) {
 			rows[i] = (showIcons.get() ? "" : ResourceMath.DISPLAY_NAMES[i] + ": ")
 				+ ResourceMath.row(inv[i], ender[i], showEnderChest.get(), showTotal.get());
-			widest = Math.max(widest, client.textRenderer.getStringWidth(rows[i]));
+			widest = Math.max(widest, mc.textRenderer.getWidth(rows[i]));
 		}
 		for (int i = 0; i < ResourceMath.COUNT; i++) {
 			int y = pos.y() + 1 + i * ROW_HEIGHT;
 			if (showIcons.get()) {
 				ItemUtil.renderGuiItemModel(icons[i], pos.x() + 2, y);
 			}
-			drawString(rows[i], textX, y + 5, textColor.get().getAsInt(), shadow.get());
+			mc.textRenderer.draw(rows[i], textX, y + 5, textColor.get().toInt(), shadow.get());
 		}
 		int newWidth = (textX - pos.x()) + widest + 4;
 		if (newWidth != getWidth()) {
@@ -273,7 +278,7 @@ public class ResourceCounterHud extends TextHudEntry {
 	}
 
 	@Override
-	public Identifier getId() {
+	public AxoIdentifier getId() {
 		return ID;
 	}
 }

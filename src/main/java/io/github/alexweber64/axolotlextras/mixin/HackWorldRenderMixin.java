@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(GameRenderer.class)
 public class HackWorldRenderMixin {
 
-	@Inject(method = "renderWorld(IFJ)V", at = @At(value = "INVOKE_STRING",
+	@Inject(method = "render(IFJ)V", at = @At(value = "INVOKE_STRING",
 		target = "Lnet/minecraft/util/profiler/Profiler;swap(Ljava/lang/String;)V", args = "ldc=hand"))
 	private void axolotlextras$hacksWorldPass(int pass, float tickDelta, long limitTime, CallbackInfo ci) {
 		HackRenderer.onWorldRender(tickDelta);

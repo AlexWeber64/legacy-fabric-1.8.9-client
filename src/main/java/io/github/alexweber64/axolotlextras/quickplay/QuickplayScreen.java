@@ -55,9 +55,9 @@ public class QuickplayScreen extends Screen {
 	public void render(int mouseX, int mouseY, float delta) {
 		renderBackground();
 		RoundedRect.fillShape(panelLeft, panelTop, panelWidth, panelHeight, RoundedRect.PANEL, BACKGROUND);
-		client.textRenderer.draw("Quickplay", panelLeft + PAD + 4, panelTop + 13, TEXT, true);
-		client.textRenderer.draw("Sends the same /play command you would type", panelLeft + panelWidth - PAD
-			- client.textRenderer.getStringWidth("Sends the same /play command you would type"), panelTop + 14, MUTED, false);
+		minecraft.textRenderer.draw("Quickplay", panelLeft + PAD + 4, panelTop + 13, TEXT, true);
+		minecraft.textRenderer.draw("Sends the same /play command you would type", panelLeft + panelWidth - PAD
+			- minecraft.textRenderer.getWidth("Sends the same /play command you would type"), panelTop + 14, MUTED, false);
 		fill(panelLeft + PAD, panelTop + 30, panelLeft + panelWidth - PAD, panelTop + 31, 0x33FFFFFF);
 
 		for (int g = 0; g < QuickplayEntries.GROUPS.length; g++) {
@@ -67,17 +67,17 @@ public class QuickplayScreen extends Screen {
 			int cardHeight = HEADER + group.entries.length * (BUTTON_HEIGHT + GAP) - 2;
 			RoundedRect.fillShape(left, cardTop, cardWidth, cardHeight + 6, RoundedRect.SMALL, CARD);
 			ItemUtil.renderGuiItemModel(icons[g], left + 8, cardTop + 8);
-			client.textRenderer.draw(group.title, left + 30, cardTop + 13, 0xFFFFD84D, false);
+			minecraft.textRenderer.draw(group.title, left + 30, cardTop + 13, 0xFFFFD84D, false);
 			for (int e = 0; e < group.entries.length; e++) {
 				int top = buttonTop(e);
 				boolean hovered = mouseX >= left + 6 && mouseX < left + cardWidth - 6 && mouseY >= top && mouseY < top + BUTTON_HEIGHT;
 				RoundedRect.fillShape(left + 6, top, cardWidth - 12, BUTTON_HEIGHT, RoundedRect.SMALL, hovered ? BUTTON_HOVER : BUTTON);
 				String label = group.entries[e].label;
-				client.textRenderer.draw(label, left + (cardWidth - client.textRenderer.getStringWidth(label)) / 2,
+				minecraft.textRenderer.draw(label, left + (cardWidth - minecraft.textRenderer.getWidth(label)) / 2,
 					top + 6, hovered ? 0xFF10141B : TEXT, false);
 			}
 		}
-		client.textRenderer.draw("Esc to close", panelLeft + PAD + 4, panelTop + panelHeight - 14, MUTED, false);
+		minecraft.textRenderer.draw("Esc to close", panelLeft + PAD + 4, panelTop + panelHeight - 14, MUTED, false);
 	}
 
 	@Override
@@ -91,9 +91,9 @@ public class QuickplayScreen extends Screen {
 			for (int e = 0; e < entries.length; e++) {
 				int top = buttonTop(e);
 				if (mouseX >= left + 6 && mouseX < left + cardWidth - 6 && mouseY >= top && mouseY < top + BUTTON_HEIGHT) {
-					client.setScreen(null);
-					if (client.player != null) {
-						client.player.sendChatMessage("/play " + entries[e].command);
+					minecraft.openScreen(null);
+					if (minecraft.player != null) {
+						minecraft.player.sendChat("/play " + entries[e].command);
 					}
 					return;
 				}
@@ -104,7 +104,7 @@ public class QuickplayScreen extends Screen {
 	@Override
 	protected void keyPressed(char chr, int code) {
 		if (code == Keyboard.KEY_ESCAPE) {
-			client.setScreen(null);
+			minecraft.openScreen(null);
 		}
 	}
 

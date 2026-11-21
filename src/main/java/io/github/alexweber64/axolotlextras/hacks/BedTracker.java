@@ -9,11 +9,11 @@ import java.util.Map;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.block.state.BlockState;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
@@ -150,13 +150,13 @@ final class BedTracker {
 	 * @param ownTeam     your team, or {@link TeamGuess#UNKNOWN}
 	 * @param gameRunning true once names carry team colours (in the waiting lobby they carry rank colours instead)
 	 */
-	void update(MinecraftClient client, ClientWorld world, List<BedScanner.Bed> found, int tick, int ownTeam,
+	void update(Minecraft client, ClientWorld world, List<BedScanner.Bed> found, int tick, int ownTeam,
 		boolean gameRunning) {
 		if (obsidianKey < 0) {
-			obsidianKey = Block.getIdByBlock(Blocks.OBSIDIAN) << 4;
+			obsidianKey = Block.getId(Blocks.OBSIDIAN) << 4;
 		}
 		BlockPos.Mutable pos = new BlockPos.Mutable();
-		BedDefense.Lookup lookup = (x, y, z) -> blockKey(world, pos.setPosition(x, y, z));
+		BedDefense.Lookup lookup = (x, y, z) -> blockKey(world, pos.set(x, y, z));
 		Map<Long, BedScanner.Bed> current = new HashMap<>();
 		for (BedScanner.Bed bed : found) {
 			current.put(key(bed), bed);
@@ -165,15 +165,15 @@ final class BedTracker {
 		for (Iterator<Map.Entry<Long, Info>> it = beds.entrySet().iterator(); it.hasNext(); ) {
 			Info info = it.next().getValue();
 			BedScanner.Bed bed = info.bed;
-			if (!world.getChunk(bed.headX >> 4, bed.headZ >> 4).isEmpty()
-				&& world.getBlockState(pos.setPosition(bed.headX, bed.y, bed.headZ)).getBlock() != Blocks.BED) {
+			if (!world.getChunkAt(bed.headX >> 4, bed.headZ >> 4).isEmpty()
+				&& world.getBlockState(pos.set(bed.headX, bed.y, bed.headZ)).getBlock() != Blocks.BED) {
 				it.remove();
 			}
 		}
 		List<HudLabel> next = new ArrayList<>();
 		for (Map.Entry<Long, BedScanner.Bed> entry : current.entrySet()) {
 			BedScanner.Bed bed = entry.getValue();
-			if (world.getBlockState(pos.setPosition(bed.headX, bed.y, bed.headZ)).getBlock() != Blocks.BED) {
+			if (world.getBlockState(pos.set(bed.headX, bed.y, bed.headZ)).getBlock() != Blocks.BED) {
 				continue; // broken since its chunk was last read
 			}
 			Info info = beds.get(entry.getKey());
@@ -216,7 +216,7 @@ final class BedTracker {
 	}
 
 	/** A short chat line when a bed's obsidian changes (only shown here, nothing is sent). */
-	private static void obsidianAlert(MinecraftClient client, Info info) {
+	private static void obsidianAlert(Minecraft client, Info info) {
 		BedDefense.Cover obsidian = info.obsidian;
 		String now = obsidian == null ? "none" : obsidian.complete() ? "full" : "gaps";
 		if (!now.equals(info.pending)) {
@@ -232,7 +232,7 @@ final class BedTracker {
 		}
 		String status = obsidian.complete() ? "§a" + obsidian.covered + "/" + obsidian.spots
 			: "§e" + obsidian.covered + "/" + obsidian.spots + " gaps";
-		client.inGameHud.getChatHud().addMessage(new LiteralText("§5Obby §f" + bedName(info) + " " + status
+		client.gui.getChat().addMessage(new LiteralText("§5Obby §f" + bedName(info) + " " + status
 			+ " §7" + distance(client, info)));
 		if (ExtrasModule.OBSIDIAN_SOUND.get()) {
 			client.player.playSound("note.pling", 1f, 1.5f);
@@ -246,7 +246,7 @@ final class BedTracker {
 	}
 
 	/** "64m NE" from the player. */
-	static String distance(MinecraftClient client, Info info) {
+	static String distance(Minecraft client, Info info) {
 		double dx = info.centerX() - client.player.x;
 		double dz = info.centerZ() - client.player.z;
 		return Math.round(Math.sqrt(dx * dx + dz * dz)) + "m " + HackMath.compass(dx, dz);
@@ -256,18 +256,18 @@ final class BedTracker {
 	 * Team-coloured blocks around the bed first; players next to it when that does not tell. Players only count once the
 	 * game runs: in the waiting lobby their names are in rank colours (a VIP is green), not team colours.
 	 */
-	private static int guessTeam(MinecraftClient client, ClientWorld world, Info info, BlockPos.Mutable pos,
+	private static int guessTeam(Minecraft client, ClientWorld world, Info info, BlockPos.Mutable pos,
 		boolean gameRunning) {
 		int[] blockVotes = new int[TeamGuess.COUNT];
 		BedScanner.Bed bed = info.bed;
 		for (int x = bed.headX - TEAM_REACH; x <= bed.headX + TEAM_REACH; x++) {
 			for (int z = bed.headZ - TEAM_REACH; z <= bed.headZ + TEAM_REACH; z++) {
 				for (int y = bed.y - TEAM_BELOW; y <= bed.y + TEAM_ABOVE; y++) {
-					BlockState state = world.getBlockState(pos.setPosition(x, y, z));
+					BlockState state = world.getBlockState(pos.set(x, y, z));
 					Block block = state.getBlock();
-					if (block == Blocks.WOOL || block == Blocks.STAINED_TERRACOTTA || block == Blocks.STAINED_GLASS
+					if (block == Blocks.WOOL || block == Blocks.STAINED_HARDENED_CLAY || block == Blocks.STAINED_GLASS
 						|| block == Blocks.CARPET || block == Blocks.STAINED_GLASS_PANE) {
-						int team = TeamGuess.fromDye(block.getData(state));
+						int team = TeamGuess.fromDye(block.getMetadataFromState(state));
 						if (team != TeamGuess.UNKNOWN) {
 							blockVotes[team]++;
 						}
@@ -276,16 +276,16 @@ final class BedTracker {
 			}
 		}
 		int[] playerVotes = new int[TeamGuess.COUNT];
-		for (PlayerEntity player : gameRunning ? world.playerEntities : Collections.<PlayerEntity>emptyList()) {
+		for (PlayerEntity player : gameRunning ? world.players : Collections.<PlayerEntity>emptyList()) {
 			double dx = player.x - info.centerX(), dz = player.z - info.centerZ(), dy = player.y - bed.y;
 			if (dx * dx + dz * dz > PLAYER_REACH * PLAYER_REACH || Math.abs(dy) > 6) {
 				continue;
 			}
-			if (HackMath.isNpc(player.getUuid()) || (player != client.player && client.getNetworkHandler() != null
-				&& client.getNetworkHandler().getPlayerListEntry(player.getUuid()) == null)) {
+			if (HackRenderer.isNpc(player) || (player != client.player && client.getNetworkHandler() != null
+				&& client.getNetworkHandler().getOnlinePlayer(player.getUuid()) == null)) {
 				continue; // an NPC
 			}
-			int team = TeamGuess.ofPlayer(player.getName().asFormattedString(), HackRenderer.prefixesInUse());
+			int team = TeamGuess.ofPlayer(player.getDisplayName().getFormattedString(), HackRenderer.prefixesInUse());
 			if (team != TeamGuess.UNKNOWN) {
 				playerVotes[team]++;
 			}
@@ -302,29 +302,29 @@ final class BedTracker {
 		BlockState state = world.getBlockState(pos);
 		Block block = state.getBlock();
 		if (block == Blocks.WATER || block == Blocks.FLOWING_WATER) {
-			return Block.getIdByBlock(Blocks.WATER) << 4;
+			return Block.getId(Blocks.WATER) << 4;
 		}
 		if (block == Blocks.LAVA || block == Blocks.FLOWING_LAVA) {
-			return Block.getIdByBlock(Blocks.LAVA) << 4;
+			return Block.getId(Blocks.LAVA) << 4;
 		}
 		if (block == Blocks.AIR || block == Blocks.BED || block.getMaterial().isReplaceable()) {
 			return 0;
 		}
-		return Block.getIdByBlock(block) << 4 | (block.getMeta(state) & 15);
+		return Block.getId(block) << 4 | (block.getDropItemMetadata(state) & 15);
 	}
 
 	private ItemStack iconFor(int key) {
 		if (blockIcons.containsKey(key)) {
 			return blockIcons.get(key);
 		}
-		Block block = Block.getById(key >> 4);
+		Block block = Block.byId(key >> 4);
 		ItemStack icon = null;
 		if (block == Blocks.WATER) {
 			icon = new ItemStack(Items.WATER_BUCKET);
 		} else if (block == Blocks.LAVA) {
 			icon = new ItemStack(Items.LAVA_BUCKET);
 		} else {
-			Item item = Item.fromBlock(block);
+			Item item = Item.byBlock(block);
 			if (item != null) {
 				icon = new ItemStack(item, 1, key & 15);
 			}

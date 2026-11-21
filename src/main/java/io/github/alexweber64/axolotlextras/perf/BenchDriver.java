@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.perf;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -15,10 +16,10 @@ import io.github.alexweber64.axolotlextras.ExtrasModule;
 import io.github.alexweber64.axolotlextras.bedwars.StatsLoader;
 import io.github.axolotlclient.AxolotlClient;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.screen.TitleScreen;
-import net.minecraft.client.option.KeyBinding;
-import net.minecraft.client.util.ScreenshotUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screen.menu.TitleScreen;
+import net.minecraft.client.options.KeyBinding;
 
 /**
  * Developer tool for testing: runs a list of steps from a file, so a test needs no typing and no clicking.
@@ -61,7 +62,7 @@ public final class BenchDriver {
 	private BenchDriver() {
 	}
 
-	public static void tick(MinecraftClient client) {
+	public static void tick(Minecraft client) {
 		ticks++;
 		if (client.world != null && client.player != null) {
 			worldTicks++;
@@ -82,20 +83,20 @@ public final class BenchDriver {
 			}
 			long elapsed = System.currentTimeMillis() - statsTestStart;
 			if (ready + unknown == statsTestIds.size() || elapsed > 60_000) {
-				AxolotlClient.LOGGER.info("[Extras] BENCH statstest: " + ready + " ready, " + unknown + " unknown of "
+				ExtrasLog.LOGGER.info("[Extras] BENCH statstest: " + ready + " ready, " + unknown + " unknown of "
 					+ statsTestIds.size() + " after " + elapsed + " ms");
 				statsTestIds = null;
 			}
 		}
 		if (eyeLogTicks > 0 && client.player != null && client.gameRenderer instanceof EyeProbe) {
 			eyeLogTicks--;
-			AxolotlClient.LOGGER.info(String.format(Locale.ROOT, "[Extras] BENCH eye sneaking=%b real=%.3f shown=%.3f", client.player.isSneaking(),
+			ExtrasLog.LOGGER.info(String.format(Locale.ROOT, "[Extras] BENCH eye sneaking=%b real=%.3f shown=%.3f", client.player.isSneaking(),
 				client.player.getEyeHeight(), ((EyeProbe) client.gameRenderer).axtras$shownEyeHeight()));
 		}
 		if (pendingShotTicks > 0 && --pendingShotTicks == 0) {
-			ScreenshotUtils.saveScreenshot(client.runDirectory, pendingShotName + ".png", client.width, client.height,
-				client.getFramebuffer());
-			AxolotlClient.LOGGER.info("[Extras] BENCH driver: saved screenshot " + pendingShotName);
+			Screenshot.take(client.gameDir, pendingShotName + ".png", client.width, client.height,
+				client.getRenderTarget());
+			ExtrasLog.LOGGER.info("[Extras] BENCH driver: saved screenshot " + pendingShotName);
 		}
 		if (waitTicks > 0) {
 			waitTicks--;
@@ -110,15 +111,18 @@ public final class BenchDriver {
 		String line = QUEUE.peek();
 		String[] parts = line.split(" ", 2);
 		if (parts[0].equals("world")) {
-			QUEUE.poll();
-			if (client.world == null && client.currentScreen instanceof TitleScreen && parts.length == 2) {
+			// OneClient replaces the title screen with its own menu, so any menu counts once the game has settled
+			if (client.world == null && (client.screen instanceof TitleScreen || (client.screen != null && ticks > 200)) && parts.length == 2) {
 				String folder = parts[1].trim();
-				AxolotlClient.LOGGER.info("[Extras] BENCH driver: opening world " + folder);
-				client.startIntegratedServer(folder, folder, null);
+				QUEUE.poll();
+				ExtrasLog.LOGGER.info("[Extras] BENCH driver: opening world " + folder);
+				client.startGame(folder, folder, null);
+			} else if (client.world != null) {
+				QUEUE.poll();
 			}
 			return;
 		}
-		if (client.world == null || client.player == null || client.currentScreen != null || worldTicks < 100) {
+		if (client.world == null || client.player == null || client.screen != null || worldTicks < 100) {
 			return;
 		}
 		QUEUE.poll();
@@ -126,7 +130,7 @@ public final class BenchDriver {
 		switch (parts[0]) {
 			case "cmd":
 				if (arg.matches("/(kill|gamerule|time|tp|give|gamemode|clear|summon|replaceitem) .{0,80}")) {
-					client.player.sendChatMessage(arg);
+					client.player.sendChat(arg);
 				}
 				break;
 			case "bench":
@@ -177,20 +181,20 @@ public final class BenchDriver {
 				break;
 			case "shot":
 				if (arg.matches("[A-Za-z0-9_.-]{1,40}")) {
-					ScreenshotUtils.saveScreenshot(client.runDirectory, arg + ".png", client.width, client.height,
-						client.getFramebuffer());
-					AxolotlClient.LOGGER.info("[Extras] BENCH driver: saved screenshot " + arg);
+					Screenshot.take(client.gameDir, arg + ".png", client.width, client.height,
+						client.getRenderTarget());
+					ExtrasLog.LOGGER.info("[Extras] BENCH driver: saved screenshot " + arg);
 				}
 				break;
 			case "done":
-				AxolotlClient.LOGGER.info("[Extras] BENCH queue finished");
+				ExtrasLog.LOGGER.info("[Extras] BENCH queue finished");
 				break;
 			case "quit":
 				FrameBench.clearScene();
-				client.scheduleStop();
+				client.stop();
 				break;
 			default:
-				AxolotlClient.LOGGER.warn("[Extras] BENCH driver: ignored line: " + line);
+				ExtrasLog.LOGGER.warn("[Extras] BENCH driver: ignored line: " + line);
 		}
 	}
 
@@ -205,27 +209,27 @@ public final class BenchDriver {
 		}
 	}
 
-	private static void look(MinecraftClient client, String arg) {
+	private static void look(Minecraft client, String arg) {
 		String[] a = arg.split(" ");
 		try {
 			if (a.length == 2) {
 				float yaw = Float.parseFloat(a[0]);
 				float pitch = Float.parseFloat(a[1]);
 				client.player.yaw = yaw;
-				client.player.prevYaw = yaw;
+				client.player.lastYaw = yaw;
 				client.player.pitch = pitch;
-				client.player.prevPitch = pitch;
+				client.player.lastPitch = pitch;
 			}
 		} catch (NumberFormatException ignored) {
-			AxolotlClient.LOGGER.warn("[Extras] BENCH driver: bad look line: " + arg);
+			ExtrasLog.LOGGER.warn("[Extras] BENCH driver: bad look line: " + arg);
 		}
 	}
 
 	/** swingblock seconds name ticks: one swing, then blocking at once, and a screenshot that many ticks later. */
-	private static void swingBlock(MinecraftClient client, String arg) {
+	private static void swingBlock(Minecraft client, String arg) {
 		String[] a = arg.split(" ");
 		if (a.length == 3 && a[0].matches("[0-9]{1,2}") && a[1].matches("[A-Za-z0-9_.-]{1,40}") && a[2].matches("[0-9]{1,2}")) {
-			KeyBinding.onKeyPressed(client.options.attackKey.getCode());
+			KeyBinding.click(client.options.attackKey.getKeyCode());
 			HOLDS.put(Hold.USE, Integer.parseInt(a[0]) * 20);
 			pendingShotName = a[1];
 			pendingShotTicks = Integer.parseInt(a[2]) + 1;
@@ -263,11 +267,11 @@ public final class BenchDriver {
 				ExtrasModule.OLD_THIRD_PERSON.set(on);
 				break;
 			default:
-				AxolotlClient.LOGGER.warn("[Extras] BENCH driver: unknown option " + a[0]);
+				ExtrasLog.LOGGER.warn("[Extras] BENCH driver: unknown option " + a[0]);
 		}
 	}
 
-	private static KeyBinding key(MinecraftClient client, Hold hold) {
+	private static KeyBinding key(Minecraft client, Hold hold) {
 		switch (hold) {
 			case USE:
 				return client.options.useKey;
@@ -280,7 +284,7 @@ public final class BenchDriver {
 		}
 	}
 
-	private static void tickHolds(MinecraftClient client) {
+	private static void tickHolds(Minecraft client) {
 		for (Hold h : Hold.values()) {
 			Integer left = HOLDS.get(h);
 			if (left == null) {
@@ -296,11 +300,11 @@ public final class BenchDriver {
 					ForcedInput.forward = on;
 				}
 			} else {
-				int code = key(client, h).getCode();
-				KeyBinding.setKeyPressed(code, on);
+				int code = key(client, h).getKeyCode();
+				KeyBinding.set(code, on);
 				if (h == Hold.ATTACK && on && left % 10 == 0) {
 					// a swing starts from a key press event, not from the key being held
-					KeyBinding.onKeyPressed(code);
+					KeyBinding.click(code);
 				}
 			}
 			if (on) {
@@ -325,9 +329,9 @@ public final class BenchDriver {
 					QUEUE.add(trimmed);
 				}
 			}
-			AxolotlClient.LOGGER.info(String.format(Locale.ROOT, "[Extras] BENCH driver: %d steps queued", QUEUE.size()));
+			ExtrasLog.LOGGER.info(String.format(Locale.ROOT, "[Extras] BENCH driver: %d steps queued", QUEUE.size()));
 		} catch (IOException e) {
-			AxolotlClient.LOGGER.error("[Extras] BENCH driver could not read run.txt: " + e);
+			ExtrasLog.LOGGER.error("[Extras] BENCH driver could not read run.txt: " + e);
 		}
 	}
 }

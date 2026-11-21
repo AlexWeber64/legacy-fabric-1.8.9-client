@@ -1,13 +1,13 @@
 package io.github.alexweber64.axolotlextras.mixin;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.util.Map;
 import java.util.UUID;
-
+import net.minecraft.client.Minecraft;
 import io.github.axolotlclient.AxolotlClient;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsGame;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayer;
 import io.github.axolotlclient.modules.hypixel.bedwars.BedwarsTeam;
-import net.minecraft.client.MinecraftClient;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -53,12 +53,12 @@ public abstract class BedwarsGameSelfMixin {
 	private boolean axolotlextras$standInLogged;
 
 	/** You, looked up by your UUID first (names can be scrambled), then by name. */
-	@Inject(method = "tick", at = @At("HEAD"), require = 1)
+	@Inject(method = "tick", at = @At("HEAD"), require = 0)
 	private void axolotlextras$findSelf(CallbackInfo ci) {
 		if (me != null || !started) {
 			return;
 		}
-		MinecraftClient mc = MinecraftClient.getInstance();
+		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null) {
 			return;
 		}
@@ -68,12 +68,12 @@ public abstract class BedwarsGameSelfMixin {
 		}
 		if (found != null) {
 			me = found;
-			AxolotlClient.LOGGER.info("[Extras] Bed Wars self fix: found you in this game after the start (AxolotlClient"
+			ExtrasLog.LOGGER.info("[Extras] Bed Wars self fix: found you in this game after the start (AxolotlClient"
 				+ " had missed you)");
 		}
 	}
 
-	@Inject(method = "getSelf", at = @At("RETURN"), cancellable = true, require = 1)
+	@Inject(method = "getSelf", at = @At("RETURN"), cancellable = true, require = 0)
 	private void axolotlextras$neverNullSelf(CallbackInfoReturnable<BedwarsPlayer> cir) {
 		if (cir.getReturnValue() == null) {
 			if (axolotlextras$standIn == null) {
@@ -83,14 +83,14 @@ public abstract class BedwarsGameSelfMixin {
 			cir.setReturnValue(axolotlextras$standIn);
 			if (!axolotlextras$standInLogged) {
 				axolotlextras$standInLogged = true;
-				AxolotlClient.LOGGER.info("[Extras] Bed Wars self fix: AxolotlClient has not found you yet, Hardcore Hearts"
+				ExtrasLog.LOGGER.info("[Extras] Bed Wars self fix: AxolotlClient has not found you yet, Hardcore Hearts"
 					+ " uses a stand-in (this used to crash the game)");
 			}
 		}
 	}
 
 	/** The top bar shows your kills, deaths and beds, which would crash the same way while you are not found yet. */
-	@Inject(method = "calculateTopBarText", at = @At("HEAD"), cancellable = true, require = 1)
+	@Inject(method = "calculateTopBarText", at = @At("HEAD"), cancellable = true, require = 0)
 	private void axolotlextras$topBarWithoutSelf(CallbackInfoReturnable<String> cir) {
 		if (me == null) {
 			cir.setReturnValue(getFormattedTime());

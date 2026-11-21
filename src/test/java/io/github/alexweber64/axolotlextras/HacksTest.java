@@ -198,11 +198,16 @@ class HacksTest {
 		assertEquals(7, TeamGuess.fromTeamPrefix("§8§lS §8Alex"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("§f§lW §r§fSteve"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("§lW §rSteve"));
+		// Arch MC: Gray is a light gray "G", spectators a light gray "S"
+		assertEquals(7, TeamGuess.fromTeamPrefix("§7§lG §7GrayPlayer77"));
+		assertEquals(-1, TeamGuess.fromTeamPrefix("§7§lS§7 §7SpecPlayer_YT"));
+		assertEquals(-1, TeamGuess.fromTeamPrefix("§7§lS §7SpecPlayer_YT"));
+		assertEquals(2, TeamGuess.fromTeamPrefix("§a§lG §aTestPlayer"));
 		assertEquals(5, TeamGuess.fromTeamPrefix("W Steve"));
 		// Spectators and eliminated players: plain gray, no letter.
 		assertEquals(TeamGuess.UNKNOWN, TeamGuess.fromTeamPrefix("§7nufikfufik"));
 		// Lobby names start with a rank.
-		assertEquals(TeamGuess.UNKNOWN, TeamGuess.fromTeamPrefix("§a[VIP] Cyverno"));
+		assertEquals(TeamGuess.UNKNOWN, TeamGuess.fromTeamPrefix("§a[VIP] TestPlayer"));
 		// Letter and colour must agree, and the letter needs its space.
 		assertEquals(TeamGuess.UNKNOWN, TeamGuess.fromTeamPrefix("§a§lR §aSteve"));
 		assertEquals(TeamGuess.UNKNOWN, TeamGuess.fromTeamPrefix("§cRob"));

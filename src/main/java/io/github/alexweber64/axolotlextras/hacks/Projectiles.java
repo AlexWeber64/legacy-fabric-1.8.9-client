@@ -8,19 +8,19 @@ import java.util.Set;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.entity.projectile.ExplosiveProjectileEntity;
-import net.minecraft.entity.thrown.EnderPearlEntity;
+import net.minecraft.entity.living.player.PlayerEntity;
+import net.minecraft.entity.projectile.EnderPearlEntity;
+import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.HitResult;
 
 /**
  * Fireball Warning, Pearl Landing and Trajectories: where flying fireballs and pearls will hit, and where your own pearl,
@@ -67,7 +67,7 @@ final class Projectiles {
 
 	// ------------------------------------------------------------------------------------------------------------ tick
 
-	void tick(MinecraftClient client, ClientWorld world) {
+	void tick(Minecraft client, ClientWorld world) {
 		flights.clear();
 		labels.clear();
 		boolean fireballs = ExtrasModule.FIREBALL_WARNING.get();
@@ -79,13 +79,13 @@ final class Projectiles {
 		PlayerEntity me = client.player;
 		Trajectory.Collider blocks = blockCollider(world);
 		Set<Integer> alive = new HashSet<>();
-		for (Entity entity : world.getLoadedEntities()) {
+		for (Entity entity : world.getEntities()) {
 			if (entity.removed) {
 				continue;
 			}
-			if (fireballs && entity instanceof ExplosiveProjectileEntity) {
-				alive.add(entity.getEntityId());
-				fireball(client, world, (ExplosiveProjectileEntity) entity, blocks, me);
+			if (fireballs && entity instanceof ProjectileEntity) {
+				alive.add(entity.getNetworkId());
+				fireball(client, world, (ProjectileEntity) entity, blocks, me);
 			} else if (pearls && entity instanceof EnderPearlEntity) {
 				Trajectory.Path path = Trajectory.simulate(entity.x, entity.y, entity.z, entity.velocityX, entity.velocityY,
 					entity.velocityZ, Trajectory.THROWN_GRAVITY, Trajectory.THROWN_DRAG, null, STEPS, blocks);
@@ -99,15 +99,15 @@ final class Projectiles {
 		warned.retainAll(alive);
 	}
 
-	private void fireball(MinecraftClient client, ClientWorld world, ExplosiveProjectileEntity fireball,
+	private void fireball(Minecraft client, ClientWorld world, ProjectileEntity fireball,
 		Trajectory.Collider blocks, PlayerEntity me) {
 		double vx = fireball.velocityX, vy = fireball.velocityY, vz = fireball.velocityZ;
-		double[] accel = {fireball.powerX, fireball.powerY, fireball.powerZ};
+		double[] accel = {fireball.accelerationX, fireball.accelerationY, fireball.accelerationZ};
 		if (vx * vx + vy * vy + vz * vz < 1e-6) {
 			// No velocity known yet: go by how far it moved in the last tick, in a straight line.
-			vx = fireball.x - fireball.prevX;
-			vy = fireball.y - fireball.prevY;
-			vz = fireball.z - fireball.prevZ;
+			vx = fireball.x - fireball.lastX;
+			vy = fireball.y - fireball.lastY;
+			vz = fireball.z - fireball.lastZ;
 			accel = null;
 			if (vx * vx + vy * vy + vz * vz < 1e-6) {
 				return;
@@ -129,7 +129,7 @@ final class Projectiles {
 		label.text = (threat ? "§c§lFIREBALL " : "§cFireball ") + "§7"
 			+ Math.round(Math.sqrt(fireball.squaredDistanceTo(me))) + "m";
 		labels.add(label);
-		if (threat && warned.add(fireball.getEntityId()) && ExtrasModule.FIREBALL_SOUND.get()) {
+		if (threat && warned.add(fireball.getNetworkId()) && ExtrasModule.FIREBALL_SOUND.get()) {
 			me.playSound("note.bass", 1f, 0.5f);
 		}
 	}
@@ -149,9 +149,9 @@ final class Projectiles {
 					if (dx * dx + dy * dy + dz * dz > BLAST_RADIUS * BLAST_RADIUS) {
 						continue;
 					}
-					Block block = world.getBlockState(pos.setPosition(x, y, z)).getBlock();
+					Block block = world.getBlockState(pos.set(x, y, z)).getBlock();
 					if (block == Blocks.AIR || block == Blocks.BED || block == Blocks.GLASS || block == Blocks.STAINED_GLASS
-						|| block == Blocks.STAINED_GLASS_PANE || block.getMaterial().isFluid()) {
+						|| block == Blocks.STAINED_GLASS_PANE || block.getMaterial().isLiquid()) {
 						continue;
 					}
 					if (block.getBlastResistance(null) < SOFT_RESISTANCE) {
@@ -164,7 +164,7 @@ final class Projectiles {
 
 	// ----------------------------------------------------------------------------------------------------- drawing
 
-	void render(MinecraftClient client, float tickDelta, Draw3D draw, double camX, double camY, double camZ) {
+	void render(Minecraft client, float tickDelta, Draw3D draw, double camX, double camY, double camZ) {
 		for (Flight flight : flights) {
 			int color = flight.fireball ? FIREBALL : PEARL;
 			drawPath(draw, flight.path, color, camX, camY, camZ);
@@ -182,10 +182,10 @@ final class Projectiles {
 	}
 
 	/** Your own throw or shot, from your hand, as it would fly if you let go now. */
-	private static void aim(MinecraftClient client, float t, Draw3D draw, double camX, double camY, double camZ) {
+	private static void aim(Minecraft client, float t, Draw3D draw, double camX, double camY, double camZ) {
 		PlayerEntity me = client.player;
-		ItemStack held = me.getStackInHand();
-		if (held == null || client.getCameraEntity() != me) {
+		ItemStack held = me.getDisplayItemInHand();
+		if (held == null || client.getCamera() != me) {
 			return;
 		}
 		Item item = held.getItem();
@@ -194,8 +194,8 @@ final class Projectiles {
 			speed = Trajectory.THROWN_SPEED;
 			gravity = Trajectory.THROWN_GRAVITY;
 			drag = Trajectory.THROWN_DRAG;
-		} else if (item == Items.BOW && me.isUsingItem() && ExtrasModule.TRAJECTORY_BOW.get()) {
-			speed = Trajectory.bowSpeed(me.getRemainingUseTime());
+		} else if (item == Items.BOW && me.hasItemInUse() && ExtrasModule.TRAJECTORY_BOW.get()) {
+			speed = Trajectory.bowSpeed(me.getRemainingItemUseDuration());
 			gravity = Trajectory.ARROW_GRAVITY;
 			drag = Trajectory.ARROW_DRAG;
 			if (speed == 0) {
@@ -204,19 +204,19 @@ final class Projectiles {
 		} else {
 			return;
 		}
-		double yaw = me.prevYaw + (me.yaw - me.prevYaw) * t;
-		double pitch = me.prevPitch + (me.pitch - me.prevPitch) * t;
+		double yaw = me.lastYaw + (me.yaw - me.lastYaw) * t;
+		double pitch = me.lastPitch + (me.pitch - me.lastPitch) * t;
 		// Where the game spawns a thrown item or arrow: at the eyes, 0.1 lower and 0.16 to the side.
-		double x = me.prevTickX + (me.x - me.prevTickX) * t - Math.cos(Math.toRadians(yaw)) * 0.16;
-		double y = me.prevTickY + (me.y - me.prevTickY) * t + me.getEyeHeight() - 0.1;
-		double z = me.prevTickZ + (me.z - me.prevTickZ) * t - Math.sin(Math.toRadians(yaw)) * 0.16;
+		double x = me.prevX + (me.x - me.prevX) * t - Math.cos(Math.toRadians(yaw)) * 0.16;
+		double y = me.prevY + (me.y - me.prevY) * t + me.getEyeHeight() - 0.1;
+		double z = me.prevZ + (me.z - me.prevZ) * t - Math.sin(Math.toRadians(yaw)) * 0.16;
 		double[] dir = Trajectory.direction(yaw, pitch);
 
 		ClientWorld world = client.world;
 		Trajectory.Collider blocks = blockCollider(world);
 		List<PlayerEntity> others = new ArrayList<>();
-		for (PlayerEntity player : world.playerEntities) {
-			if (player != me && !player.removed && player.isAlive() && !HackMath.isNpc(player.getUuid())) {
+		for (PlayerEntity player : world.players) {
+			if (player != me && !player.removed && player.isAlive() && !HackRenderer.isNpc(player)) {
 				others.add(player);
 			}
 		}
@@ -229,13 +229,13 @@ final class Projectiles {
 			double best = Double.MAX_VALUE;
 			double[] hit = block;
 			for (PlayerEntity player : others) {
-				Box box = player.getBoundingBox().expand(0.3, 0.3, 0.3);
-				BlockHitResult r = box.method_585(from, to);
+				Box box = player.getShape().grown(0.3, 0.3, 0.3);
+				HitResult r = box.clip(from, to);
 				if (r != null) {
-					double d = r.pos.squaredDistanceTo(from);
+					double d = r.facePos.squaredDistanceTo(from);
 					if (d < best) {
 						best = d;
-						hit = new double[] {r.pos.x, r.pos.y, r.pos.z};
+						hit = new double[] {r.facePos.x, r.facePos.y, r.facePos.z};
 						struck[0] = player;
 					}
 				}
@@ -251,10 +251,10 @@ final class Projectiles {
 		drawPath(draw, path, color, camX, camY, camZ);
 		if (struck[0] != null) {
 			PlayerEntity p = struck[0];
-			double ox = p.prevTickX + (p.x - p.prevTickX) * t - p.x - camX;
-			double oy = p.prevTickY + (p.y - p.prevTickY) * t - p.y - camY;
-			double oz = p.prevTickZ + (p.z - p.prevTickZ) * t - p.z - camZ;
-			Box box = p.getBoundingBox();
+			double ox = p.prevX + (p.x - p.prevX) * t - p.x - camX;
+			double oy = p.prevY + (p.y - p.prevY) * t - p.y - camY;
+			double oz = p.prevZ + (p.z - p.prevZ) * t - p.z - camZ;
+			Box box = p.getShape();
 			draw.filledBox(box.minX + ox, box.minY + oy, box.minZ + oz, box.maxX + ox, box.maxY + oy, box.maxZ + oz, 0x4040FF60);
 			draw.boxOutline(box.minX + ox, box.minY + oy, box.minZ + oz, box.maxX + ox, box.maxY + oy, box.maxZ + oz, color);
 		} else if (path.hit != null) {
@@ -274,12 +274,12 @@ final class Projectiles {
 	/** Block hits as {x, y, z, blockX, blockY, blockZ}. Passes through water and plants, like the projectiles do. */
 	private static Trajectory.Collider blockCollider(ClientWorld world) {
 		return (x1, y1, z1, x2, y2, z2) -> {
-			BlockHitResult r = world.rayTrace(new Vec3d(x1, y1, z1), new Vec3d(x2, y2, z2), false, true, false);
-			if (r == null || r.type != BlockHitResult.Type.BLOCK) {
+			HitResult r = world.rayTrace(new Vec3d(x1, y1, z1), new Vec3d(x2, y2, z2), false, true, false);
+			if (r == null || r.type != HitResult.Type.BLOCK) {
 				return null;
 			}
-			BlockPos p = r.getBlockPos();
-			return new double[] {r.pos.x, r.pos.y, r.pos.z, p.getX(), p.getY(), p.getZ()};
+			BlockPos p = r.getPos();
+			return new double[] {r.facePos.x, r.facePos.y, r.facePos.z, p.getX(), p.getY(), p.getZ()};
 		};
 	}
 

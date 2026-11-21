@@ -3,22 +3,21 @@ package io.github.alexweber64.axolotlextras.hacks;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import com.mojang.blaze3d.platform.GlStateManager;
 import io.github.alexweber64.axolotlextras.ExtrasModule;
-import io.github.axolotlclient.AxolotlClientConfig.options.IntegerOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
 import io.github.axolotlclient.modules.hud.util.ItemUtil;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawableHelper;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.client.render.BufferBuilder;
-import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.VertexFormats;
-import net.minecraft.client.render.entity.PlayerModelPart;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.living.player.ClientPlayerEntity;
+import net.minecraft.client.gui.GuiElement;
+import net.minecraft.client.render.model.PlayerModelPart;
+import net.minecraft.client.render.platform.GlStateManager;
+import net.minecraft.client.render.vertex.BufferBuilder;
+import net.minecraft.client.render.vertex.DefaultVertexFormat;
+import net.minecraft.client.render.vertex.Tesselator;
+import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.util.Identifier;
+import net.minecraft.resource.Identifier;
 import org.lwjgl.opengl.GL11;
 
 /**
@@ -78,7 +77,7 @@ final class Radar {
 	 * @param bed  null: the radar is centred on you; else centred on your bed, and gray (no other players) unless the bed
 	 *     is within your render distance
 	 */
-	static void render(MinecraftClient client, int left, int top, List<Target> targets, float t, Bed bed) {
+	static void render(Minecraft client, int left, int top, List<Target> targets, float t, Bed bed) {
 		PlayerEntity me = client.player;
 		int size = value(ExtrasModule.RADAR_SIZE, 100);
 		double half = size / 2.0;
@@ -89,8 +88,8 @@ final class Radar {
 		double range = HackMath.optionNumber(ExtrasModule.RADAR_RANGE.get(), 64);
 		float icon = BASE_ICON * value(ExtrasModule.RADAR_ICON_SIZE, 100) / 100f;
 		double usable = Math.max(1, half - icon / 2 - 1);
-		double yaw = me.prevYaw + (me.yaw - me.prevYaw) * t;
-		double myX = lerp(me.prevTickX, me.x, t), myY = lerp(me.prevTickY, me.y, t), myZ = lerp(me.prevTickZ, me.z, t);
+		double yaw = me.lastYaw + (me.yaw - me.lastYaw) * t;
+		double myX = lerp(me.prevX, me.x, t), myY = lerp(me.prevY, me.y, t), myZ = lerp(me.prevZ, me.z, t);
 		// The middle of the radar: you, or your bed.
 		boolean onBed = bed != null && bed.state != RadarMath.BedState.NO_BED;
 		boolean live = bed == null || bed.state == RadarMath.BedState.ACTIVE;
@@ -151,11 +150,11 @@ final class Radar {
 			if ((!teammates && target.teammate) || (!invisible && p.isInvisible())) {
 				continue;
 			}
-			double dx = lerp(p.prevTickX, p.x, t) - originX, dz = lerp(p.prevTickZ, p.z, t) - originZ;
+			double dx = lerp(p.prevX, p.x, t) - originX, dz = lerp(p.prevZ, p.z, t) - originZ;
 			double[] turned = RadarMath.turn(dx, dz, yaw, rotate);
 			double[] spot = RadarMath.place(turned[0], turned[1], range, usable, circle, keepOut);
 			if (spot != null) {
-				spots.add(new double[] {spot[0], spot[1], spot[2], dx * dx + dz * dz, lerp(p.prevTickY, p.y, t) - myY});
+				spots.add(new double[] {spot[0], spot[1], spot[2], dx * dx + dz * dz, lerp(p.prevY, p.y, t) - myY});
 				shown.add(target);
 			}
 		}
@@ -186,8 +185,8 @@ final class Radar {
 				bedIcon = new ItemStack(Items.BED);
 			}
 			GlStateManager.pushMatrix();
-			GlStateManager.translate(cx - icon / 2, cy - icon / 2, 0);
-			GlStateManager.scale(icon / 16f, icon / 16f, 1f);
+			GlStateManager.translated(cx - icon / 2, cy - icon / 2, 0);
+			GlStateManager.scalef(icon / 16f, icon / 16f, 1f);
 			ItemUtil.renderGuiItemModel(bedIcon, 0, 0);
 			GlStateManager.popMatrix();
 			GlStateManager.disableLighting();
@@ -205,7 +204,7 @@ final class Radar {
 	 *
 	 * @param faded true while the radar is not live
 	 */
-	private static void self(MinecraftClient client, PlayerEntity me, double cx, double cy, double dx, double dz, double yaw,
+	private static void self(Minecraft client, PlayerEntity me, double cx, double cy, double dx, double dz, double yaw,
 		boolean rotate, double range, double usable, boolean circle, float icon, boolean faded) {
 		double[] turned = RadarMath.turn(dx, dz, yaw, rotate);
 		double[] spot = RadarMath.place(turned[0], turned[1], range, usable, circle, true);
@@ -227,11 +226,11 @@ final class Radar {
 	}
 
 	/** Text at half size, centred on x. */
-	private static void small(MinecraftClient client, String text, double x, double y, int argb) {
+	private static void small(Minecraft client, String text, double x, double y, int argb) {
 		GlStateManager.pushMatrix();
-		GlStateManager.translate(x, y, 0);
-		GlStateManager.scale(0.5f, 0.5f, 1f);
-		client.textRenderer.drawWithShadow(text, -client.textRenderer.getStringWidth(text) / 2f, 0, argb);
+		GlStateManager.translated(x, y, 0);
+		GlStateManager.scalef(0.5f, 0.5f, 1f);
+		client.textRenderer.drawWithShadow(text, -client.textRenderer.getWidth(text) / 2f, 0, argb);
 		GlStateManager.popMatrix();
 	}
 
@@ -242,7 +241,7 @@ final class Radar {
 		if (cull) {
 			GlStateManager.enableCull();
 		}
-		GlStateManager.color(1f, 1f, 1f, 1f);
+		GlStateManager.color4f(1f, 1f, 1f, 1f);
 	}
 
 	private static double lerp(double from, double to, float t) {
@@ -255,28 +254,28 @@ final class Radar {
 	}
 
 	/** A face from the player's skin (face and hat layer), with a frame in the team colour. */
-	private static void face(MinecraftClient client, PlayerEntity player, double x, double y, float icon, float alpha) {
+	private static void face(Minecraft client, PlayerEntity player, double x, double y, float icon, float alpha) {
 		int a = Math.round(alpha * 255) << 24;
 		GlStateManager.pushMatrix();
-		GlStateManager.translate(x - icon / 2, y - icon / 2, 0);
+		GlStateManager.translated(x - icon / 2, y - icon / 2, 0);
 		if (ExtrasModule.RADAR_BORDER.get()) {
-			int rgb = HackMath.teamColor(player.getName().asFormattedString());
+			int rgb = HackMath.teamColor(player.getDisplayName().getFormattedString());
 			GlStateManager.disableTexture();
 			rect(-1, -1, icon + 1, icon + 1, a | (rgb < 0 ? 0xFFFFFF : rgb));
 			GlStateManager.enableTexture();
 		}
 		// The skin texture. Careful with the names: in these mappings getCapeId() is the one that returns the skin (with the
 		// default skin as fallback), and getSkinId() returns the cape, null without one. Binding null crashes the game.
-		Identifier skin = player instanceof AbstractClientPlayerEntity ? ((AbstractClientPlayerEntity) player).getCapeId() : null;
+		Identifier skin = player instanceof ClientPlayerEntity ? ((ClientPlayerEntity) player).getSkinTextureLocation() : null;
 		if (skin != null) {
-			client.getTextureManager().bindTexture(skin);
-			GlStateManager.color(1f, 1f, 1f, alpha);
-			GlStateManager.scale(icon / 8f, icon / 8f, 1f);
-			DrawableHelper.drawTexture(0, 0, 8f, 8f, 8, 8, 8, 8, 64f, 64f);
-			if (player.isPartVisible(PlayerModelPart.HAT)) {
-				DrawableHelper.drawTexture(0, 0, 40f, 8f, 8, 8, 8, 8, 64f, 64f);
+			client.getTextureManager().bind(skin);
+			GlStateManager.color4f(1f, 1f, 1f, alpha);
+			GlStateManager.scalef(icon / 8f, icon / 8f, 1f);
+			GuiElement.drawTexture(0, 0, 8f, 8f, 8, 8, 8, 8, 64f, 64f);
+			if (player.isModelPartVisible(PlayerModelPart.HAT)) {
+				GuiElement.drawTexture(0, 0, 40f, 8f, 8, 8, 8, 8, 64f, 64f);
 			}
-			GlStateManager.color(1f, 1f, 1f, 1f);
+			GlStateManager.color4f(1f, 1f, 1f, 1f);
 		} else {
 			GlStateManager.disableTexture();
 			rect(0, 0, icon, icon, a | 0x808080);
@@ -286,16 +285,16 @@ final class Radar {
 	}
 
 	/** The player's name (in their colour) under the face, at half size. */
-	private static void name(MinecraftClient client, PlayerEntity player, double x, double y) {
-		small(client, player.getName().asFormattedString(), x, y, 0xFFFFFFFF);
+	private static void name(Minecraft client, PlayerEntity player, double x, double y) {
+		small(client, player.getDisplayName().getFormattedString(), x, y, 0xFFFFFFFF);
 	}
 
 	/** A small triangle pointing up (above you) or down (below you). */
 	private static void heightArrow(double x, double y, boolean up) {
 		GlStateManager.disableTexture();
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
-		buffer.begin(GL11.GL_TRIANGLES, VertexFormats.POSITION_COLOR);
+		buffer.begin(GL11.GL_TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
 		int argb = up ? ABOVE : BELOW;
 		if (up) {
 			vertex(buffer, x + 1.5, y, argb);
@@ -306,7 +305,7 @@ final class Radar {
 			vertex(buffer, x + 1.5, y + 3, argb);
 			vertex(buffer, x + 3, y, argb);
 		}
-		tessellator.draw();
+		tessellator.end();
 		GlStateManager.enableTexture();
 	}
 
@@ -316,21 +315,21 @@ final class Radar {
 		double tipX = cx + fx * (distance + width), tipY = cy + fy * (distance + width);
 		double baseX = cx + fx * distance, baseY = cy + fy * distance;
 		GlStateManager.disableTexture();
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
-		buffer.begin(GL11.GL_TRIANGLES, VertexFormats.POSITION_COLOR);
+		buffer.begin(GL11.GL_TRIANGLES, DefaultVertexFormat.POSITION_COLOR);
 		vertex(buffer, tipX, tipY, argb);
 		vertex(buffer, baseX + px * width, baseY + py * width, argb);
 		vertex(buffer, baseX - px * width, baseY - py * width, argb);
-		tessellator.draw();
+		tessellator.end();
 		GlStateManager.enableTexture();
 	}
 
 	/** A circle or square around the middle, filled (triangle fan) or as an outline (line loop). */
 	private static void shape(int mode, double cx, double cy, double r, boolean circle, int argb) {
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
-		buffer.begin(mode, VertexFormats.POSITION_COLOR);
+		buffer.begin(mode, DefaultVertexFormat.POSITION_COLOR);
 		if (mode == GL11.GL_TRIANGLE_FAN) {
 			vertex(buffer, cx, cy, argb);
 		}
@@ -350,30 +349,30 @@ final class Radar {
 				vertex(buffer, cx - r, cy - r, argb);
 			}
 		}
-		tessellator.draw();
+		tessellator.end();
 	}
 
 	private static void line(double x1, double y1, double x2, double y2, int argb) {
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
-		buffer.begin(GL11.GL_LINES, VertexFormats.POSITION_COLOR);
+		buffer.begin(GL11.GL_LINES, DefaultVertexFormat.POSITION_COLOR);
 		vertex(buffer, x1, y1, argb);
 		vertex(buffer, x2, y2, argb);
-		tessellator.draw();
+		tessellator.end();
 	}
 
 	private static void rect(double x1, double y1, double x2, double y2, int argb) {
-		Tessellator tessellator = Tessellator.getInstance();
+		Tesselator tessellator = Tesselator.getInstance();
 		BufferBuilder buffer = tessellator.getBuffer();
-		buffer.begin(GL11.GL_QUADS, VertexFormats.POSITION_COLOR);
+		buffer.begin(GL11.GL_QUADS, DefaultVertexFormat.POSITION_COLOR);
 		vertex(buffer, x1, y1, argb);
 		vertex(buffer, x1, y2, argb);
 		vertex(buffer, x2, y2, argb);
 		vertex(buffer, x2, y1, argb);
-		tessellator.draw();
+		tessellator.end();
 	}
 
 	private static void vertex(BufferBuilder buffer, double x, double y, int argb) {
-		buffer.vertex(x, y, 0).color(argb >> 16 & 255, argb >> 8 & 255, argb & 255, argb >>> 24).next();
+		buffer.vertex(x, y, 0).color(argb >> 16 & 255, argb >> 8 & 255, argb & 255, argb >>> 24).nextVertex();
 	}
 }

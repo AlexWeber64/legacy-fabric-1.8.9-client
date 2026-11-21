@@ -3,19 +3,28 @@
 	"id": "axolotlextras",
 	"version": "${version}",
 	"name": "AxolotlClient Extras",
-	"description": "Adds a Bed Wars resource counter, no fog, centered inventory, transparent UI and a quickplay menu to AxolotlClient. Every feature has an on/off switch in the AxolotlClient menu.",
-	"authors": ["AlexWeber64"],
+	"description": "Adds a Bed Wars resource counter, no fog, centered inventory, transparent UI and a quickplay menu to AxolotlClient. Every feature has an on/off switch in the AxolotlClient menu. This build is for Ornithe (OneClient 1.8.9) with AxolotlClient 3.2.",
+	"authors": [
+		"AlexWeber64"
+	],
 	"contact": {},
 	"license": "LGPL-3.0-or-later",
 	"environment": "client",
 	"entrypoints": {
-		"axolotlclient.module": ["io.github.alexweber64.axolotlextras.ExtrasModule"]
+		"axolotlclient.module": [
+			"io.github.alexweber64.axolotlextras.ExtrasModule"
+		]
 	},
-	"mixins": ["axolotlextras.mixins.json", "axolotlextras.bedwars.mixins.json", "axolotlextras.visuals.mixins.json"],
+	"mixins": [
+		"axolotlextras.mixins.json",
+		"axolotlextras.bedwars.mixins.json",
+		"axolotlextras.visuals.mixins.json"
+	],
 	"depends": {
-		"fabricloader": ">=0.14.7",
+		"fabricloader": ">=0.18.0",
 		"minecraft": "1.8.9",
-		"legacy-fabric-api": ">=1.7.0",
-		"axolotlclient": ">=3.0.6"
+		"axolotlclient": ">=3.2.0",
+		"osl-keybinds": "*",
+		"java": ">=17"
 	}
 }

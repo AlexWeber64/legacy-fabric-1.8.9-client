@@ -1,8 +1,8 @@
 package io.github.alexweber64.axolotlextras.ui;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
-import io.github.axolotlclient.AxolotlClientConfig.Color;
-import io.github.axolotlclient.modules.hud.util.DrawUtil;
+import io.github.axolotlclient.AxolotlClientConfig.api.util.Color;
+import net.minecraft.client.gui.GuiElement;
 import io.github.axolotlclient.modules.hud.util.Rectangle;
 
 /**
@@ -56,7 +56,7 @@ public final class RoundedRect {
 	/** Fills a rounded rectangle with a colour given as ARGB. */
 	public static void fillShape(int x, int y, int width, int height, int[] insets, int argb) {
 		for (int[] s : strips(x, y, width, height, insets)) {
-			DrawUtil.fillRect(s[0], s[1], s[2], s[3], argb);
+			fillRect(s[0], s[1], s[2], s[3], argb);
 		}
 	}
 
@@ -66,10 +66,10 @@ public final class RoundedRect {
 		for (int i = 0; i < s.length; i++) {
 			int[] r = s[i];
 			if (s.length == 1 || i == 0 || i == s.length - 1) {
-				DrawUtil.fillRect(r[0], r[1], r[2], r[3], argb);
+				fillRect(r[0], r[1], r[2], r[3], argb);
 			} else {
-				DrawUtil.fillRect(r[0], r[1], 1, r[3], argb);
-				DrawUtil.fillRect(r[0] + r[2] - 1, r[1], 1, r[3], argb);
+				fillRect(r[0], r[1], 1, r[3], argb);
+				fillRect(r[0] + r[2] - 1, r[1], 1, r[3], argb);
 			}
 		}
 	}
@@ -78,12 +78,17 @@ public final class RoundedRect {
 	public static void fill(Rectangle rect, Color color) {
 		int[] insets = insetsFor(ExtrasModule.HUD_CORNERS.get());
 		if (insets.length == 0) {
-			DrawUtil.fillRect(rect, color);
+			fillRect(rect.x(), rect.y(), rect.width(), rect.height(), color.toInt());
 			return;
 		}
-		int argb = color.getAsInt();
+		int argb = color.toInt();
 		for (int[] s : strips(rect.x(), rect.y(), rect.width(), rect.height(), insets)) {
-			DrawUtil.fillRect(s[0], s[1], s[2], s[3], argb);
+			fillRect(s[0], s[1], s[2], s[3], argb);
 		}
+	}
+
+	/** x, y, width, height, like the old AxolotlClient DrawUtil.fillRect. */
+	private static void fillRect(int x, int y, int width, int height, int argb) {
+		GuiElement.fill(x, y, x + width, y + height, argb);
 	}
 }

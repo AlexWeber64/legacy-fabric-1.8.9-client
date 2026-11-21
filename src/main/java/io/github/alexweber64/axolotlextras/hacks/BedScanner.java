@@ -8,8 +8,8 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.world.chunk.Chunk;
-import net.minecraft.world.chunk.ChunkSection;
+import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.world.chunk.WorldChunkSection;
 
 /**
  * Finds beds in the loaded chunks around the player. A few chunks are read per tick straight from their block arrays (a
@@ -58,7 +58,7 @@ final class BedScanner {
 
 	void tick(ClientWorld world, double playerX, double playerZ) {
 		if (bedId < 0) {
-			bedId = Block.getIdByBlock(Blocks.BED);
+			bedId = Block.getId(Blocks.BED);
 		}
 		if (cursor >= queue.size()) {
 			// Start a new pass around where the player is now. Chunks that left the area are forgotten.
@@ -85,13 +85,13 @@ final class BedScanner {
 
 	private void scan(ClientWorld world, int cx, int cz) {
 		long key = ((long) cx << 32) | (cz & 0xFFFFFFFFL);
-		Chunk chunk = world.getChunk(cx, cz);
+		WorldChunk chunk = world.getChunkAt(cx, cz);
 		if (chunk == null || chunk.isEmpty()) {
 			bedsByChunk.remove(key);
 			return;
 		}
 		List<Bed> found = null;
-		for (ChunkSection section : chunk.getBlockStorage()) {
+		for (WorldChunkSection section : chunk.getSections()) {
 			if (section == null || section.isEmpty()) {
 				continue;
 			}
@@ -104,7 +104,7 @@ final class BedScanner {
 				}
 				int headX = (cx << 4) + (i & 15);
 				int headZ = (cz << 4) + ((i >> 4) & 15);
-				int y = section.getYOffset() + ((i >> 8) & 15);
+				int y = section.getOffsetY() + ((i >> 8) & 15);
 				// Facing 0 south (+z), 1 west (-x), 2 north (-z), 3 east (+x); the head lies one step that way from the foot.
 				int facing = state & 3;
 				int stepX = facing == 1 ? -1 : facing == 3 ? 1 : 0;

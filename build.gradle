@@ -1,8 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
-	// Must match the fabric-loom version.
-	id 'legacy-looming' version "${loom_version}"
-	id 'maven-publish'
+	id 'ploceus' version "${loom_version}"
 }
 
 version = project.mod_version
@@ -16,18 +14,19 @@ repositories {
 	mavenCentral()
 }
 
+ploceus {
+	setIntermediaryGeneration(2)
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings legacy.yarn(project.minecraft_version, project.yarn_build)
+	mappings ploceus.featherMappings(project.feather_build)
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-	modImplementation "net.legacyfabric.legacy-fabric-api:legacy-fabric-api:${project.fabric_version}"
+	ploceus.dependOsl(project.osl_version)
 
-	// AxolotlClient 3.0.6+1.8.9 (LGPL-3.0-or-later), used only to compile against. It must be installed next to
-	// this mod at runtime, so it is not bundled.
-	modCompileOnly files("libs/AxolotlClient-3.0.6+1.8.9.jar")
-	modCompileOnly files("libs/AxolotlClient-3.0.6.jar")
-	modCompileOnly files("libs/AxolotlClient-config-2.1.13+1.8.9.jar")
-	modCompileOnly files("libs/AxolotlClientConfig-common-2.1.13.jar")
+	// AxolotlClient 3.2.2+1.8.9 for Ornithe (LGPL-3.0-or-later) and the libraries it bundles, used only to compile
+	// against. It must be installed next to this mod at runtime, so it is not bundled.
+	fileTree("libs").include("*.jar").each { modCompileOnly files(it) }
 
 	testImplementation "org.junit.jupiter:junit-jupiter:5.10.2"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher:1.10.2"
@@ -47,15 +46,13 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	options.encoding = "UTF-8"
-	if (JavaVersion.current().isJava9Compatible()) {
-		options.release = 8
-	}
+	options.release = 17
+	options.compilerArgs += ["-Xmaxerrs", "2000"]
 }
 
 java {
-	sourceCompatibility = JavaVersion.VERSION_1_8
-	targetCompatibility = JavaVersion.VERSION_1_8
-	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
 }
 
 jar {

@@ -5,8 +5,8 @@ pluginManagement {
 			url = "https://maven.fabricmc.net/"
 		}
 		maven {
-			name = "legacy-fabric"
-			url = "https://maven.legacyfabric.net/"
+			name = "Ornithe"
+			url = "https://maven.ornithemc.net/releases"
 		}
 		mavenCentral()
 		gradlePluginPortal()

@@ -3,16 +3,18 @@ package io.github.alexweber64.axolotlextras.bedwars;
 import java.util.ArrayList;
 import java.util.List;
 
-import io.github.axolotlclient.AxolotlClientConfig.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.Option;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
+import io.github.axolotlclient.AxolotlClientConfig.api.options.Option;
 import io.github.axolotlclient.modules.hud.gui.entry.TextHudEntry;
 import io.github.axolotlclient.modules.hud.util.DrawPosition;
+import io.github.axolotlclient.bridge.util.AxoIdentifier;
+import io.github.axolotlclient.bridge.render.AxoRenderContext;
+import net.minecraft.client.Minecraft;
 import net.minecraft.scoreboard.Scoreboard;
 import net.minecraft.scoreboard.ScoreboardObjective;
-import net.minecraft.scoreboard.ScoreboardPlayerScore;
-import net.minecraft.scoreboard.Team;
-import net.minecraft.util.Identifier;
+import net.minecraft.scoreboard.ScoreboardScore;
+import net.minecraft.scoreboard.team.Team;
 
 /**
  * Bed Wars upgrade list as text: a bold "Upgrades" heading, one line per bought upgrade with the price of the next tier
@@ -20,7 +22,9 @@ import net.minecraft.util.Identifier;
  */
 public class UpgradeDisplayHud extends TextHudEntry {
 
-	public static final Identifier ID = new Identifier("axolotlextras", "upgradedisplay");
+	private final Minecraft mc = Minecraft.getInstance();
+
+	public static final AxoIdentifier ID = AxoIdentifier.of("axolotlextras", "upgradedisplay");
 
 	private static final String[] MODES = {"auto", "small_teams", "big_teams"};
 	private static final int LINE = 11;
@@ -29,7 +33,7 @@ public class UpgradeDisplayHud extends TextHudEntry {
 
 	private final BooleanOption onlyInBedWars = new BooleanOption("axolotlextras.ud.onlyBedWars", true);
 	private final BooleanOption showCost = new BooleanOption("axolotlextras.ud.showCost", true);
-	private final EnumOption mode = new EnumOption("axolotlextras.ud.mode", MODES, MODES[0]);
+	private final StringArrayOption mode = new StringArrayOption("axolotlextras.ud.mode", MODES, MODES[0]);
 
 	private final UpgradeTracker tracker = new UpgradeTracker();
 	private boolean inBedWars;
@@ -72,12 +76,12 @@ public class UpgradeDisplayHud extends TextHudEntry {
 
 	@Override
 	public void tick() {
-		if (client.world == null || client.player == null) {
+		if (mc.world == null || mc.player == null) {
 			inBedWars = false;
 			resetAll();
 			return;
 		}
-		ScoreboardObjective sidebar = client.world.getScoreboard().getObjectiveForSlot(1);
+		ScoreboardObjective sidebar = mc.world.getScoreboard().getDisplayObjective(1);
 		inBedWars = sidebar != null && ResourceMath.isBedWarsTitle(sidebar.getDisplayName());
 		if (!inBedWars && wasInBedWars) {
 			resetAll();
@@ -99,7 +103,7 @@ public class UpgradeDisplayHud extends TextHudEntry {
 	}
 
 	@Override
-	public void render(float delta) {
+	public void render(AxoRenderContext ctx, float delta) {
 		if (onlyInBedWars.get() && !inBedWars) {
 			return;
 		}
@@ -107,16 +111,16 @@ public class UpgradeDisplayHud extends TextHudEntry {
 			// Nothing bought yet: no empty box.
 			return;
 		}
-		super.render(delta);
+		super.render(ctx, delta);
 	}
 
 	@Override
-	public void renderComponent(float delta) {
+	public void renderComponent(AxoRenderContext ctx, float delta) {
 		draw(tracker.upgradeRows(currentMode()), tracker.trapNames());
 	}
 
 	@Override
-	public void renderPlaceholderComponent(float delta) {
+	public void renderPlaceholderComponent(AxoRenderContext ctx, float delta) {
 		UpgradeTracker sample = new UpgradeTracker();
 		sample.onMessage("Steve purchased Cushioned Boots I");
 		sample.onMessage("Steve purchased Reinforced Armor I");
@@ -139,12 +143,12 @@ public class UpgradeDisplayHud extends TextHudEntry {
 
 	/** The sidebar as the player sees it: each score's name with its team prefix and suffix. */
 	private List<String> sidebarLines(ScoreboardObjective sidebar) {
-		Scoreboard scoreboard = client.world.getScoreboard();
+		Scoreboard scoreboard = mc.world.getScoreboard();
 		List<String> lines = new ArrayList<>();
-		for (ScoreboardPlayerScore score : scoreboard.getAllPlayerScores(sidebar)) {
-			String name = score.getPlayerName();
+		for (ScoreboardScore score : scoreboard.getScores(sidebar)) {
+			String name = score.getOwner();
 			if (name != null && !name.startsWith("#")) {
-				lines.add(Team.decorateName(scoreboard.getPlayerTeam(name), name));
+				lines.add(Team.getMemberDisplayName(scoreboard.getTeamOfMember(name), name));
 			}
 		}
 		return lines;
@@ -152,36 +156,36 @@ public class UpgradeDisplayHud extends TextHudEntry {
 
 	private void draw(List<UpgradeTracker.Row> upgrades, List<String> traps) {
 		DrawPosition pos = getPos();
-		int color = textColor.get().getAsInt();
+		int color = textColor.get().toInt();
 		boolean shade = shadow.get();
 		int x = pos.x() + PAD;
 		int y = pos.y() + PAD;
 
 		// First pass: the widest left text and the widest cost, so the costs line up on the right.
-		int leftWidest = client.textRenderer.getStringWidth("Upgrades");
+		int leftWidest = mc.textRenderer.getWidth("Upgrades");
 		int rightWidest = 0;
 		String[] costs = new String[upgrades.size()];
 		for (int i = 0; i < upgrades.size(); i++) {
 			UpgradeTracker.Row row = upgrades.get(i);
-			leftWidest = Math.max(leftWidest, client.textRenderer.getStringWidth(row.name));
+			leftWidest = Math.max(leftWidest, mc.textRenderer.getWidth(row.name));
 			if (showCost.get() && row.cost >= 0) {
 				costs[i] = row.cost + " ↑";
-				rightWidest = Math.max(rightWidest, client.textRenderer.getStringWidth(costs[i]));
+				rightWidest = Math.max(rightWidest, mc.textRenderer.getWidth(costs[i]));
 			}
 		}
 		for (String trap : traps) {
-			leftWidest = Math.max(leftWidest, client.textRenderer.getStringWidth(trap));
+			leftWidest = Math.max(leftWidest, mc.textRenderer.getWidth(trap));
 		}
 		int width = PAD + leftWidest + (rightWidest > 0 ? 8 + rightWidest : 0) + PAD;
 
 		if (!upgrades.isEmpty()) {
-			drawString("§e§lUpgrades", x, y, color, shade);
+			mc.textRenderer.draw("§e§lUpgrades", x, y, color, shade);
 			y += LINE;
 			for (int i = 0; i < upgrades.size(); i++) {
-				drawString(upgrades.get(i).name, x, y, color, shade);
+				mc.textRenderer.draw(upgrades.get(i).name, x, y, color, shade);
 				if (costs[i] != null) {
-					int w = client.textRenderer.getStringWidth(costs[i]);
-					drawString("§b" + costs[i], pos.x() + width - PAD - w, y, color, shade);
+					int w = mc.textRenderer.getWidth(costs[i]);
+					mc.textRenderer.draw("§b" + costs[i], pos.x() + width - PAD - w, y, color, shade);
 				}
 				y += LINE;
 			}
@@ -190,10 +194,10 @@ public class UpgradeDisplayHud extends TextHudEntry {
 			if (!upgrades.isEmpty()) {
 				y += SECTION_GAP;
 			}
-			drawString("§e§lTraps", x, y, color, shade);
+			mc.textRenderer.draw("§e§lTraps", x, y, color, shade);
 			y += LINE;
 			for (String trap : traps) {
-				drawString(trap, x, y, color, shade);
+				mc.textRenderer.draw(trap, x, y, color, shade);
 				y += LINE;
 			}
 		}
@@ -234,7 +238,7 @@ public class UpgradeDisplayHud extends TextHudEntry {
 	}
 
 	@Override
-	public Identifier getId() {
+	public AxoIdentifier getId() {
 		return ID;
 	}
 }

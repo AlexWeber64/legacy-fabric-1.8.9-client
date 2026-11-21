@@ -22,13 +22,14 @@ class StatsMapperTest {
 		bw.put("losses_bedwars", 16);
 		bw.put("wins_bedwars", 17);
 		bw.put("winstreak", 18);
-		assertArrayEquals(new int[] {11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 16, 17, 18, 99}, StatsMapper.constructorArgs(bw, 99));
+		bw.put("beds_lost_bedwars", 19);
+		assertArrayEquals(new int[] {11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 16, 17, 18, 99, 19}, StatsMapper.constructorArgs(bw, 99));
 	}
 
 	@Test
 	void aPlayerWhoNeverPlayedBedWarsGetsZerosAndStarOne() {
-		assertArrayEquals(new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, StatsMapper.constructorArgs(null, null));
-		assertArrayEquals(new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1}, StatsMapper.constructorArgs(new HashMap<String, Integer>(), null));
+		assertArrayEquals(new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0}, StatsMapper.constructorArgs(null, null));
+		assertArrayEquals(new int[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0}, StatsMapper.constructorArgs(new HashMap<String, Integer>(), null));
 	}
 
 	@Test

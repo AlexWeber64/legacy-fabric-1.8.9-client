@@ -1,5 +1,6 @@
 package io.github.alexweber64.axolotlextras.ui;
 
+import io.github.alexweber64.axolotlextras.ExtrasLog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -8,9 +9,9 @@ import java.util.Map;
 
 import io.github.alexweber64.axolotlextras.ExtrasModule;
 import io.github.axolotlclient.AxolotlClient;
-import io.github.axolotlclient.AxolotlClientConfig.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.IntegerOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.resource.language.I18n;
 import org.lwjgl.input.Keyboard;
@@ -64,11 +65,12 @@ public class ExtrasScreen extends Screen {
 		this(parent, "§lAxolotlClient Extras");
 		section("axolotlextras.section.privacy", ExtrasModule.PRIVACY_LOCK, ExtrasModule.IGNORE_SERVER_BLOCKS);
 		section("axolotlextras.section.bedwars", ExtrasModule.NORMAL_MESSAGES, ExtrasModule.CHAT_STATS,
-			ExtrasModule.CHAT_STAT, ExtrasModule.KDR_LEVEL_HEAD, ExtrasModule.KDR_TAB, ExtrasModule.RELIABLE_STATS);
+			ExtrasModule.CHAT_STAT, ExtrasModule.KDR_LEVEL_HEAD, ExtrasModule.KDR_TAB, ExtrasModule.RELIABLE_STATS,
+			ExtrasModule.ARCH_BEDWARS, ExtrasModule.ARCH_FKDR, ExtrasModule.ARCH_NAME_LOOKUP);
 		section("axolotlextras.section.controls", ExtrasModule.TOGGLE_WITHOUT_HUD, ExtrasModule.QUICKPLAY,
 			ExtrasModule.QUICKPLAY_HYPIXEL_ONLY);
 		section("axolotlextras.section.look", ExtrasModule.MODERN_MENUS, ExtrasModule.HUD_CORNERS, ExtrasModule.NO_FOG,
-			AxolotlClient.CONFIG.dynamicFOV, ExtrasModule.KEEP_INVENTORY_CENTERED, ExtrasModule.TRANSPARENT_UI);
+			AxolotlClient.config().dynamicFOV, ExtrasModule.KEEP_INVENTORY_CENTERED, ExtrasModule.TRANSPARENT_UI);
 		section("axolotlextras.section.oldvisuals", ExtrasModule.OLD_BLOCK_HITTING, ExtrasModule.OLD_FIRST_PERSON,
 			ExtrasModule.OLD_SNEAK, ExtrasModule.OLD_THIRD_PERSON);
 	}
@@ -95,7 +97,7 @@ public class ExtrasScreen extends Screen {
 		if (option instanceof IntegerOption) {
 			return ((IntegerOption) option).getName();
 		}
-		return ((EnumOption) option).getName();
+		return ((StringArrayOption) option).getName();
 	}
 
 	/** The unit shown after a slider's value: the label sizes are percentages, the radar's size and place are pixels. */
@@ -182,7 +184,7 @@ public class ExtrasScreen extends Screen {
 
 		int boxWidth = 150;
 		int boxLeft = panelLeft + panelWidth - boxWidth - 16;
-		String shown = search.isEmpty() ? "Search" : client.textRenderer.trimToWidth(search, boxWidth - 12, true);
+		String shown = search.isEmpty() ? "Search" : minecraft.textRenderer.trim(search, boxWidth - 12, true);
 
 		// list, clipped to its area (rows that run past it are covered again below)
 		List<Entry> list = visible();
@@ -194,7 +196,7 @@ public class ExtrasScreen extends Screen {
 			int h = heightOf(e);
 			if (y + h > listTop && y < listBottom) {
 				if (e.heading != null) {
-					client.textRenderer.draw(I18n.translate(e.heading).toUpperCase(Locale.ROOT), rowLeft + 4, y + 8, HEADING, false);
+					minecraft.textRenderer.draw(I18n.translate(e.heading).toUpperCase(Locale.ROOT), rowLeft + 4, y + 8, HEADING, false);
 				} else {
 					boolean hovered = mouseX >= rowLeft && mouseX < rowLeft + rowWidth && mouseY >= Math.max(y, listTop)
 						&& mouseY < Math.min(y + ROW_HEIGHT, listBottom);
@@ -211,18 +213,18 @@ public class ExtrasScreen extends Screen {
 		drawScrollbar(list);
 
 		// footer
-		client.textRenderer.draw("Changes apply at once. Press Esc to close.", panelLeft + 16, panelTop + panelHeight - 17, MUTED, false);
+		minecraft.textRenderer.draw("Changes apply at once. Press Esc to close.", panelLeft + 16, panelTop + panelHeight - 17, MUTED, false);
 		if (list.isEmpty()) {
-			client.textRenderer.draw("Nothing matches that search.", panelLeft + 16, listTop + 10, MUTED, false);
+			minecraft.textRenderer.draw("Nothing matches that search.", panelLeft + 16, listTop + 10, MUTED, false);
 		}
 	}
 
 	private void drawHeader(int boxLeft, int boxWidth, String shown) {
-		client.textRenderer.draw(title, panelLeft + 16, panelTop + 14, TEXT, true);
+		minecraft.textRenderer.draw(title, panelLeft + 16, panelTop + 14, TEXT, true);
 		RoundedRect.fillShape(boxLeft, panelTop + 9, boxWidth, 18, RoundedRect.SMALL, 0x33FFFFFF);
-		client.textRenderer.draw(shown, boxLeft + (search.isEmpty() ? 10 : 6), panelTop + 14, search.isEmpty() ? MUTED : TEXT, false);
+		minecraft.textRenderer.draw(shown, boxLeft + (search.isEmpty() ? 10 : 6), panelTop + 14, search.isEmpty() ? MUTED : TEXT, false);
 		if ((System.currentTimeMillis() / 500) % 2 == 0) {
-			int caretX = boxLeft + 6 + (search.isEmpty() ? 0 : client.textRenderer.getStringWidth(shown) + 1);
+			int caretX = boxLeft + 6 + (search.isEmpty() ? 0 : minecraft.textRenderer.getWidth(shown) + 1);
 			fill(caretX, panelTop + 13, caretX + 1, panelTop + 23, TEXT);
 		}
 		fill(panelLeft + 12, panelTop + 36, panelLeft + panelWidth - 12, panelTop + 37, 0x33FFFFFF);
@@ -232,15 +234,15 @@ public class ExtrasScreen extends Screen {
 		int controlRight = left + width - 10;
 		String desc = description(option);
 		int textWidth = width - (option instanceof IntegerOption ? SLIDER_WIDTH + 60 : 100);
-		client.textRenderer.draw(label(option), left + 10, top + (desc.isEmpty() ? 17 : 6), TEXT, false);
+		minecraft.textRenderer.draw(label(option), left + 10, top + (desc.isEmpty() ? 17 : 6), TEXT, false);
 		if (!desc.isEmpty()) {
-			List<String> lines = client.textRenderer.wrapLines(desc, textWidth);
+			List<String> lines = minecraft.textRenderer.split(desc, textWidth);
 			for (int i = 0; i < Math.min(2, lines.size()); i++) {
 				String line = lines.get(i);
 				if (i == 1 && lines.size() > 2) {
-					line = client.textRenderer.trimToWidth(line, textWidth - 12) + "...";
+					line = minecraft.textRenderer.trim(line, textWidth - 12) + "...";
 				}
-				client.textRenderer.draw(line, left + 10, top + 17 + i * 10, MUTED, false);
+				minecraft.textRenderer.draw(line, left + 10, top + 17 + i * 10, MUTED, false);
 			}
 		}
 		if (option instanceof BooleanOption) {
@@ -268,14 +270,14 @@ public class ExtrasScreen extends Screen {
 			RoundedRect.fillShape(barLeft, middle - 2, knobX - barLeft + KNOB_WIDTH / 2, 4, new int[] {1}, ACCENT);
 			RoundedRect.fillShape(knobX, middle - 8, KNOB_WIDTH, 16, RoundedRect.SMALL, dragging == slider ? 0xFFE6E9F0 : 0xFFFFFFFF);
 			String value = slider.get() + unit(slider);
-			client.textRenderer.draw(value, barLeft - 8 - client.textRenderer.getStringWidth(value), middle - 4, TEXT, false);
+			minecraft.textRenderer.draw(value, barLeft - 8 - minecraft.textRenderer.getWidth(value), middle - 4, TEXT, false);
 		} else {
-			String value = I18n.translate(((EnumOption) option).get());
-			int w = Math.max(60, client.textRenderer.getStringWidth(value) + 16);
+			String value = I18n.translate(((StringArrayOption) option).get());
+			int w = Math.max(60, minecraft.textRenderer.getWidth(value) + 16);
 			int x = controlRight - w;
 			int y = top + (ROW_HEIGHT - 18) / 2;
 			RoundedRect.fillShape(x, y, w, 18, RoundedRect.SMALL, 0x40FFFFFF);
-			client.textRenderer.draw(value, x + (w - client.textRenderer.getStringWidth(value)) / 2, y + 5, TEXT, false);
+			minecraft.textRenderer.draw(value, x + (w - minecraft.textRenderer.getWidth(value)) / 2, y + 5, TEXT, false);
 		}
 	}
 
@@ -337,7 +339,7 @@ public class ExtrasScreen extends Screen {
 						slideTo(mouseX);
 					}
 				} else {
-					((EnumOption) e.option).next();
+					cycle((StringArrayOption) e.option);
 				}
 				return;
 			}
@@ -374,7 +376,7 @@ public class ExtrasScreen extends Screen {
 				search = "";
 				scroll = 0;
 			} else {
-				client.setScreen(parent);
+				minecraft.openScreen(parent);
 			}
 		} else if (code == Keyboard.KEY_BACK) {
 			if (!search.isEmpty()) {
@@ -391,15 +393,22 @@ public class ExtrasScreen extends Screen {
 	public void removed() {
 		Keyboard.enableRepeatEvents(false);
 		try {
-			AxolotlClient.configManager.save();
+			AxolotlClient.getInstance().getConfigManager().save();
 		} catch (RuntimeException e) {
 			// A settings screen is not worth a crash. The values are still kept for this session.
-			AxolotlClient.LOGGER.error("[Extras] Could not save the config: " + e);
+			ExtrasLog.LOGGER.error("[Extras] Could not save the config: " + e);
 		}
 	}
 
 	@Override
 	public boolean shouldPauseGame() {
 		return false;
+	}
+
+	/** The next value of a list option, wrapping round (AxolotlClient 3.2 options have no next()). */
+	private static void cycle(StringArrayOption option) {
+		String[] values = option.getValues();
+		int i = java.util.Arrays.asList(values).indexOf(option.get());
+		option.set(values[(i + 1) % values.length]);
 	}
 }

@@ -3,6 +3,8 @@ package io.github.alexweber64.axolotlextras;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.alexweber64.axolotlextras.bedwars.ArchMc;
+import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.ChatStat;
 import io.github.alexweber64.axolotlextras.bedwars.ResourceCounterHud;
 import io.github.alexweber64.axolotlextras.bedwars.StatAnnouncer;
@@ -19,21 +21,23 @@ import io.github.alexweber64.axolotlextras.bedwars.ResourceMath;
 import io.github.alexweber64.axolotlextras.bedwars.UpgradeDisplayHud;
 import io.github.alexweber64.axolotlextras.quickplay.QuickplayScreen;
 import io.github.axolotlclient.AxolotlClient;
-import io.github.axolotlclient.AxolotlClientConfig.options.BooleanOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.EnumOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.GenericOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.IntegerOption;
-import io.github.axolotlclient.AxolotlClientConfig.options.OptionCategory;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.BooleanOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringArrayOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.StringOption;
+import io.github.axolotlclient.util.options.GenericOption;
+import io.github.axolotlclient.AxolotlClientConfig.impl.options.IntegerOption;
+import io.github.axolotlclient.AxolotlClientConfig.api.options.OptionCategory;
 import io.github.axolotlclient.modules.AbstractModule;
 import io.github.axolotlclient.modules.freelook.Freelook;
 import io.github.axolotlclient.modules.hud.HudManager;
 import io.github.axolotlclient.modules.hud.gui.hud.simple.ToggleSprintHud;
 import io.github.axolotlclient.util.FeatureDisabler;
-import io.github.axolotlclient.util.events.Events;
+import io.github.axolotlclient.bridge.events.Events;
 import net.fabricmc.loader.api.FabricLoader;
-import net.legacyfabric.fabric.api.client.keybinding.v1.KeyBindingHelper;
-import net.minecraft.client.network.ServerInfo;
-import net.minecraft.client.option.KeyBinding;
+import net.ornithemc.osl.keybinds.api.KeybindEvents;
+import net.ornithemc.osl.keybinds.api.KeybindRegistry;
+import net.minecraft.client.options.KeyBinding;
+import net.minecraft.client.options.ServerListEntry;
 import net.minecraft.client.resource.language.I18n;
 import net.minecraft.text.LiteralText;
 import org.lwjgl.input.Keyboard;
@@ -48,10 +52,10 @@ import org.lwjgl.input.Keyboard;
  */
 public class ExtrasModule extends AbstractModule {
 
-	public static final OptionCategory CATEGORY = new OptionCategory("axolotlextras");
+	public static final OptionCategory CATEGORY = OptionCategory.create("axolotlextras");
 
 	/** The hacks, as their own category in AxolotlClient's menu (Right Shift), next to Extras. */
-	public static final OptionCategory HACKS = new OptionCategory("axolotlextras.hacks");
+	public static final OptionCategory HACKS = OptionCategory.create("axolotlextras.hacks");
 
 	/** Boxes around other players, through walls (NPCs left out; see the ESP switches below for the rest). */
 	public static final BooleanOption PLAYER_ESP = new BooleanOption("axolotlextras.playerEsp", false);
@@ -84,7 +88,7 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption RUSH_ALERT = new BooleanOption("axolotlextras.rushAlert", false);
 
 	/** How near (in blocks) an enemy has to get to your bed for the Rush Alert. */
-	public static final EnumOption RUSH_DISTANCE = new EnumOption("axolotlextras.rushDistance",
+	public static final StringArrayOption RUSH_DISTANCE = new StringArrayOption("axolotlextras.rushDistance",
 		new String[] {"axolotlextras.rush.15", "axolotlextras.rush.25", "axolotlextras.rush.40"}, "axolotlextras.rush.25");
 
 	/** Where flying fireballs will hit, the blocks the blast will likely break, and a sound when one comes at you. */
@@ -102,7 +106,7 @@ public class ExtrasModule extends AbstractModule {
 	// Fine tuning for the radar.
 
 	/** What the radar's middle is: you, or your own bed (live only while the bed is within your render distance). */
-	public static final EnumOption RADAR_CENTER = new EnumOption("axolotlextras.radarCenter",
+	public static final StringArrayOption RADAR_CENTER = new StringArrayOption("axolotlextras.radarCenter",
 		new String[] {"axolotlextras.radarCenter.player", "axolotlextras.radarCenter.bed"}, "axolotlextras.radarCenter.player");
 
 	/**
@@ -112,12 +116,12 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption RADAR_BED_FALLBACK = new BooleanOption("axolotlextras.radarBedFallback", true);
 
 	/** How many blocks the radar's edge stands for. */
-	public static final EnumOption RADAR_RANGE = new EnumOption("axolotlextras.radarRange",
+	public static final StringArrayOption RADAR_RANGE = new StringArrayOption("axolotlextras.radarRange",
 		new String[] {"axolotlextras.range.16", "axolotlextras.range.32", "axolotlextras.range.64", "axolotlextras.range.128"},
 		"axolotlextras.range.64");
 
 	/** Round or square. */
-	public static final EnumOption RADAR_SHAPE = new EnumOption("axolotlextras.radarShape",
+	public static final StringArrayOption RADAR_SHAPE = new StringArrayOption("axolotlextras.radarShape",
 		new String[] {"axolotlextras.radarShape.circle", "axolotlextras.radarShape.square"}, "axolotlextras.radarShape.circle");
 
 	/** The radar's width and height, in GUI pixels. */
@@ -165,17 +169,17 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption ESP_TEAMMATES = new BooleanOption("axolotlextras.espTeammates", true);
 
 	/** The ESP box: an outline, a see-through fill, or both. */
-	public static final EnumOption ESP_STYLE = new EnumOption("axolotlextras.espStyle",
+	public static final StringArrayOption ESP_STYLE = new StringArrayOption("axolotlextras.espStyle",
 		new String[] {"axolotlextras.espStyle.outline", "axolotlextras.espStyle.filled", "axolotlextras.espStyle.both"},
 		"axolotlextras.espStyle.outline");
 
 	/** The ESP and tracer colour: team colour, distance (red near, green far) or health (green full, red low). */
-	public static final EnumOption ESP_COLOR = new EnumOption("axolotlextras.espColor",
+	public static final StringArrayOption ESP_COLOR = new StringArrayOption("axolotlextras.espColor",
 		new String[] {"axolotlextras.espColor.team", "axolotlextras.espColor.distance", "axolotlextras.espColor.health"},
 		"axolotlextras.espColor.team");
 
 	/** How far away players are still shown by ESP, tracers, nametags and enemy armor. */
-	public static final EnumOption ESP_RANGE = new EnumOption("axolotlextras.espRange",
+	public static final StringArrayOption ESP_RANGE = new StringArrayOption("axolotlextras.espRange",
 		new String[] {"axolotlextras.range.32", "axolotlextras.range.64", "axolotlextras.range.128", "axolotlextras.range.all"},
 		"axolotlextras.range.all");
 
@@ -216,12 +220,12 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption HIDDEN_TRAIL = new BooleanOption("axolotlextras.hiddenTrail", false);
 
 	/** How long the hidden trail's crumbs stay. */
-	public static final EnumOption TRAIL_TIME = new EnumOption("axolotlextras.trailTime",
+	public static final StringArrayOption TRAIL_TIME = new StringArrayOption("axolotlextras.trailTime",
 		new String[] {"axolotlextras.seconds.5", "axolotlextras.seconds.10", "axolotlextras.seconds.20", "axolotlextras.seconds.30"},
 		"axolotlextras.seconds.10");
 
 	/** Drawn markers through walls, or particles in the world. */
-	public static final EnumOption TRAIL_STYLE = new EnumOption("axolotlextras.trailStyle",
+	public static final StringArrayOption TRAIL_STYLE = new StringArrayOption("axolotlextras.trailStyle",
 		new String[] {"axolotlextras.trailStyle.markers", "axolotlextras.trailStyle.particles"}, "axolotlextras.trailStyle.markers");
 
 	/** A label over the newest crumb of each trail. */
@@ -306,6 +310,12 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption OLD_THIRD_PERSON = new BooleanOption("axolotlextras.oldThirdPerson", false);
 
 	/** Loads Bed Wars stats with the add-on's own loader (parallel, with retries) instead of AxolotlClient's. On by default. */
+	/**
+	 * Your Hypixel API key for the stats loader. AxolotlClient 3.2 has no key option of its own any more (it asks its
+	 * own server), so the add-on keeps one. Empty means no lookups.
+	 */
+	public static final StringOption HYPIXEL_API_KEY = new StringOption("axolotlextras.hypixelApiKey", "");
+
 	public static final BooleanOption RELIABLE_STATS = new BooleanOption("axolotlextras.reliableStats", true);
 
 	/** Removes the fog on land and under water. */
@@ -335,6 +345,18 @@ public class ExtrasModule extends AbstractModule {
 	/** Bed Wars tab list shows the kill/death ratio to the left of the health number. On by default. */
 	public static final BooleanOption KDR_TAB = new BooleanOption("axolotlextras.kdrTab", true);
 
+	/** Arch MC: its Bed Wars games are followed like Hypixel's (start, beds, deaths, end). On by default. */
+	public static final BooleanOption ARCH_BEDWARS = new BooleanOption("axolotlextras.archBedWars", true);
+
+	/** Arch MC: FKDR (from the Hypixel API) after names in the tab list and in the team menu. On by default. */
+	public static final BooleanOption ARCH_FKDR = new BooleanOption("axolotlextras.archFkdr", true);
+
+	/**
+	 * Arch MC: for players without a Mojang UUID, find it from the name at api.mojang.com before asking Hypixel. Sends
+	 * player names to Mojang. On by default.
+	 */
+	public static final BooleanOption ARCH_NAME_LOOKUP = new BooleanOption("axolotlextras.archNameLookup", true);
+
 	/**
 	 * Shows Hypixel's own text for deaths, broken beds, eliminated teams and disconnects instead of AxolotlClient's short
 	 * rewritten ones, with the stats it added still shown next to them. On by default.
@@ -345,7 +367,7 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption MODERN_MENUS = new BooleanOption("axolotlextras.modernMenus", true);
 
 	/** How round the corners of the HUD boxes are. */
-	public static final EnumOption HUD_CORNERS = new EnumOption("axolotlextras.hudCorners", RoundedRect.CORNERS,
+	public static final StringArrayOption HUD_CORNERS = new StringArrayOption("axolotlextras.hudCorners", RoundedRect.CORNERS,
 		RoundedRect.CORNERS[2]);
 
 	/** Blocks AxolotlClient's calls to its own server and the Discord SDK download. On by default. */
@@ -355,7 +377,7 @@ public class ExtrasModule extends AbstractModule {
 	public static final BooleanOption CHAT_STATS = new BooleanOption("axolotlextras.chatStats", true);
 
 	/** Which stat goes in that chat list. */
-	public static final EnumOption CHAT_STAT = new EnumOption("axolotlextras.chatStat", ChatStat.keys(), "kdr");
+	public static final StringArrayOption CHAT_STAT = new StringArrayOption("axolotlextras.chatStat", ChatStat.keys(), "kdr");
 
 	private static final StatAnnouncer STAT_ANNOUNCER = new StatAnnouncer();
 	/** Sees a game start in the normal and the Dreams modes (the banner title, not only "Protect your bed"). */
@@ -387,13 +409,13 @@ public class ExtrasModule extends AbstractModule {
 	@Override
 	public void init() {
 		CATEGORY.add(new GenericOption("axolotlextras.openMenu", "axolotlextras.openMenuLabel",
-			(x, y) -> client.setScreen(new ExtrasScreen(client.currentScreen))));
-		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
-			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS);
-		AxolotlClient.CONFIG.addCategory(CATEGORY);
+			() -> client.openScreen(new ExtrasScreen(client.screen))));
+		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, ARCH_BEDWARS, ARCH_FKDR, ARCH_NAME_LOOKUP, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
+			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY);
+		AxolotlClient.config().addCategory(CATEGORY);
 
 		HACKS.add(new GenericOption("axolotlextras.openHacks", "axolotlextras.openMenuLabel",
-			(x, y) -> client.setScreen(new HacksScreen(client.currentScreen))));
+			() -> client.openScreen(new HacksScreen(client.screen))));
 		HACKS.add(PLAYER_ESP, ESP_TRACERS, ESP_STYLE, ESP_COLOR, ESP_RANGE, ESP_INVISIBLE, ESP_TEAMMATES, NAMETAGS,
 			NAMETAG_HEALTH, NAMETAG_DISTANCE, ENEMY_ARMOR, ARMOR_HELD, GENERATOR_COUNTS, GEN_IRON, GEN_GOLD, GEN_DIAMOND,
 			GEN_EMERALD, BED_DEFENSE, BED_DEFENSE_OWN, OBSIDIAN_ALERT, OBSIDIAN_WAYPOINTS, OBSIDIAN_SOUND, INVIS_ALERT,
@@ -404,7 +426,7 @@ public class ExtrasModule extends AbstractModule {
 			RADAR_BED_FALLBACK, 			RADAR_RANGE, RADAR_SHAPE, RADAR_SIZE, RADAR_ICON_SIZE, RADAR_OPACITY, RADAR_ROTATE,
 			RADAR_SELF, RADAR_TEAMMATES, RADAR_INVISIBLE, RADAR_EDGE, RADAR_BORDER, RADAR_NAMES, RADAR_HEIGHT, RADAR_GRID,
 			HACK_KEY_NOTE);
-		AxolotlClient.CONFIG.addCategory(HACKS);
+		AxolotlClient.config().addCategory(HACKS);
 
 		// HudManager.init() has already run by now (modules are initialised in order, external ones last), so the HUD
 		// category exists. A newly added entry has to be initialised by hand.
@@ -425,31 +447,32 @@ public class ExtrasModule extends AbstractModule {
 		radarHud.onBoundsUpdate();
 
 		menuKey = new KeyBinding("key.axolotlextras.menu", Keyboard.KEY_F8, "category.axolotlclient");
-		KeyBindingHelper.registerKeyBinding(menuKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(menuKey));
 
 		quickplayKey = new KeyBinding("key.axolotlextras.quickplay", Keyboard.KEY_Y, "category.axolotlclient");
-		KeyBindingHelper.registerKeyBinding(quickplayKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(quickplayKey));
 
 		// Unbound by default, so it takes no key used in game.
 		dynamicFovKey = new KeyBinding("key.axolotlextras.dynamicFov", Keyboard.KEY_NONE, "category.axolotlclient");
-		KeyBindingHelper.registerKeyBinding(dynamicFovKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(dynamicFovKey));
 
 		// The hack keys have their own section in Controls. Only the emergency toggle has keys by default; the toggle keys
 		// start unbound so they do not take keys used in game.
 		hacksOffKey = new KeyBinding("key.axolotlextras.hacksOff", Keyboard.KEY_G, HACK_KEY_CATEGORY);
-		KeyBindingHelper.registerKeyBinding(hacksOffKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(hacksOffKey));
 		hacksOnKey = new KeyBinding("key.axolotlextras.hacksOn", Keyboard.KEY_H, HACK_KEY_CATEGORY);
-		KeyBindingHelper.registerKeyBinding(hacksOnKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(hacksOnKey));
 		hackToggleKeys = new KeyBinding[HACK_MAIN_SWITCHES.length];
 		for (int i = 0; i < HACK_MAIN_SWITCHES.length; i++) {
 			// "axolotlextras.playerEsp" gets the key "key.axolotlextras.toggle.playerEsp"
 			String name = HACK_MAIN_SWITCHES[i].getName();
 			hackToggleKeys[i] = new KeyBinding("key.axolotlextras.toggle." + name.substring(name.indexOf('.') + 1),
 				Keyboard.KEY_NONE, HACK_KEY_CATEGORY);
-			KeyBindingHelper.registerKeyBinding(hackToggleKeys[i]);
+			KeyBinding toggleKey = hackToggleKeys[i];
+			KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(toggleKey));
 		}
 		radarCenterKey = new KeyBinding("key.axolotlextras.radarCenter", Keyboard.KEY_NONE, HACK_KEY_CATEGORY);
-		KeyBindingHelper.registerKeyBinding(radarCenterKey);
+		KeybindEvents.REGISTER_KEYBINDS.register(() -> KeybindRegistry.register(radarCenterKey));
 		hackPanic = new HackPanic(FabricLoader.getInstance().getConfigDir().resolve("axolotl-extras").resolve("hacks-off.txt"));
 
 		// Loading a different world (including joining another server or game) forgets the remembered counts.
@@ -459,16 +482,18 @@ public class ExtrasModule extends AbstractModule {
 			STAT_ANNOUNCER.reset();
 			HackRenderer.reset();
 			if (privacyPatchFailed) {
-				client.inGameHud.getChatHud().addMessage(new LiteralText(
+				client.gui.getChat().addMessage(new LiteralText(
 					"§c[Extras] The Privacy Lock could not be applied: AxolotlClient may contact its server. See the log."));
 			}
 		});
 
-		Events.RECEIVE_CHAT_MESSAGE_EVENT.register(event -> {
-			String line = event.getFormattedMessage().asUnformattedString();
-			if (GAME_START.onLine(line)) {
+		Events.RECEIVE_CHAT_MESSAGE.register(event -> {
+			String line = ChatText.plain(event.getFormattedMessage());
+			boolean archStart = ARCH_BEDWARS.get() && ArchMc.isCountdownEnd(line) && ArchStats.onArch();
+			if (GAME_START.onLine(line) || archStart) {
 				resourceCounter.onGameStart();
-				HackRenderer.onGameStart();
+				// Arch prints no start banner, only "The game starts in 1 second!": you reach your island a second later
+				HackRenderer.onGameStart(archStart ? 60 : 40);
 				upgradeDisplay.onGameStart();
 				if (CHAT_STATS.get()) {
 					STAT_ANNOUNCER.onGameStart();
@@ -477,7 +502,7 @@ public class ExtrasModule extends AbstractModule {
 			upgradeDisplay.onChatLine(line);
 			resourceCounter.onChatLine(line);
 			// Test hook: "AXBENCH label seconds" starts the frame recorder, singleplayer only.
-			if (line.startsWith("AXBENCH ") && client.isInSingleplayer()) {
+			if (line.startsWith("AXBENCH ") && client.isSingleplayer()) {
 				String[] parts = line.split(" ");
 				if (parts.length == 3 && parts[2].matches("[0-9]{1,4}")) {
 					FrameBench.start(parts[1], Integer.parseInt(parts[2]));
@@ -498,35 +523,21 @@ public class ExtrasModule extends AbstractModule {
 	 * not apply shows up in the log at startup, and as a chat warning, instead of being found out later.
 	 */
 	private static void verifyPatches() {
-		String[] privacyTargets = {
-			"io.github.axolotlclient.util.NetworkHelper",
-			"io.github.axolotlclient.modules.rpc.gameSdk.GameSdkDownloader"
-		};
-		for (String name : privacyTargets) {
-			try {
-				Class.forName(name, false, ExtrasModule.class.getClassLoader());
-			} catch (ClassNotFoundException | LinkageError | RuntimeException e) {
-				privacyPatchFailed = true;
-				AxolotlClient.LOGGER.error("[Extras] PRIVACY LOCK NOT APPLIED to " + name + ": " + e);
-			}
-		}
-		if (!privacyPatchFailed) {
-			AxolotlClient.LOGGER.info("[Extras] Privacy Lock patches loaded: AxolotlClient server calls and the Discord SDK download are blocked while the option is on.");
-		}
+		// AxolotlClient 3.2 no longer has NetworkHelper (the badge lookups) or the Discord SDK download, the two things the
+		// Privacy Lock blocked. Its new online features (the AxolotlClient API) are not covered yet.
+		ExtrasLog.LOGGER.warn("[Extras] Privacy Lock: nothing to patch in AxolotlClient 3.2; its API features are not covered by this port yet.");
 		// Each Bed Wars / stats patch adds a method with a known name to the class it patches, so its presence shows it applied.
 		String[][] statsPatches = {
 			{"io.github.axolotlclient.modules.hypixel.bedwars.BedwarsGame", "axolotlextras$kdrLevelHead"},
-			{"io.github.axolotlclient.modules.hypixel.bedwars.BedwarsGame", "axolotlextras$noMadeUpWinstreaks"},
 			{"io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayer", "axolotlextras$askAgainForRealStats"},
-			{"io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayerStats", "axolotlextras$markGenerated"},
-			{"io.github.axolotlclient.modules.hypixel.HypixelAbstractionLayer", "axolotlextras$noMadeUpLevel"}};
+			{"io.github.axolotlclient.modules.hypixel.bedwars.BedwarsPlayerStats", "axolotlextras$markGenerated"}};
 		boolean levelTextPatched = false;
 		for (java.lang.reflect.Method method : net.minecraft.client.render.entity.EntityRenderer.class.getDeclaredMethods()) {
 			if (method.getName().contains("axolotlextras$unknownLevelAsQuestionMark")) {
 				levelTextPatched = true;
 			}
 		}
-		AxolotlClient.LOGGER.info("[Extras] Lobby level text patch " + (levelTextPatched ? "applied" : "NOT applied (an unknown level shows as -1)"));
+		ExtrasLog.LOGGER.info("[Extras] Lobby level text patch " + (levelTextPatched ? "applied" : "NOT applied (an unknown level shows as -1)"));
 		for (String[] patch : statsPatches) {
 			try {
 				Class<?> target = Class.forName(patch[0], false, ExtrasModule.class.getClassLoader());
@@ -538,12 +549,12 @@ public class ExtrasModule extends AbstractModule {
 					}
 				}
 				if (applied) {
-					AxolotlClient.LOGGER.info("[Extras] Stats patch applied: " + patch[1]);
+					ExtrasLog.LOGGER.info("[Extras] Stats patch applied: " + patch[1]);
 				} else {
-					AxolotlClient.LOGGER.error("[Extras] STATS PATCH NOT APPLIED: " + patch[1] + " (made-up numbers may show)");
+					ExtrasLog.LOGGER.error("[Extras] STATS PATCH NOT APPLIED: " + patch[1] + " (made-up numbers may show)");
 				}
 			} catch (ClassNotFoundException | LinkageError | RuntimeException e) {
-				AxolotlClient.LOGGER.error("[Extras] Bed Wars patches did not apply to " + patch[0] + ": " + e);
+				ExtrasLog.LOGGER.error("[Extras] Bed Wars patches did not apply to " + patch[0] + ": " + e);
 			}
 		}
 	}
@@ -575,10 +586,10 @@ public class ExtrasModule extends AbstractModule {
 				}
 			}
 			if (!values.isEmpty()) {
-				AxolotlClient.LOGGER.info("[Extras] Label sizes carried over to the sliders: " + values);
+				ExtrasLog.LOGGER.info("[Extras] Label sizes carried over to the sliders: " + values);
 			}
 		} catch (Exception e) {
-			AxolotlClient.LOGGER.warn("[Extras] Could not carry the old label sizes over: " + e);
+			ExtrasLog.LOGGER.warn("[Extras] Could not carry the old label sizes over: " + e);
 		}
 	}
 
@@ -589,28 +600,28 @@ public class ExtrasModule extends AbstractModule {
 			labelSizesMigrated = true;
 			carryOverLabelSizes();
 		}
-		if (rawMouseGuard && AxolotlClient.CONFIG.rawMouseInput.get()) {
+		if (rawMouseGuard && AxolotlClient.config().rawMouseInput.get()) {
 			// AxolotlClient's own "Raw Mouse Input" is not raw input: it rescales the movement and cuts it to whole numbers,
 			// so slow movements lose most of their distance while fast ones keep theirs (it feels like acceleration).
-			AxolotlClient.CONFIG.rawMouseInput.set(false);
-			AxolotlClient.LOGGER.info("[Extras] Turned off AxolotlClient's Raw Mouse Input option: the Raw Input mod does the real thing.");
+			AxolotlClient.config().rawMouseInput.set(false);
+			ExtrasLog.LOGGER.info("[Extras] Turned off AxolotlClient's Raw Mouse Input option: the Raw Input mod does the real thing.");
 		}
 		STAT_ANNOUNCER.tick(client, ChatStat.byKey(CHAT_STAT.get()));
 		BenchDriver.tick(client);
 		FrameBench.onTick(client);
 		HackRenderer.tick(client);
-		if (hacksOffKey != null && hacksOffKey.wasPressed() && client.currentScreen == null) {
+		if (hacksOffKey != null && hacksOffKey.consumeClick() && client.screen == null) {
 			int count = hackPanic.allOff(hackSwitches());
 			saveConfig();
 			emergencyNote("§cHacks off" + (count > 0 ? " §7(" + count + ")" : ""));
 		}
-		if (hacksOnKey != null && hacksOnKey.wasPressed() && client.currentScreen == null) {
+		if (hacksOnKey != null && hacksOnKey.consumeClick() && client.screen == null) {
 			int count = hackPanic.restore(hackSwitches());
 			saveConfig();
 			emergencyNote(count < 0 ? "§7Hacks: nothing to turn back on" : "§aHacks back on §7(" + count + ")");
 		}
 		for (int i = 0; i < hackToggleKeys.length; i++) {
-			if (hackToggleKeys[i].wasPressed() && client.currentScreen == null) {
+			if (hackToggleKeys[i].consumeClick() && client.screen == null) {
 				BooleanOption option = HACK_MAIN_SWITCHES[i];
 				option.toggle();
 				saveConfig();
@@ -618,26 +629,26 @@ public class ExtrasModule extends AbstractModule {
 					+ (option.get() ? " on" : " off"));
 			}
 		}
-		if (radarCenterKey != null && radarCenterKey.wasPressed() && client.currentScreen == null) {
+		if (radarCenterKey != null && radarCenterKey.consumeClick() && client.screen == null) {
 			boolean toBed = !RADAR_CENTER.get().endsWith(".bed");
 			RADAR_CENTER.set(toBed ? "axolotlextras.radarCenter.bed" : "axolotlextras.radarCenter.player");
 			saveConfig();
 			emergencyNote(toBed ? "§eRadar: centred on your bed" : "§eRadar: centred on you");
 		}
-		if (dynamicFovKey != null && dynamicFovKey.wasPressed() && client.currentScreen == null) {
-			BooleanOption dynamicFov = AxolotlClient.CONFIG.dynamicFOV;
+		if (dynamicFovKey != null && dynamicFovKey.consumeClick() && client.screen == null) {
+			BooleanOption dynamicFov = AxolotlClient.config().dynamicFOV;
 			dynamicFov.toggle();
 			saveConfig();
-			if (client.inGameHud != null) {
-				client.inGameHud.setOverlayMessage(dynamicFov.get() ? "§aDynamic FOV on" : "§cDynamic FOV off", false);
+			if (client.gui != null) {
+				client.gui.setOverlayMessage(dynamicFov.get() ? "§aDynamic FOV on" : "§cDynamic FOV off", false);
 			}
 		}
-		if (menuKey != null && menuKey.wasPressed() && client.currentScreen == null) {
-			client.setScreen(new ExtrasScreen(null));
+		if (menuKey != null && menuKey.consumeClick() && client.screen == null) {
+			client.openScreen(new ExtrasScreen(null));
 		}
 		if (IGNORE_SERVER_BLOCKS.get() && anyServerBlock()) {
 			// A server message (the "block_mods" channel) or an earlier address check switched something off.
-			FeatureDisabler.clear();
+			FeatureDisabler.getInstance().clear();
 		}
 		if (TOGGLE_WITHOUT_HUD.get() && client.world != null) {
 			ToggleSprintHud toggleSprint = (ToggleSprintHud) HudManager.getInstance().get(ToggleSprintHud.ID);
@@ -646,9 +657,9 @@ public class ExtrasModule extends AbstractModule {
 				toggleSprint.tick();
 			}
 		}
-		if (quickplayKey != null && quickplayKey.wasPressed() && QUICKPLAY.get() && client.currentScreen == null
+		if (quickplayKey != null && quickplayKey.consumeClick() && QUICKPLAY.get() && client.screen == null
 			&& client.world != null && client.player != null && quickplayAllowedHere()) {
-			client.setScreen(new QuickplayScreen());
+			client.openScreen(new QuickplayScreen());
 		}
 	}
 
@@ -678,33 +689,33 @@ public class ExtrasModule extends AbstractModule {
 
 	/** A short note above the hotbar (it fades after a few seconds), unless the Hack Key Note switch is off. */
 	private void emergencyNote(String text) {
-		if (HACK_KEY_NOTE.get() && client.inGameHud != null) {
-			client.inGameHud.setOverlayMessage(text, false);
+		if (HACK_KEY_NOTE.get() && client.gui != null) {
+			client.gui.setOverlayMessage(text, false);
 		}
 	}
 
 	private static void saveConfig() {
 		try {
-			AxolotlClient.configManager.save();
+			AxolotlClient.getInstance().getConfigManager().save();
 		} catch (RuntimeException e) {
-			AxolotlClient.LOGGER.error("[Extras] Could not save the config: " + e);
+			ExtrasLog.LOGGER.error("[Extras] Could not save the config: " + e);
 		}
 	}
 
 	private static boolean anyServerBlock() {
 		ToggleSprintHud toggleSprint = (ToggleSprintHud) HudManager.getInstance().get(ToggleSprintHud.ID);
-		return Freelook.getInstance().enabled.getForceDisabled()
-			|| AxolotlClient.CONFIG.timeChangerEnabled.getForceDisabled()
-			|| AxolotlClient.CONFIG.fullBright.getForceDisabled()
-			|| AxolotlClient.CONFIG.lowFire.getForceDisabled()
-			|| (toggleSprint != null && toggleSprint.toggleSneak.getForceDisabled());
+		return Freelook.getInstance().enabled.isForceOff()
+			|| AxolotlClient.config().timeChangerEnabled.isForceOff()
+			|| AxolotlClient.config().fullBright.isForceOff()
+			|| AxolotlClient.config().lowFire.isForceOff()
+			|| (toggleSprint != null && toggleSprint.toggleSneak.isForceOff());
 	}
 
 	private boolean quickplayAllowedHere() {
 		if (!QUICKPLAY_HYPIXEL_ONLY.get()) {
 			return true;
 		}
-		ServerInfo info = client.getCurrentServerEntry();
-		return info != null && info.address != null && info.address.toLowerCase().contains("hypixel.net");
+		ServerListEntry info = client.getCurrentServerEntry();
+		return info != null && info.ip != null && info.ip.toLowerCase().contains("hypixel.net");
 	}
 }
