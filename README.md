@@ -1,5 +1,9 @@
 # AxolotlClient Extras
 
+> **Ornithe / OneClient 1.8.9 port:** this branch targets Ornithe and AxolotlClient 3.2.2, not Legacy Fabric. The rest of this
+> README still describes the Legacy Fabric build. See [oneclient/README.md](oneclient/README.md) for the setup that restores the
+> whole OneClient instance on a new PC.
+
 An add-on for [AxolotlClient](https://modrinth.com/mod/axolotlclient) 3.0.6+1.8.9 on Legacy Fabric (Minecraft 1.8.9).
 It adds a few features that AxolotlClient does not have. Each one has its own switch under **Extras** in the AxolotlClient
 options menu (off by default, except the two noted below), and the Resource Counter is a normal AxolotlClient HUD module with its own entry in the

@@ -1,0 +1,42 @@
+{
+	"quitClickTwice": false,
+	"lobbyCaptureView": {
+		"class": "org.polyfrost.polyplus.client.lobby.LobbyCaptureView",
+		"value": "BEST"
+	},
+	"lobbyWidgetOrder": "",
+	"lobbyCaptureFrequency": {
+		"class": "org.polyfrost.polyplus.client.lobby.LobbyCaptureFrequency",
+		"value": "NORMAL"
+	},
+	"tourSeen": true,
+	"lobbyMusic": {
+		"class": "org.polyfrost.polyplus.client.lobby.LobbyMusic",
+		"value": "MATCH_SCENE"
+	},
+	"lobbyMediaWidget": true,
+	"muteLobbyMusicUnfocused": false,
+	"lobbyMusicMuted": false,
+	"lobbyTime": {
+		"class": "org.polyfrost.polyplus.client.lobby.LobbyTime",
+		"value": "CAPTURED"
+	},
+	"lobbyWidgets": "polyplus:media,polyplus:performance",
+	"muteAmbienceDuringMedia": true,
+	"lobbyMusicVolumeInherited": false,
+	"lobbyVignette": true,
+	"migratedFromSplitConfigs": true,
+	"lobbyMusicVolume": 100.0,
+	"widgetsMigrated": true,
+	"serverListView": false,
+	"quitWithoutConfirmation": false,
+	"sceneCaptureLimit": 0.0,
+	"lobbyReveal": {
+		"class": "org.polyfrost.polyplus.client.lobby.LobbyReveal",
+		"value": "RANDOM"
+	},
+	"lobbyMediaWidgetSize": {
+		"class": "org.polyfrost.polyplus.client.LobbyMediaSize",
+		"value": "COMPACT"
+	}
+}

@@ -1,0 +1,44 @@
+{
+    "components": [
+        {
+            "cachedName": "LWJGL 2",
+            "cachedVersion": "2.9.4+legacyfabric.18",
+            "cachedVolatile": true,
+            "dependencyOnly": true,
+            "uid": "org.lwjgl",
+            "version": "2.9.4+legacyfabric.18"
+        },
+        {
+            "cachedName": "Minecraft",
+            "cachedRequires": [
+                {
+                    "suggests": "2.9.4-nightly-20150209",
+                    "uid": "org.lwjgl"
+                }
+            ],
+            "cachedVersion": "1.8.9",
+            "important": true,
+            "uid": "net.minecraft",
+            "version": "1.8.9"
+        },
+        {
+            "cachedName": "Intermediary Mappings",
+            "cachedVersion": "1.8.9",
+            "dependencyOnly": true,
+            "uid": "net.fabricmc.intermediary",
+            "version": "1.8.9"
+        },
+        {
+            "cachedName": "Fabric Loader",
+            "cachedRequires": [
+                {
+                    "uid": "net.fabricmc.intermediary"
+                }
+            ],
+            "cachedVersion": "0.20.1",
+            "uid": "net.fabricmc.fabric-loader",
+            "version": "0.20.1"
+        }
+    ],
+    "formatVersion": 1
+}

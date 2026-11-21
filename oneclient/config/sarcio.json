@@ -1,0 +1,6 @@
+{
+  "releaseCrashReserve": false,
+  "disableRealms": false,
+  "persistentKeybindings": true,
+  "logServerDisconnect": true
+}

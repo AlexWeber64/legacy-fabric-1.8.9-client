@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "overrides": {
+    "pylon": {
+      "+breaks": {
+        "lenis": "*",
+        "rawinput": "*",
+        "rawmouseinput": "*"
+      }
+    },
+    "axolotlclient": {
+      "-depends": {
+        "legacy-lwjgl3": "*"
+      }
+    },
+    "axolotlclientconfig-rounded": {
+      "-depends": {
+        "legacy-lwjgl3": "*"
+      }
+    }
+  }
+}
