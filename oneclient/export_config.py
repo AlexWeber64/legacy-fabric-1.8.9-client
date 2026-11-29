@@ -13,7 +13,8 @@ overflowanimations_utility.json.
 
 What is left out or blanked, so the folder can be public:
   - account files, name history, caches, OneConfig's own backups, logs, crash copies ("*.corrupted", "*.before*")
-  - every value whose key names an API key, token or password (your Hypixel API key, for example)
+  - every value whose key names an API key, token or password (your Hypixel API key, for example), and your alert
+    lists and player notes (other players' names with your notes about them)
   - the last server you joined (options.txt "lastServer", REDACTION's "lastServerIP")
 Afterwards every exported file is searched for the blanked values and for the names and UUIDs of the accounts in
 Prism's accounts.json; a hit stops the export before anything is written.

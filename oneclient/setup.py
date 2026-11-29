@@ -202,8 +202,9 @@ def install_files(game_dir):
         print("copied", "mods/" + name)
 
 
-# A JSON key whose value is a secret: blanked by export_config.py, kept from the instance by --config.
-SECRET_KEY = re.compile(r"api.?key|(access|auth|refresh|session|_)?token$|password", re.I)
+# A JSON key whose value is a secret or private: blanked by export_config.py, kept from the instance by --config.
+# The alert lists and notes are names of other players with your notes about them, which must not be made public.
+SECRET_KEY = re.compile(r"api.?key|(access|auth|refresh|session|_)?token$|password|alert(hackers|others|notes)$", re.I)
 # Values tied to where you play: blanked by export_config.py, kept from the instance by --config.
 PERSONAL_JSON = {"config/redaction.json": ("lastServerIP",)}
 PERSONAL_OPTIONS = ("lastServer",)
