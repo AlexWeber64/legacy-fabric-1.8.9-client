@@ -272,6 +272,22 @@ def apply_settings(game_dir):
         print("the files they replaced are in", backup)
 
 
+def report_missing_packs(game_dir):
+    """Names the resource packs options.txt has selected that are not in the instance (packs nobody may share)."""
+    try:
+        with open(os.path.join(game_dir, "options.txt"), encoding="utf-8") as f:
+            line = next((l for l in f if l.startswith("resourcePacks:")), "resourcePacks:[]")
+        selected = json.loads(line.split(":", 1)[1])
+    except (OSError, ValueError):
+        return
+    missing = [p for p in selected if not os.path.exists(os.path.join(game_dir, "resourcepacks", p))]
+    if missing:
+        print("\nThese selected resource packs are not downloadable here; copy them into\n  "
+              + os.path.join(game_dir, "resourcepacks") + "\nfrom your other PC (the game skips a missing one):")
+        for p in missing:
+            print("  " + p)
+
+
 def copy_settings(game_dir):
     """Copy the settings, never over a file that is already there."""
     for top in ("config", "oneconfig"):
@@ -314,6 +330,9 @@ def main():
         if not os.path.isdir(game):
             sys.exit(inst + " does not exist yet; run without --update")
         install_files(game)
+        # settings an earlier, interrupted setup did not write (existing ones are left alone; see --config)
+        copy_settings(game)
+        report_missing_packs(game)
         print("updated", inst)
         return
     if os.path.exists(inst):
@@ -343,6 +362,7 @@ def main():
         # a failed first run leaves nothing behind, so running it again starts over instead of refusing
         shutil.rmtree(inst, ignore_errors=True)
         raise
+    report_missing_packs(game)
     print("\ninstance written to", inst)
     if not java:
         print("\nNo Java 25 was found. This version needs it: install Temurin 25 and, for the Flatpak Prism, put it "

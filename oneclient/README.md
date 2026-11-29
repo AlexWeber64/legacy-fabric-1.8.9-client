@@ -101,9 +101,12 @@ On purpose, none of this is in the repository:
 - **Accounts.** Add your Microsoft account in Prism.
 - **Hypixel API key.** Get one at developer.hypixel.net and paste it into AxolotlClient's options, under Extras
   ("Hypixel API Key"). Without it the Bed Wars stats features show nothing.
-- **Servers, worlds, resource packs, screenshots, chat history, logs.** Copy `servers.dat`, `saves/` and
-  `resourcepacks/` from the old PC's instance folder if you want them. `options.txt` still lists the resource packs that
-  were selected, and the game ignores one that is missing.
+- **Servers, worlds, screenshots, chat history, logs.** Copy `servers.dat` and `saves/` from the old PC's instance
+  folder if you want them.
+- **Resource packs that are not published anywhere.** The setup downloads NewDefault, Telly 100K and Telly 60K
+  (Modrinth). The Acidic Blitz short sword pack has no official download, and it is someone else's work, so it is not
+  in this repository: copy `1.8 AciDicBliTzz Short Sword Pack By TBNRnorton.zip` from the old PC's `resourcepacks/`
+  by hand. The setup names any selected pack that is missing, and the game skips one it cannot find.
 - AxolotlClient 3.2 may show a privacy notice for its online features on first start. The choice is yours; its online
   features and its Hypixel stats server have not been audited for the add-on's Privacy Lock.
 
