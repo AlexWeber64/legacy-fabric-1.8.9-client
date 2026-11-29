@@ -67,7 +67,7 @@ public class ExtrasScreen extends Screen {
 		section("axolotlextras.section.bedwars", ExtrasModule.NORMAL_MESSAGES, ExtrasModule.CHAT_STATS,
 			ExtrasModule.CHAT_STAT, ExtrasModule.KDR_LEVEL_HEAD, ExtrasModule.KDR_TAB, ExtrasModule.RELIABLE_STATS);
 		section("axolotlextras.section.alerts", ExtrasModule.ALERT_LIST, ExtrasModule.ALERT_HACKERS_ACTION,
-			ExtrasModule.ALERT_OTHERS_ACTION, ExtrasModule.ALERT_SOUND, ExtrasModule.ALERT_LEAVE_IN_GAME);
+			ExtrasModule.ALERT_OTHERS_ACTION, ExtrasModule.ALERT_TAB_MARKS, ExtrasModule.ALERT_SOUND, ExtrasModule.ALERT_LEAVE_IN_GAME);
 		section("axolotlextras.section.controls", ExtrasModule.TOGGLE_WITHOUT_HUD, ExtrasModule.QUICKPLAY,
 			ExtrasModule.QUICKPLAY_HYPIXEL_ONLY);
 		section("axolotlextras.section.look", ExtrasModule.MODERN_MENUS, ExtrasModule.HUD_CORNERS, ExtrasModule.NO_FOG,

@@ -71,6 +71,53 @@ public final class AlertList {
 		return false;
 	}
 
+	/**
+	 * Notes about players, kept as one config line: "Steve: fly, speed | Alex: teams". Keys are names without case. A
+	 * note cannot hold "|" (it is the separator).
+	 */
+	public static Map<String, String> parseNotes(String line) {
+		Map<String, String> notes = new LinkedHashMap<>();
+		if (line == null) {
+			return notes;
+		}
+		for (String part : line.split("\\|")) {
+			int colon = part.indexOf(':');
+			if (colon <= 0) {
+				continue;
+			}
+			String name = part.substring(0, colon).trim();
+			String note = part.substring(colon + 1).trim();
+			if (isName(name) && !note.isEmpty()) {
+				notes.put(name.toLowerCase(Locale.ROOT), name + ":" + note);
+			}
+		}
+		return notes;
+	}
+
+	/** @return the note about this player, or null */
+	public static String noteFor(String notesLine, String name) {
+		String entry = name == null ? null : parseNotes(notesLine).get(name.toLowerCase(Locale.ROOT));
+		return entry == null ? null : entry.substring(entry.indexOf(':') + 1);
+	}
+
+	/** @return the notes line with this player's note set, or removed when the note is empty */
+	public static String setNote(String notesLine, String name, String note) {
+		Map<String, String> notes = parseNotes(notesLine);
+		String key = name.toLowerCase(Locale.ROOT);
+		String clean = note == null ? "" : note.replace('|', '/').trim();
+		if (clean.isEmpty()) {
+			notes.remove(key);
+		} else {
+			notes.put(key, name + ":" + clean);
+		}
+		List<String> parts = new ArrayList<>();
+		for (String entry : notes.values()) {
+			int colon = entry.indexOf(':');
+			parts.add(entry.substring(0, colon) + ": " + entry.substring(colon + 1));
+		}
+		return String.join(" | ", parts);
+	}
+
 	/** @param plainLine a chat line without colour codes @return who joined, or null */
 	public static String joinedName(String plainLine) {
 		if (plainLine == null) {
