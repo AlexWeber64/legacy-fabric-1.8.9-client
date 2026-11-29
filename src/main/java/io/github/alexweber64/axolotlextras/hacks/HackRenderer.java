@@ -790,6 +790,11 @@ public final class HackRenderer {
 		return npcByUuid && HackMath.isNpc(player.getUuid());
 	}
 
+	/** Whether a Bed Wars game is running: your team is known, or you have been placed on your island. */
+	public static boolean gameRunning() {
+		return gameRunning;
+	}
+
 	/** See {@link #prefixesInUse}. */
 	static boolean prefixesInUse() {
 		return prefixesInUse;

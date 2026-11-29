@@ -3,6 +3,7 @@ package io.github.alexweber64.axolotlextras;
 import java.util.ArrayList;
 import java.util.List;
 
+import io.github.alexweber64.axolotlextras.alerts.AlertWatcher;
 import io.github.alexweber64.axolotlextras.bedwars.ArchMc;
 import io.github.alexweber64.axolotlextras.bedwars.ArchStats;
 import io.github.alexweber64.axolotlextras.bedwars.ChatStat;
@@ -316,6 +317,18 @@ public class ExtrasModule extends AbstractModule {
 	 */
 	public static final StringOption HYPIXEL_API_KEY = new StringOption("axolotlextras.hypixelApiKey", "");
 
+	/** Alerts you when a player on the alert list is in your game (see {@link AlertWatcher}). On; does nothing while the list is empty. */
+	public static final BooleanOption ALERT_LIST = new BooleanOption("axolotlextras.alertList", true);
+	/** The alert list: names separated by commas. Also edited with "/alertlist add NAME" in chat. */
+	public static final StringOption ALERT_PLAYERS = new StringOption("axolotlextras.alertPlayers", "");
+	public static final BooleanOption ALERT_SOUND = new BooleanOption("axolotlextras.alertSound", true);
+	/** Leaves the game with {@link #ALERT_LEAVE_COMMAND} when a listed player is in it. Off by default. */
+	public static final BooleanOption ALERT_AUTO_LEAVE = new BooleanOption("axolotlextras.alertAutoLeave", false);
+	/** The command Auto Leave sends: "/lobby" leaves; a "/play" command (Hypixel) queues the next game. */
+	public static final StringOption ALERT_LEAVE_COMMAND = new StringOption("axolotlextras.alertLeaveCommand", "/lobby");
+	/** Auto Leave also once the game has started (leaving then usually counts as a loss and leaves your team short). */
+	public static final BooleanOption ALERT_LEAVE_IN_GAME = new BooleanOption("axolotlextras.alertLeaveInGame", false);
+
 	public static final BooleanOption RELIABLE_STATS = new BooleanOption("axolotlextras.reliableStats", true);
 
 	/** Removes the fog on land and under water. */
@@ -411,7 +424,8 @@ public class ExtrasModule extends AbstractModule {
 		CATEGORY.add(new GenericOption("axolotlextras.openMenu", "axolotlextras.openMenuLabel",
 			() -> client.openScreen(new ExtrasScreen(client.screen))));
 		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, ARCH_BEDWARS, ARCH_FKDR, ARCH_NAME_LOOKUP, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
-			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY);
+			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY,
+			ALERT_LIST, ALERT_PLAYERS, ALERT_SOUND, ALERT_AUTO_LEAVE, ALERT_LEAVE_COMMAND, ALERT_LEAVE_IN_GAME);
 		AxolotlClient.config().addCategory(CATEGORY);
 
 		HACKS.add(new GenericOption("axolotlextras.openHacks", "axolotlextras.openMenuLabel",
@@ -481,6 +495,7 @@ public class ExtrasModule extends AbstractModule {
 			upgradeDisplay.resetAll();
 			STAT_ANNOUNCER.reset();
 			HackRenderer.reset();
+			AlertWatcher.onWorldLoad();
 			if (privacyPatchFailed) {
 				client.gui.getChat().addMessage(new LiteralText(
 					"§c[Extras] The Privacy Lock could not be applied: AxolotlClient may contact its server. See the log."));
@@ -489,6 +504,7 @@ public class ExtrasModule extends AbstractModule {
 
 		Events.RECEIVE_CHAT_MESSAGE.register(event -> {
 			String line = ChatText.plain(event.getFormattedMessage());
+			AlertWatcher.onChatLine(line);
 			boolean archStart = ARCH_BEDWARS.get() && ArchMc.isCountdownEnd(line) && ArchStats.onArch();
 			if (GAME_START.onLine(line) || archStart) {
 				resourceCounter.onGameStart();
@@ -610,6 +626,7 @@ public class ExtrasModule extends AbstractModule {
 		BenchDriver.tick(client);
 		FrameBench.onTick(client);
 		HackRenderer.tick(client);
+		AlertWatcher.tick(client);
 		if (hacksOffKey != null && hacksOffKey.consumeClick() && client.screen == null) {
 			int count = hackPanic.allOff(hackSwitches());
 			saveConfig();
