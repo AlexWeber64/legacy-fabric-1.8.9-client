@@ -154,13 +154,49 @@ def download(entry, out):
     return "got"
 
 
+def mediafire_link(page):
+    """The current direct link on a Mediafire file page (the direct links expire), or None."""
+    req = urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=60, context=SSL_CONTEXT) as r:
+            html = r.read().decode("utf-8", "replace")
+    except OSError:
+        return None
+    m = re.search(r'href="(https://download\d*\.mediafire\.com/[^"]+)"', html)
+    return m.group(1) if m else None
+
+
+def download_from_page(entry, out):
+    """A file only offered on a download page: the link is read from the page, and the file is still checked by sha1.
+
+    If that does not work (the page changed, or the file did), the page is opened in the browser to download it by hand.
+    """
+    if os.path.exists(out) and sha1_of(out) == entry["sha1"]:
+        return "have"
+    link = mediafire_link(entry["page"])
+    if link:
+        try:
+            return download(dict(entry, url=link), out)
+        except SystemExit as e:
+            print("   " + str(e).splitlines()[0])
+    print("   could not download it here. Opening its page: save the file as\n     " + out
+          + "\n   (" + entry["page"] + ")", flush=True)
+    try:
+        import webbrowser
+        webbrowser.open(entry["page"])
+    except Exception:  # no browser is fine, the link is printed
+        pass
+    return "by hand"
+
+
 def install_files(game_dir):
     manifest = json.load(open(os.path.join(HERE, "mods.json"), encoding="utf-8"))["files"]
     for i, e in enumerate(manifest, 1):
         out = os.path.join(game_dir, *e["path"].split("/"))
         if e.get("disabled"):
             out += ".disabled"
-        print("[%2d/%d] %s %s" % (i, len(manifest), download(e, out), e["path"]), flush=True)
+        got = download_from_page(e, out) if e.get("page") else download(e, out)
+        print("[%2d/%d] %s %s" % (i, len(manifest), got, e["path"]), flush=True)
     for name in os.listdir(os.path.join(HERE, "mods")):
         shutil.copyfile(os.path.join(HERE, "mods", name), os.path.join(game_dir, "mods", name))
         print("copied", "mods/" + name)
