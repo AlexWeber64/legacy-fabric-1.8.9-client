@@ -32,10 +32,34 @@ You need Prism Launcher, Python 3.8 or newer, Java 25 (Temurin), and internet.
    `--prism DIR` (the folder that contains `instances`) and `--java PATH`.
 4. Start the instance **1.8.9-oneclient** in Prism.
 
-The script writes one new instance and nothing else. It refuses to overwrite an existing one. Every download is
+The script writes one new instance and nothing else. It refuses to overwrite an existing one. If it stops partway (a
+failed download, for example), it removes the instance it started, so running it again starts over. Every download is
 checked against the sha1 in `mods.json`, so a changed file stops the setup instead of being installed. Settings that
 already exist in the instance are never overwritten. `python3 oneclient/setup.py --update` refreshes the mods and the
 add-on jar of an existing instance.
+
+### Windows 11
+
+Install [Prism Launcher](https://prismlauncher.org/download/windows/), [Python](https://www.python.org/downloads/)
+(tick "Add python.exe to PATH"), [Git](https://git-scm.com/download/win) and
+[Temurin 25](https://adoptium.net/temurin/releases/?version=25&os=windows) (the `.msi`). Start Prism once and add your
+Microsoft account. Then, in PowerShell:
+
+```powershell
+cd $HOME
+git clone -b ornithe-port-hypixel https://github.com/AlexWeber64/legacy-fabric-1.8.9-client
+cd legacy-fabric-1.8.9-client
+python oneclient\setup.py
+```
+
+Use `-b ornithe-port` instead for the version with Arch MC support. On Windows the command is `python`,
+not `python3`.
+
+- Do not clone into `C:\Windows\system32`, the folder an administrator PowerShell starts in. `cd $HOME` first.
+- A certificate error ("CERTIFICATE_VERIFY_FAILED") comes from antivirus "HTTPS scanning", a VPN or a proxy. The
+  script already trusts the Windows certificate store; if it still fails, run `pip install truststore` and try
+  again, or pause that feature while the setup runs.
+- To bring newer settings over later: `git pull`, close the game, then `python oneclient\setup.py --config`.
 
 ## Keeping the settings in sync between PCs
 
