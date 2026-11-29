@@ -4,6 +4,7 @@
 	"package": "io.github.alexweber64.axolotlextras.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
+		"AlertCommandMixin",
 		"ButtonWidgetMixin",
 		"FeatureDisablerMixin",
 		"GameRendererMixin",
