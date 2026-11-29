@@ -17,6 +17,9 @@ public final class ResourceMath {
 	public static final int EMERALD = 3;
 	public static final int COUNT = 4;
 
+	/** A chat mod that stacks repeated lines adds " (2)", " (3)" and so on to the repeats. */
+	private static final String REPEAT = "(?: \\(\\d+\\))?";
+
 	/** Item registry names (without namespace) in the same order as the indexes above. */
 	public static final String[] ITEM_NAMES = {"iron_ingot", "gold_ingot", "diamond", "emerald"};
 	public static final String[] DISPLAY_NAMES = {"Iron", "Gold", "Diamond", "Emerald"};
@@ -27,8 +30,17 @@ public final class ResourceMath {
 	 * "Deposited x24 Iron Ingot into Ender Chest! (24 Total)", sometimes after AxolotlClient's game clock ("0:23 ").
 	 * The Team Chest has the same message with "Team Chest" and is not counted.
 	 */
-	private static final Pattern DEPOSIT =
-		Pattern.compile("^(?:\\d+:\\d{2}\\s+)?Deposited x(\\d+) (.+?) into Ender Chest! \\((\\d+) Total\\)$");
+	private static final Pattern DEPOSIT = Pattern.compile(
+		"^(?:\\d+:\\d{2}\\s+)?Deposited x(\\d+) (.+?) into Ender Chest! \\((\\d+) Total\\)" + REPEAT + "$");
+	/**
+	 * Arch MC: "You deposited x5 Iron Ingot into your Ender Chest". It has no total, so the amount is added to the
+	 * count (the open ender chest still corrects it).
+	 */
+	private static final Pattern ARCH_DEPOSIT = Pattern.compile(
+		"^(?:\\d+:\\d{2}\\s+)?You deposited x(\\d+) (.+?) into your Ender Chest[.!]?" + REPEAT + "$");
+	/** Arch MC, when a player is eliminated: "Contents of Steve's Ender Chest have been dropped into their fountain." */
+	private static final Pattern DROPPED = Pattern.compile(
+		"^(?:\\d+:\\d{2}\\s+)?Contents of ([A-Za-z0-9_]{1,16})'s Ender Chest have been dropped\\b.*");
 
 	private ResourceMath() {
 	}
@@ -83,23 +95,38 @@ public final class ResourceMath {
 	 * estimate.
 	 *
 	 * @param chatLine the chat line, with or without colour codes
-	 * @return {resource index, ender chest total}, or null when the line is no ender chest deposit of a counted resource
+	 * <p>Arch MC's message ("You deposited x5 Iron Ingot into your Ender Chest") has no total, so it gives the amount
+	 * to add instead.
+	 *
+	 * @return {resource index, number, 1 when the number is the new total or 0 when it is an amount to add}, or null
+	 *         when the line is no ender chest deposit of a counted resource
 	 */
 	public static int[] enderChestDeposit(String chatLine) {
-		Matcher m = DEPOSIT.matcher(stripFormatting(chatLine).trim());
-		if (!m.matches()) {
-			return null;
+		String line = stripFormatting(chatLine).trim();
+		Matcher m = DEPOSIT.matcher(line);
+		boolean total = m.matches();
+		if (!total) {
+			m = ARCH_DEPOSIT.matcher(line);
+			if (!m.matches()) {
+				return null;
+			}
 		}
 		for (int i = 0; i < COUNT; i++) {
 			if (CHAT_NAMES[i].equals(m.group(2))) {
 				try {
-					return new int[] {i, Integer.parseInt(m.group(3))};
+					return new int[] {i, Integer.parseInt(total ? m.group(3) : m.group(1)), total ? 1 : 0};
 				} catch (NumberFormatException e) {
 					return null;
 				}
 			}
 		}
 		return null;
+	}
+
+	/** @return the player whose ender chest was emptied into their fountain (Arch MC), or null */
+	public static String enderChestDropped(String chatLine) {
+		Matcher m = DROPPED.matcher(stripFormatting(chatLine).trim());
+		return m.matches() ? m.group(1) : null;
 	}
 
 	/**
