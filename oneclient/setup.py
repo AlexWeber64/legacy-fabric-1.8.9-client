@@ -26,13 +26,48 @@ import json
 import os
 import re
 import shutil
+import ssl
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
+
+if sys.version_info < (3, 8):
+    sys.exit("Python 3.8 or newer is needed (this is " + sys.version.split()[0] + ")")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JVM_ARGS = "-Dfabric.fixPackageAccess=true -Dfabric.gameVersion=1.8.9 -XX:-UseBASE64Intrinsics"
+SERVER_AUTH = "1.3.6.1.5.5.7.3.1"
+
+
+def make_ssl_context():
+    """HTTPS checks against the system's certificates too, not only Python's own list.
+
+    On Windows, Python does not read the Windows certificate store by itself, so antivirus "HTTPS scanning", a VPN or
+    a company proxy (each with its own root certificate in Windows) made every download fail. The check stays on.
+    """
+    try:
+        import truststore  # optional: pip install truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except ImportError:
+        pass
+    ctx = ssl.create_default_context()
+    if os.name == "nt":
+        for store in ("ROOT", "CA"):
+            try:
+                for cert, encoding, trust in ssl.enum_certificates(store):
+                    if encoding == "x509_asn" and (trust is True or (isinstance(trust, set) and SERVER_AUTH in trust)):
+                        try:
+                            ctx.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(cert))
+                        except ssl.SSLError:
+                            pass  # one unreadable certificate does not stop the others
+            except OSError:
+                pass
+    return ctx
+
+
+SSL_CONTEXT = make_ssl_context()
 
 
 def prism_candidates():
@@ -93,8 +128,25 @@ def download(entry, out):
         return "have"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     req = urllib.request.Request(entry["url"], headers={"User-Agent": "instance-setup"})
-    with urllib.request.urlopen(req, timeout=60) as r, open(out + ".part", "wb") as w:
-        shutil.copyfileobj(r, w)
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=60, context=SSL_CONTEXT) as r, open(out + ".part", "wb") as w:
+                shutil.copyfileobj(r, w)
+            break
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, ssl.SSLCertVerificationError):
+                sys.exit("HTTPS certificate check failed for " + entry["url"] + ".\nThis is usually antivirus "
+                         "'HTTPS scanning' or a VPN or proxy. Run 'pip install truststore' and try again, or pause "
+                         "that feature while the setup runs.")
+            if attempt == 3:
+                sys.exit("download failed for " + entry["url"] + ": " + str(e.reason) + "\nCheck the internet "
+                         "connection and run the setup again; it starts over.")
+        except OSError as e:
+            if attempt == 3:
+                sys.exit("download failed for " + entry["url"] + ": " + str(e) + "\nCheck the internet "
+                         "connection and run the setup again; it starts over.")
+        print("   download failed, trying again (%d of 3)" % (attempt + 1), flush=True)
+        time.sleep(3 * attempt)
     if sha1_of(out + ".part") != entry["sha1"]:
         os.remove(out + ".part")
         sys.exit("sha1 mismatch for " + entry["path"] + " (the file at " + entry["url"] + " changed)")
@@ -254,6 +306,8 @@ def main():
             sys.exit(inst + " does not exist yet; run without --config first")
         if game_running(game):
             sys.exit("the game is running from this instance; close it first (it saves its settings on exit, over these)")
+        if not os.path.isdir("/proc"):
+            print("Make sure the game is closed: it saves its settings when it quits, over these.\n")
         apply_settings(game)
         return
     if a.update:
@@ -266,23 +320,29 @@ def main():
         sys.exit(inst + " already exists, refusing to overwrite it (use --update, or --name for another folder)")
 
     java = find_java(a.java, prism)
-    os.makedirs(os.path.join(inst, "patches"))
-    os.makedirs(os.path.join(game, "mods"))
-    for f in os.listdir(os.path.join(HERE, "instance", "patches")):
-        shutil.copyfile(os.path.join(HERE, "instance", "patches", f), os.path.join(inst, "patches", f))
-    shutil.copyfile(os.path.join(HERE, "instance", "mmc-pack.json"), os.path.join(inst, "mmc-pack.json"))
+    try:
+        os.makedirs(os.path.join(inst, "patches"))
+        os.makedirs(os.path.join(game, "mods"))
+        for f in os.listdir(os.path.join(HERE, "instance", "patches")):
+            shutil.copyfile(os.path.join(HERE, "instance", "patches", f), os.path.join(inst, "patches", f))
+        shutil.copyfile(os.path.join(HERE, "instance", "mmc-pack.json"), os.path.join(inst, "mmc-pack.json"))
 
-    cfg = ["[General]", "ConfigVersion=1.3", "InstanceType=OneSix", "name=" + a.name, "iconKey=default",
-           "IgnoreJavaCompatibility=true", "OverrideMemory=true", "MinMemAlloc=2048", "MaxMemAlloc=4096",
-           "OverrideJavaArgs=true", 'JvmArgs="' + JVM_ARGS + '"',
-           "OverrideModDownloadLoaders=true", 'ModDownloadLoaders="[\\"ornithe\\",\\"fabric\\"]"']
-    if java:
-        cfg += ["OverrideJavaLocation=true", "AutomaticJava=false", "JavaPath=" + java]
-    with open(os.path.join(inst, "instance.cfg"), "w", encoding="utf-8") as f:
-        f.write("\n".join(cfg) + "\n")
+        cfg = ["[General]", "ConfigVersion=1.3", "InstanceType=OneSix", "name=" + a.name, "iconKey=default",
+               "IgnoreJavaCompatibility=true", "OverrideMemory=true", "MinMemAlloc=2048", "MaxMemAlloc=4096",
+               "OverrideJavaArgs=true", 'JvmArgs="' + JVM_ARGS + '"',
+               "OverrideModDownloadLoaders=true", 'ModDownloadLoaders="[\\"ornithe\\",\\"fabric\\"]"']
+        if java:
+            # Prism's settings file reads "\" as an escape, so a Windows path is written with "/"
+            cfg += ["OverrideJavaLocation=true", "AutomaticJava=false", "JavaPath=" + java.replace("\\", "/")]
+        with open(os.path.join(inst, "instance.cfg"), "w", encoding="utf-8") as f:
+            f.write("\n".join(cfg) + "\n")
 
-    install_files(game)
-    copy_settings(game)
+        install_files(game)
+        copy_settings(game)
+    except BaseException:
+        # a failed first run leaves nothing behind, so running it again starts over instead of refusing
+        shutil.rmtree(inst, ignore_errors=True)
+        raise
     print("\ninstance written to", inst)
     if not java:
         print("\nNo Java 25 was found. This version needs it: install Temurin 25 and, for the Flatpak Prism, put it "
