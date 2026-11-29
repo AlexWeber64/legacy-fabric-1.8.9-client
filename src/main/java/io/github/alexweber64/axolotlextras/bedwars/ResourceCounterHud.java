@@ -48,6 +48,11 @@ public class ResourceCounterHud extends TextHudEntry {
 
 	/** Ticks the contents wait after the ender chest opens before they are compared (Hypixel sends them just after). */
 	private static final int CHECK_TICKS = 5;
+	/**
+	 * An ender chest that looks empty this soon after opening may just not have its contents yet (Arch MC sends them
+	 * later than Hypixel), so for this long an empty read does not replace the count.
+	 */
+	private static final int CONTENTS_WAIT_TICKS = 20;
 	/** Ticks the ender chest has been open, or -1 while it is closed. */
 	private int chestOpenTicks = -1;
 	/** The ender chest count when it opened, for the comparison. */
@@ -85,7 +90,14 @@ public class ResourceCounterHud extends TextHudEntry {
 	public void onChatLine(String line) {
 		int[] deposit = ResourceMath.enderChestDeposit(line);
 		if (deposit != null) {
-			enderChest[deposit[0]] = deposit[1];
+			// Hypixel's message carries the new total, Arch MC's only the amount
+			enderChest[deposit[0]] = deposit[2] == 1 ? deposit[1] : enderChest[deposit[0]] + deposit[1];
+			return;
+		}
+		String dropped = ResourceMath.enderChestDropped(line);
+		net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+		if (dropped != null && mc.player != null && dropped.equalsIgnoreCase(mc.player.getGameProfile().getName())) {
+			java.util.Arrays.fill(enderChest, 0);
 		}
 	}
 
@@ -138,11 +150,23 @@ public class ResourceCounterHud extends TextHudEntry {
 		} else {
 			chestOpenTicks++;
 		}
+		if (chestOpenTicks < CONTENTS_WAIT_TICKS && isEmpty(real) && !isEmpty(enderChest)) {
+			return;
+		}
 		if (!chestChecked && chestOpenTicks >= CHECK_TICKS) {
 			chestChecked = true;
 			checkAgainstExpected(real);
 		}
 		System.arraycopy(real, 0, enderChest, 0, real.length);
+	}
+
+	private static boolean isEmpty(int[] counts) {
+		for (int c : counts) {
+			if (c != 0) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	/**

@@ -14,15 +14,35 @@ class ResourceMathTest {
 	@Test
 	void enderChestDepositsGiveTheNewTotal() {
 		// Lines from the play clone's logs.
-		assertArrayEquals(new int[] {ResourceMath.IRON, 24},
+		assertArrayEquals(new int[] {ResourceMath.IRON, 24, 1},
 			ResourceMath.enderChestDeposit("Deposited x24 Iron Ingot into Ender Chest! (24 Total)"));
-		assertArrayEquals(new int[] {ResourceMath.GOLD, 6},
+		assertArrayEquals(new int[] {ResourceMath.GOLD, 6, 1},
 			ResourceMath.enderChestDeposit("Deposited x6 Gold Ingot into Ender Chest! (6 Total)"));
-		assertArrayEquals(new int[] {ResourceMath.DIAMOND, 3},
+		assertArrayEquals(new int[] {ResourceMath.DIAMOND, 3, 1},
 			ResourceMath.enderChestDeposit("§aDeposited x1 §bDiamond §ainto Ender Chest! §7(3 Total)"));
 		// With AxolotlClient's game clock in front.
-		assertArrayEquals(new int[] {ResourceMath.EMERALD, 2},
+		assertArrayEquals(new int[] {ResourceMath.EMERALD, 2, 1},
 			ResourceMath.enderChestDeposit("§70:23§r Deposited x2 Emerald into Ender Chest! (2 Total)"));
+	}
+
+	@Test
+	void archDepositsGiveTheAmountToAdd() {
+		// Arch MC lines from latest.log, 2026-11-29: no total, and a chat mod adds " (2)" to a repeated line.
+		assertArrayEquals(new int[] {ResourceMath.IRON, 5, 0},
+			ResourceMath.enderChestDeposit("0:26 You deposited x5 Iron Ingot into your Ender Chest"));
+		assertArrayEquals(new int[] {ResourceMath.GOLD, 6, 0},
+			ResourceMath.enderChestDeposit("4:56 You deposited x6 Gold Ingot into your Ender Chest (2)"));
+		assertArrayEquals(new int[] {ResourceMath.EMERALD, 8, 0},
+			ResourceMath.enderChestDeposit("You deposited x8 Emerald into your Ender Chest"));
+		assertArrayEquals(new int[] {ResourceMath.IRON, 24, 1},
+			ResourceMath.enderChestDeposit("Deposited x24 Iron Ingot into Ender Chest! (24 Total) (2)"));
+		assertNull(ResourceMath.enderChestDeposit("You deposited x16 Wool into your Ender Chest"));
+	}
+
+	@Test
+	void archEmptiedEnderChests() {
+		assertEquals("Steve_2", ResourceMath.enderChestDropped("4:15 Contents of Steve_2's Ender Chest have been dropped into their fountain."));
+		assertNull(ResourceMath.enderChestDropped("You deposited x5 Iron Ingot into your Ender Chest"));
 	}
 
 	@Test
