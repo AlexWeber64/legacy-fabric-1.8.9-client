@@ -37,11 +37,32 @@ checked against the sha1 in `mods.json`, so a changed file stops the setup inste
 already exist in the instance are never overwritten. `python3 oneclient/setup.py --update` refreshes the mods and the
 add-on jar of an existing instance.
 
+## Keeping the settings in sync between PCs
+
+The settings in this folder are the HUD positions (OneConfig's `config/huds/`), key binds and video settings
+(`options.txt`), every mod's settings, and AxolotlClient's profile, which holds the Extras menu, the hacks and the
+AxolotlClient HUDs.
+
+1. **On the PC whose settings you want to keep**, close the game and run `python3 oneclient/export_config.py`. It
+   copies the current settings into this folder. Check them with `git diff`, then commit and push.
+2. **On the other PC**, pull, close the game and run `python3 oneclient/setup.py --config`. It puts these settings
+   over the instance's own and copies every file it replaces to `minecraft/settings-backup/<date>/` first.
+
+Both scripts take `--prism DIR` and `--name NAME` like `setup.py`, and `export_config.py --dry-run` only lists what
+would change.
+
+What stays on each PC: the export blanks every API key, token and password, and the last server you joined. A
+restore with `--config` keeps those values from the instance it writes to, so your Hypixel API key stays set. The
+export also leaves out account files, name history, caches, logs and OneConfig's own backups. Before anything is
+written, it searches the exported files for the blanked values and for the names and UUIDs of the accounts in Prism,
+and stops if it finds one.
+
 ## What is in this folder
 
 | Path | What it is |
 |---|---|
-| `setup.py` | builds the instance |
+| `setup.py` | builds the instance; `--config` puts the settings over an existing one |
+| `export_config.py` | copies your current settings into this folder, without personal data |
 | `mods.json` | every mod and resource pack to download, with URL, size and sha1 (OneClient's bundles as of 2026-11-18, plus AxolotlClient 3.2.2) |
 | `instance/` | Prism's version patches and component list (Ornithe, Fabric Loader 0.20.1, LWJGL 2) |
 | `mods/` | the add-on jar |

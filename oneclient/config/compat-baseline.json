@@ -18,9 +18,9 @@
 	"legacy_skin_layers": {
 		"path:layers/hat": true,
 		"path:rendering/fast_render": true,
-		"path:layers/jacket": true,
-		"path:scaling/body_voxel_width": 1.05,
 		"path:scaling/head_voxel_size": 1.18,
+		"path:scaling/body_voxel_width": 1.05,
+		"path:layers/jacket": true,
 		"path:skulls/skull_voxel_size": 1.1,
 		"path:scaling/first_person_scaling": 1.1,
 		"path:scaling/base_voxel_size": 1.15,
@@ -203,8 +203,8 @@
 			],
 			"class": "java.awt.Color"
 		},
-		"path:axolotlextras.hacks/axolotlextras.nametaghealth": true,
 		"path:hud/speedhud/show_brackets": false,
+		"path:axolotlextras.hacks/axolotlextras.nametaghealth": true,
 		"path:hud/packdisplayhud/hud.round_background": false,
 		"path:hud/combohud/textcolor": {
 			"value": [
@@ -288,9 +288,9 @@
 		"path:hud/xphud/hud.background_padding": 0,
 		"path:axolotlextras.hacks/axolotlextras.hackkeynote": true,
 		"path:axolotlextras.hacks/axolotlextras.fireballwarning": true,
-		"path:hud/reachhud/hud.height": 13,
-		"path:rendering/particles/cloud/showparticle": true,
 		"path:rendering/particles/portal/customcolor": false,
+		"path:rendering/particles/cloud/showparticle": true,
+		"path:hud/reachhud/hud.height": 13,
 		"path:axolotlextras.hacks/axolotlextras.radarself": true,
 		"path:rendering/particles/spell/customcolor": false,
 		"path:rendering/nametagoptions/useshadows": false,
@@ -312,7 +312,6 @@
 		"path:axolotlextras.hacks/axolotlextras.noblindness": true,
 		"path:hud/tab_overlay_hud/hud.round_background": false,
 		"path:hud/cpshud/show_brackets": false,
-		"path:rendering/particles/blockcrack/showparticle": true,
 		"path:rendering/particles/barrier/color": {
 			"value": [
 				255, 
@@ -322,6 +321,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:rendering/particles/blockcrack/showparticle": true,
 		"path:hud/irltimehud/textcolor": {
 			"value": [
 				255, 
@@ -370,7 +370,6 @@
 		"path:hud/bossbarhud/scale": 1.0,
 		"path:axolotlextras.hacks/axolotlextras.trailstyle": 0,
 		"path:hud/cpshud/scale": 0.93,
-		"path:hypixel-mods/bedwars/bedwars_resources/outline": false,
 		"path:hud/rescale_grab_corner_color": {
 			"value": [
 				243, 
@@ -380,6 +379,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hypixel-mods/bedwars/bedwars_resources/outline": false,
 		"path:hud/arrowhud/background": true,
 		"path:api.category/friendrequestsenabled": true,
 		"path:hud/inventoryhud/inventoryhud.item_background_color": {
@@ -676,7 +676,6 @@
 		},
 		"path:axolotlextras.hacks/axolotlextras.labelsizebeds": 25,
 		"path:rendering/motionblur/strength": 50.0,
-		"path:hud/tpshud/simple_text_hud.order": 0,
 		"path:rendering/particles/largeexplode/color": {
 			"value": [
 				255, 
@@ -686,6 +685,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hud/tpshud/simple_text_hud.order": 0,
 		"path:rendering/particles/heart/showparticle": true,
 		"path:rendering/particles/largesmoke/showparticle": true,
 		"path:rendering/blockoutlines/outlinewidth": 1,
@@ -889,10 +889,9 @@
 		"path:hud/packdisplayhud/outline": false,
 		"path:hud/fpshud/hud.height": 13,
 		"path:hud/hotbarhud/anchorpoint": 7,
-		"path:hud/debugcountershud/hud.round_background": false,
 		"path:hud/reachhud/simple_text_hud.order": 0,
+		"path:hud/debugcountershud/hud.round_background": false,
 		"path:hypixel-mods/bedwars/bedwars.bedwarslevelheadmode": 13,
-		"path:hud/irltimehud/hud.height": 13,
 		"path:hud/memoryhud/graphfreecolor": {
 			"value": [
 				53, 
@@ -902,6 +901,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hud/irltimehud/hud.height": 13,
 		"path:rendering/blockoutlines/color": {
 			"value": [
 				0, 
@@ -913,6 +913,7 @@
 		},
 		"path:hud/keystrokehud/shadow": false,
 		"path:hud/actionbarhud/timeshown": 60,
+		"path:hud/daycounterhud/hud.background_padding": 0,
 		"path:rendering/particles/suspended/color": {
 			"value": [
 				255, 
@@ -922,7 +923,6 @@
 			],
 			"class": "java.awt.Color"
 		},
-		"path:hud/daycounterhud/hud.background_padding": 0,
 		"path:hud/packdisplayhud/scale": 1.0,
 		"path:api.category/api.badge_options/showbadges": true,
 		"path:hud/iphud/anchorpoint": 0,
@@ -956,7 +956,6 @@
 		"path:hud/combohud/anchorpoint": 0,
 		"path:hud/xphud/anchorpoint": 0,
 		"path:axolotlextras.hacks/axolotlextras.espcolor": 0,
-		"path:axolotlextras.hacks/axolotlextras.labelsizewaypoints": 100,
 		"path:rendering/particles/instant_spell/color": {
 			"value": [
 				255, 
@@ -966,11 +965,12 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:axolotlextras.hacks/axolotlextras.labelsizewaypoints": 100,
 		"path:general/screenshotutils/screenshot_utils.mode": 0,
 		"path:hypixel-mods/nickhider/hideothernames": false,
 		"path:hypixel-mods/bedwars/bedwars.deathtype/bedwars.deathtype.projectile": "shot",
-		"path:hud/debugcountershud/scale": 1.0,
 		"path:hud/pinghud/simple_text_hud.order": 0,
+		"path:hud/debugcountershud/scale": 1.0,
 		"path:hud/crosshairhud/defaultcolor": {
 			"value": [
 				255, 
@@ -994,6 +994,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hud/itemupdatehud/background": true,
 		"path:hud/keystrokehud/heldoutlinecolor": {
 			"value": [
 				0, 
@@ -1003,7 +1004,6 @@
 			],
 			"class": "java.awt.Color"
 		},
-		"path:hud/itemupdatehud/background": true,
 		"path:hud/irltimehud/outline": false,
 		"path:rendering/hitcolor": {
 			"value": [
@@ -1018,7 +1018,6 @@
 		"path:hud/tpshud/shadow": true,
 		"path:rendering/particles/enchantmenttable/customcolor": false,
 		"path:api.category/api.display_notes": true,
-		"path:hud/resourcecounter/hud.background_rounding": 10,
 		"path:rendering/particles/footstep/color": {
 			"value": [
 				255, 
@@ -1028,6 +1027,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hud/resourcecounter/hud.background_rounding": 10,
 		"path:hud/debugcountershud/hud.hide": false,
 		"path:rendering/particles/crit/showparticle": true,
 		"path:rendering/titles/titles.padding": 4,
@@ -1091,7 +1091,6 @@
 			],
 			"class": "java.awt.Color"
 		},
-		"path:hud/debugcountershud/hud.background_padding": 0,
 		"path:hud/compasshud/minorindicator": {
 			"value": [
 				255, 
@@ -1101,6 +1100,7 @@
 			],
 			"class": "java.awt.Color"
 		},
+		"path:hud/debugcountershud/hud.background_padding": 0,
 		"path:hud/pinghud/background": true,
 		"path:hud/playercounthud/textcolor": {
 			"value": [
@@ -1202,8 +1202,8 @@
 		"path:freelook/perspective.alt": 2,
 		"path:hud/cpshud/cpskeybind": false,
 		"path:hud/reachhud/minwidth": 53,
-		"path:hud/scoreboardhud/hud.hide": false,
 		"path:hud/potionshud/hud.background_padding": 0,
+		"path:hud/scoreboardhud/hud.hide": false,
 		"path:hud/compasshud/shadow": true,
 		"path:hud/pinghud/hud.background_rounding": 10,
 		"path:rendering/particles/slime/color": {
@@ -1229,8 +1229,8 @@
 		"path:hud/debugcountershud/debugcounters.ecount": false,
 		"path:rendering/particles/barrier/count": 1,
 		"path:hud/togglesprint/togglesprint.hide_instead_of_placeholder": true,
-		"path:rendering/particles/note/customcolor": false,
 		"path:hud/armorhud/hud.round_background": false,
+		"path:rendering/particles/note/customcolor": false,
 		"path:hud/irltimehud/bgcolor": {
 			"value": [
 				0, 
@@ -1317,8 +1317,8 @@
 			"class": "java.awt.Color"
 		},
 		"path:axolotlextras.hacks/axolotlextras.rushdistance": 0,
-		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.round_background": false,
 		"path:rendering/titles/titles.scaling": false,
+		"path:hypixel-mods/bedwars/bedwars_stats_overlay/hud.round_background": false,
 		"path:hypixel-mods/bedwars/bedwars.session_statistics/hud.round_background": false,
 		"path:rendering/scrollabletooltips/scrollamount": 5,
 		"path:api.category/api.pluralkit/api.pk_autoproxy_member": "",
@@ -1326,8 +1326,8 @@
 		"path:rendering/zoom/toggle": false,
 		"path:hud/cpshud/hud.background_rounding": 10,
 		"path:hud/potionshud/outline": false,
-		"path:hud/reachhud/hud.round_background": false,
 		"path:hud/speedhud/hud.background_padding": 0,
+		"path:hud/reachhud/hud.round_background": false,
 		"path:hud/coordshud/decimalplaces": 0,
 		"path:hud/armorhud/hud.hide_if_empty": true,
 		"path:hud/coordshud/coordshud.show_nether_conversions": false,
