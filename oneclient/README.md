@@ -23,6 +23,9 @@ settings included.
 
 ## Set up on a new PC
 
+For copy-and-paste commands that install everything (Prism, Git, Python, Java 25) on Windows or Linux, see
+[`setup-help.txt`](../setup-help.txt) at the top of the repository.
+
 You need Prism Launcher, Python 3.8 or newer, Java 25 (Temurin), and internet.
 
 1. Install Prism Launcher, start it once, and add your Microsoft account.
