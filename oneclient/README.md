@@ -77,8 +77,10 @@ AxolotlClient HUDs.
 Both scripts take `--prism DIR` and `--name NAME` like `setup.py`, and `export_config.py --dry-run` only lists what
 would change.
 
-What stays on each PC: the export blanks every API key, token and password, and the last server you joined. A
-restore with `--config` keeps those values from the instance it writes to, so your Hypixel API key stays set. The
+What stays on each PC: the export blanks every API key, token and password, your alert lists and player notes, and
+the last server you joined. A restore with `--config` keeps those values from the instance it writes to, so your
+Hypixel API key and alert lists stay set. To move the alert lists to another PC, copy them by hand: AxolotlClient
+options > Extras > Hacker List, Other People List and Player Notes are plain text fields. The
 export also leaves out account files, name history, caches, logs and OneConfig's own backups. Before anything is
 written, it searches the exported files for the blanked values and for the names and UUIDs of the accounts in Prism,
 and stops if it finds one.
