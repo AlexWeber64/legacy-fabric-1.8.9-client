@@ -1,0 +1,137 @@
+SETUP HELP: OneClient 1.8.9 + AxolotlClient + Extras, on a new PC
+==================================================================
+
+This branch: ornithe-port (with Arch MC support).
+For Hypixel only, use the branch ornithe-port-hypixel instead: change the branch name in the clone command.
+
+Copy and paste the commands below, one block at a time. Two steps need the mouse: signing in to Prism Launcher with
+your Microsoft account, and starting the game. Everything else is commands.
+
+What gets installed: Prism Launcher (the game launcher), Git (to download this repository and update it later),
+Python (runs the setup script) and Java 25 (the game needs it). The setup script then downloads every mod, checks
+each file, and copies the settings (HUDs, key binds, mod settings, the Extras menu) into a new instance called
+"1.8.9-oneclient".
+
+
+------------------------------------------------------------------
+WINDOWS 10 / 11 (PowerShell)
+------------------------------------------------------------------
+
+1. Open PowerShell: press the Windows key, type "powershell", press Enter. A normal window is fine; do not use
+   "Run as administrator" (it starts in C:\Windows\system32, a bad place for these files).
+
+2. Install everything with winget (built into Windows 10 and 11). Windows may ask for permission once per program.
+
+     winget install -e --id PrismLauncher.PrismLauncher
+     winget install -e --id Git.Git
+     winget install -e --id Python.Python.3.14
+     winget install -e --id EclipseAdoptium.Temurin.25.JDK
+
+   If winget asks to accept the source agreements, type Y and press Enter.
+
+3. Let this window find the new programs (or close PowerShell and open it again):
+
+     $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+
+4. Start Prism Launcher once (Start menu: "Prism Launcher"), go through its first-start questions, then add your
+   account: top right, Accounts > Manage Accounts > Add Microsoft. Close Prism afterwards.
+
+5. Download this repository and run the setup:
+
+     cd $HOME
+     git clone -b ornithe-port https://github.com/AlexWeber64/legacy-fabric-1.8.9-client
+     cd legacy-fabric-1.8.9-client
+     py oneclient\setup.py
+
+   ("py" is Python's launcher on Windows; "python" may not work until you sign out and back in.)
+
+6. Open Prism Launcher and start the instance "1.8.9-oneclient".
+
+7. Paste your Hypixel API key (from developer.hypixel.net) in game: AxolotlClient options > Extras >
+   Hypixel API Key. It is not in this repository, on purpose.
+
+If it goes wrong:
+  - "CERTIFICATE_VERIFY_FAILED": antivirus "HTTPS scanning", a VPN or a proxy is in the way. Run
+        py -m pip install truststore
+    and run the setup again, or pause that feature while it runs.
+  - "already exists, refusing to overwrite it": the instance is already there. Use the update commands below.
+  - "winget" is not recognized: install "App Installer" from the Microsoft Store, then open PowerShell again.
+
+Later, to get newer mods or settings from the other PC (close the game first):
+
+     cd $HOME\legacy-fabric-1.8.9-client
+     git pull
+     py oneclient\setup.py --update
+     py oneclient\setup.py --config
+
+  --update refreshes the mods and the Extras jar; --config puts the newest settings in (your old ones are saved in
+  the instance's settings-backup folder, and your API key stays).
+
+
+------------------------------------------------------------------
+LINUX (terminal)
+------------------------------------------------------------------
+
+Prism Launcher is installed from Flathub here, which works the same on every distribution. The Flatpak cannot see
+Java installed elsewhere on the system, so Java 25 goes into Prism's own folder (step 3).
+
+1. Install Git, Python and Flatpak. Use the line for your distribution:
+
+     Fedora:            sudo dnf install -y git python3 flatpak
+     Ubuntu / Debian:   sudo apt update && sudo apt install -y git python3 flatpak
+     Arch:              sudo pacman -S --needed git python flatpak
+
+2. Install Prism Launcher:
+
+     flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+     flatpak install -y --user flathub org.prismlauncher.PrismLauncher
+
+   (If Flatpak was just installed, log out and back in once so Prism shows up in the app menu.)
+
+3. Put Java 25 into Prism's folder (x86_64 PCs; on ARM replace "x64" with "aarch64"):
+
+     P=~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher
+     mkdir -p "$P/java"
+     curl -L https://api.adoptium.net/v3/binary/latest/25/ga/linux/x64/jdk/hotspot/normal/eclipse | tar -xz -C "$P/java"
+
+4. Start Prism Launcher once (app menu, or: flatpak run org.prismlauncher.PrismLauncher), go through its first-start
+   questions, then add your account: top right, Accounts > Manage Accounts > Add Microsoft. Close Prism afterwards.
+
+5. Download this repository and run the setup:
+
+     cd ~
+     git clone -b ornithe-port https://github.com/AlexWeber64/legacy-fabric-1.8.9-client
+     cd legacy-fabric-1.8.9-client
+     python3 oneclient/setup.py
+
+   It finds Prism and the Java from step 3 by itself.
+
+6. Open Prism Launcher and start the instance "1.8.9-oneclient".
+
+7. Paste your Hypixel API key (from developer.hypixel.net) in game: AxolotlClient options > Extras >
+   Hypixel API Key. It is not in this repository, on purpose.
+
+If it goes wrong:
+  - "Prism Launcher's data folder was not found": start Prism once first (step 4).
+  - "No Java 25 was found": repeat step 3, then in Prism pick it under the instance's Settings > Java.
+
+Later, to get newer mods or settings from the other PC (close the game first):
+
+     cd ~/legacy-fabric-1.8.9-client
+     git pull
+     python3 oneclient/setup.py --update
+     python3 oneclient/setup.py --config
+
+
+------------------------------------------------------------------
+SENDING YOUR SETTINGS FROM THIS PC TO THE OTHER ONE
+------------------------------------------------------------------
+
+On the PC whose settings you want to keep, with the game closed:
+
+     Windows:  py oneclient\export_config.py
+     Linux:    python3 oneclient/export_config.py
+
+Then commit and push the change (git add oneclient, git commit, git push), and run the "Later" commands above on
+the other PC. The export leaves out your API key, accounts and server history, and stops if any of it would end up
+in the files. More detail: oneclient/README.md.
