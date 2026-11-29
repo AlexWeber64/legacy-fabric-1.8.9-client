@@ -74,4 +74,19 @@ class AlertListTest {
 		assertTrue(watch.inGame());
 		assertEquals(listed, watch.check(listed, false, listed, "Me"));
 	}
+
+	@Test
+	void keepsNotesAboutPlayers() {
+		String notes = AlertList.setNote("", "Steve", "fly, speed");
+		assertEquals("Steve: fly, speed", notes);
+		notes = AlertList.setNote(notes, "Alex", "teams | griefs");
+		assertEquals("Steve: fly, speed | Alex: teams / griefs", notes, "the separator cannot be in a note");
+		assertEquals("fly, speed", AlertList.noteFor(notes, "STEVE"));
+		assertNull(AlertList.noteFor(notes, "Nobody"));
+		notes = AlertList.setNote(notes, "steve", "reach");
+		assertEquals("reach", AlertList.noteFor(notes, "Steve"), "one note per player, any case");
+		notes = AlertList.setNote(notes, "Alex", "");
+		assertNull(AlertList.noteFor(notes, "Alex"), "an empty note removes it");
+		assertTrue(AlertList.parseNotes("bad entry | not a name!: x | Ok: fine").containsKey("ok"));
+	}
 }

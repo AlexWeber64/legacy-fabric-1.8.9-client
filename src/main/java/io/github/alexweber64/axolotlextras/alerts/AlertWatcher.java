@@ -129,9 +129,14 @@ public final class AlertWatcher {
 	private static void alert(Kind kind, List<String> names, boolean running) {
 		Minecraft client = Minecraft.getInstance();
 		String who = String.join(", ", names);
+		List<String> withNotes = new ArrayList<>();
+		for (String name : names) {
+			String note = AlertList.noteFor(ExtrasModule.ALERT_NOTES.get(), name);
+			withNotes.add(note == null ? name : name + " §7(" + note + ")" + (kind == Kind.HACKERS ? "§c" : "§e"));
+		}
 		ExtrasLog.LOGGER.info("[Extras] Alert list: " + names.size() + " listed player(s) (" + kind.plural + ") in this game");
 		if (client.gui != null) {
-			client.gui.getChat().addMessage(new LiteralText(kind.prefix + who + (names.size() == 1 ? " is" : " are") + " in this game"));
+			client.gui.getChat().addMessage(new LiteralText(kind.prefix + String.join(", ", withNotes) + (names.size() == 1 ? " is" : " are") + " in this game"));
 			client.gui.setOverlayMessage((kind == Kind.HACKERS ? "§c" : "§e") + who + (names.size() == 1 ? " is" : " are") + " here", false);
 		}
 		if (ExtrasModule.ALERT_SOUND.get() && client.player != null) {
@@ -183,15 +188,32 @@ public final class AlertWatcher {
 		if (first.equals("list")) {
 			for (Kind k : Kind.values()) {
 				List<String> names = k.listed();
+				List<String> shown = new ArrayList<>();
+				for (String name : names) {
+					String note = AlertList.noteFor(ExtrasModule.ALERT_NOTES.get(), name);
+					shown.add(note == null ? name : name + " §7(" + note + ")§f");
+				}
 				say(k.prefix + "§r§7" + k.plural + " (" + names.size() + ", " + actionName(k) + "): §f"
-					+ (names.isEmpty() ? "none" : String.join(", ", names)));
+					+ (names.isEmpty() ? "none" : String.join(", ", shown)));
 			}
+			return true;
+		}
+		if (first.equals("note")) {
+			if (parts.length < 3 || !AlertList.isName(parts[2])) {
+				say("§7Usage: " + COMMAND + " note <name> <note>, or " + COMMAND + " note <name> to remove it");
+				return true;
+			}
+			String note = rest(parts, 3);
+			ExtrasModule.ALERT_NOTES.set(AlertList.setNote(ExtrasModule.ALERT_NOTES.get(), parts[2], note));
+			saveConfig();
+			say(note.isEmpty() ? "§eNote about " + parts[2] + " removed." : "§aNote about " + parts[2] + ": §f" + note);
 			return true;
 		}
 		Kind kind = Kind.byWord(first);
 		if (kind == null) {
-			say("§7" + COMMAND + " hackers add|remove <name> [more]  |  " + COMMAND + " others add|remove <name>  |  "
-				+ COMMAND + " hackers|others clear  |  " + COMMAND + " list   (only on your PC, nothing is sent)");
+			say("§7" + COMMAND + " hackers|others add <name> [note]  |  " + COMMAND + " hackers|others remove <name> [more]  |  "
+				+ COMMAND + " note <name> [note]  |  " + COMMAND + " hackers|others clear  |  " + COMMAND
+				+ " list   (only on your PC, nothing is sent)");
 			return true;
 		}
 		String action = parts.length > 2 ? parts[2].toLowerCase(Locale.ROOT) : "";
@@ -203,16 +225,37 @@ public final class AlertWatcher {
 			return true;
 		}
 		if (!(action.equals("add") || action.equals("remove")) || parts.length < 4) {
-			say("§7Usage: " + COMMAND + " " + kind.plural + " add|remove <name> [more names], or " + COMMAND + " "
-				+ kind.plural + " clear");
+			say("§7Usage: " + COMMAND + " " + kind.plural + " add <name> [note], " + COMMAND + " " + kind.plural
+				+ " remove <name> [more names], or " + COMMAND + " " + kind.plural + " clear");
 			return true;
 		}
 		List<String> changed = new ArrayList<>();
-		for (int i = 3; i < parts.length; i++) {
-			String next = action.equals("add") ? AlertList.add(line, parts[i]) : AlertList.remove(line, parts[i]);
+		if (action.equals("add")) {
+			// one name, and the rest of the line is the note: "/alertlist hackers add Steve fly, speed"
+			String next = AlertList.add(line, parts[3]);
+			String note = rest(parts, 4);
 			if (!next.equals(line)) {
-				changed.add(parts[i]);
+				changed.add(parts[3]);
 				line = next;
+			}
+			if (!note.isEmpty() && AlertList.isName(parts[3])) {
+				ExtrasModule.ALERT_NOTES.set(AlertList.setNote(ExtrasModule.ALERT_NOTES.get(), parts[3], note));
+				if (changed.isEmpty()) {
+					changed.add(parts[3] + " (note updated)");
+				}
+			}
+		} else {
+			for (int i = 3; i < parts.length; i++) {
+				String next = AlertList.remove(line, parts[i]);
+				if (!next.equals(line)) {
+					changed.add(parts[i]);
+					line = next;
+					// the note goes too, unless the player is on the other list
+					Kind other = kind == Kind.HACKERS ? Kind.OTHERS : Kind.HACKERS;
+					if (!AlertList.contains(other.listed(), parts[i])) {
+						ExtrasModule.ALERT_NOTES.set(AlertList.setNote(ExtrasModule.ALERT_NOTES.get(), parts[i], ""));
+					}
+				}
 			}
 		}
 		kind.names.set(line);
@@ -227,6 +270,49 @@ public final class AlertWatcher {
 			kind.watch.forget();
 		}
 		return true;
+	}
+
+	/** The words from index {@code from} on, as one text. */
+	private static String rest(String[] parts, int from) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = from; i < parts.length; i++) {
+			sb.append(sb.length() == 0 ? "" : " ").append(parts[i]);
+		}
+		return sb.toString();
+	}
+
+	private static String markedHackers;
+	private static String markedOthers;
+	private static java.util.Set<String> hackerSet = Collections.emptySet();
+	private static java.util.Set<String> otherSet = Collections.emptySet();
+
+	/**
+	 * The mark in front of a player's name in the tab list: "§c[H] " for the hacker list, "§e[!] " for other people,
+	 * or "" (also when the lists or the marks are off). Called for every tab row each frame, so the parsed lists are
+	 * kept until the config text changes.
+	 */
+	public static String tabMark(String name) {
+		if (name == null || !ExtrasModule.ALERT_LIST.get() || !ExtrasModule.ALERT_TAB_MARKS.get()) {
+			return "";
+		}
+		String hackers = ExtrasModule.ALERT_HACKERS.get();
+		String others = ExtrasModule.ALERT_OTHERS.get();
+		if (!java.util.Objects.equals(hackers, markedHackers) || !java.util.Objects.equals(others, markedOthers)) {
+			markedHackers = hackers;
+			markedOthers = others;
+			hackerSet = lowerSet(AlertList.parse(hackers));
+			otherSet = lowerSet(AlertList.parse(others));
+		}
+		String key = name.toLowerCase(Locale.ROOT);
+		return hackerSet.contains(key) ? "§c[H] §r" : otherSet.contains(key) ? "§e[!] §r" : "";
+	}
+
+	private static java.util.Set<String> lowerSet(List<String> names) {
+		java.util.Set<String> set = new java.util.HashSet<>();
+		for (String n : names) {
+			set.add(n.toLowerCase(Locale.ROOT));
+		}
+		return set;
 	}
 
 	private static String actionName(Kind k) {

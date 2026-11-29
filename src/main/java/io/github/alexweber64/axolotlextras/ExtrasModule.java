@@ -330,6 +330,10 @@ public class ExtrasModule extends AbstractModule {
 	public static final StringOption ALERT_OTHERS = new StringOption("axolotlextras.alertOthers", "");
 	public static final StringArrayOption ALERT_OTHERS_ACTION = new StringArrayOption("axolotlextras.alertOthersAction",
 		ALERT_ACTIONS, ALERT_ACTIONS[0]);
+	/** Notes about listed players ("Steve: fly, speed | Alex: teams"), shown with their alerts. */
+	public static final StringOption ALERT_NOTES = new StringOption("axolotlextras.alertNotes", "");
+	/** A mark in front of listed players' names in the tab list: red [H] for hackers, yellow [!] for other people. */
+	public static final BooleanOption ALERT_TAB_MARKS = new BooleanOption("axolotlextras.alertTabMarks", true);
 	public static final BooleanOption ALERT_SOUND = new BooleanOption("axolotlextras.alertSound", true);
 	/** What "Auto Leave" sends. */
 	public static final StringOption ALERT_LEAVE_COMMAND = new StringOption("axolotlextras.alertLeaveCommand", "/lobby");
@@ -435,7 +439,8 @@ public class ExtrasModule extends AbstractModule {
 			() -> client.openScreen(new ExtrasScreen(client.screen))));
 		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, ARCH_BEDWARS, ARCH_FKDR, ARCH_NAME_LOOKUP, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
 			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY,
-			ALERT_LIST, ALERT_HACKERS, ALERT_HACKERS_ACTION, ALERT_OTHERS, ALERT_OTHERS_ACTION, ALERT_SOUND,
+			ALERT_LIST, ALERT_HACKERS, ALERT_HACKERS_ACTION, ALERT_OTHERS, ALERT_OTHERS_ACTION, ALERT_NOTES,
+			ALERT_TAB_MARKS, ALERT_SOUND,
 			ALERT_LEAVE_COMMAND, ALERT_REQUEUE_COMMAND, ALERT_LEAVE_IN_GAME);
 		AxolotlClient.config().addCategory(CATEGORY);
 
