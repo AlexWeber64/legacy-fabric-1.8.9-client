@@ -315,16 +315,26 @@ public class ExtrasModule extends AbstractModule {
 	 */
 	public static final StringOption HYPIXEL_API_KEY = new StringOption("axolotlextras.hypixelApiKey", "");
 
-	/** Alerts you when a player on the alert list is in your game (see {@link AlertWatcher}). On; does nothing while the list is empty. */
+	/** Alerts you when a player on one of the alert lists is in your game (see {@link AlertWatcher}). Does nothing while both lists are empty. */
 	public static final BooleanOption ALERT_LIST = new BooleanOption("axolotlextras.alertList", true);
-	/** The alert list: names separated by commas. Also edited with "/alertlist add NAME" in chat. */
-	public static final StringOption ALERT_PLAYERS = new StringOption("axolotlextras.alertPlayers", "");
+	/** What a list does when one of its players is in your game: tell you, or also leave, or also queue again. */
+	public static final String[] ALERT_ACTIONS = {"axolotlextras.alertAction.alert", "axolotlextras.alertAction.leave",
+		"axolotlextras.alertAction.requeue"};
+	/** The hacker list: names separated by commas. Also edited with "/alertlist hackers add NAME" in chat. */
+	public static final StringOption ALERT_HACKERS = new StringOption("axolotlextras.alertHackers", "");
+	public static final StringArrayOption ALERT_HACKERS_ACTION = new StringArrayOption("axolotlextras.alertHackersAction",
+		ALERT_ACTIONS, ALERT_ACTIONS[0]);
+	/** The list for everyone else you want to know about. Also edited with "/alertlist others add NAME" in chat. */
+	public static final StringOption ALERT_OTHERS = new StringOption("axolotlextras.alertOthers", "");
+	public static final StringArrayOption ALERT_OTHERS_ACTION = new StringArrayOption("axolotlextras.alertOthersAction",
+		ALERT_ACTIONS, ALERT_ACTIONS[0]);
 	public static final BooleanOption ALERT_SOUND = new BooleanOption("axolotlextras.alertSound", true);
-	/** Leaves the game with {@link #ALERT_LEAVE_COMMAND} when a listed player is in it. Off by default. */
-	public static final BooleanOption ALERT_AUTO_LEAVE = new BooleanOption("axolotlextras.alertAutoLeave", false);
-	/** The command Auto Leave sends: "/lobby" leaves; a "/play" command (Hypixel) queues the next game. */
+	/** What "Auto Leave" sends. */
 	public static final StringOption ALERT_LEAVE_COMMAND = new StringOption("axolotlextras.alertLeaveCommand", "/lobby");
-	/** Auto Leave also once the game has started (leaving then usually counts as a loss and leaves your team short). */
+	/** What "Auto Requeue" sends: on Hypixel a /play command for the mode you play. */
+	public static final StringOption ALERT_REQUEUE_COMMAND = new StringOption("axolotlextras.alertRequeueCommand",
+		"/play bedwars_eight_two");
+	/** Leave or requeue also once the game has started (that usually counts as a loss and leaves your team short). */
 	public static final BooleanOption ALERT_LEAVE_IN_GAME = new BooleanOption("axolotlextras.alertLeaveInGame", false);
 
 	public static final BooleanOption RELIABLE_STATS = new BooleanOption("axolotlextras.reliableStats", true);
@@ -411,7 +421,8 @@ public class ExtrasModule extends AbstractModule {
 			() -> client.openScreen(new ExtrasScreen(client.screen))));
 		CATEGORY.add(MODERN_MENUS, HUD_CORNERS, PRIVACY_LOCK, NORMAL_MESSAGES, CHAT_STATS, CHAT_STAT, IGNORE_SERVER_BLOCKS, TOGGLE_WITHOUT_HUD, KDR_LEVEL_HEAD, KDR_TAB, NO_FOG, KEEP_INVENTORY_CENTERED, TRANSPARENT_UI, QUICKPLAY,
 			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY,
-			ALERT_LIST, ALERT_PLAYERS, ALERT_SOUND, ALERT_AUTO_LEAVE, ALERT_LEAVE_COMMAND, ALERT_LEAVE_IN_GAME);
+			ALERT_LIST, ALERT_HACKERS, ALERT_HACKERS_ACTION, ALERT_OTHERS, ALERT_OTHERS_ACTION, ALERT_SOUND,
+			ALERT_LEAVE_COMMAND, ALERT_REQUEUE_COMMAND, ALERT_LEAVE_IN_GAME);
 		AxolotlClient.config().addCategory(CATEGORY);
 
 		HACKS.add(new GenericOption("axolotlextras.openHacks", "axolotlextras.openMenuLabel",
