@@ -1,5 +1,5 @@
 {
-  "comment": "OneClient 1.8.9 (Ornithe) bundles hud, performance, qol and utility as downloaded on 2026-11-18, plus AxolotlClient 3.2.2. soundfix is installed disabled because AxolotlClient patches a different version. Resource packs: NewDefault, and Telly 100K and Telly 60K from Modrinth (added 2026-11-29).",
+  "comment": "OneClient 1.8.9 (Ornithe) bundles hud, performance, qol and utility as downloaded on 2026-11-18, plus AxolotlClient 3.2.2. soundfix is installed disabled because AxolotlClient patches a different version. Resource packs: NewDefault, and Telly 100K and Telly 60K from Modrinth, and the AciDicBliTzz short sword pack from its Mediafire page (\"page\": the direct link is read from it, and the file is still checked by sha1).",
   "files": [
     {
       "path": "mods/argentum-1.0.3-beta.13.jar",
@@ -487,6 +487,12 @@
       "url": "https://cdn.modrinth.com/data/o7XtQiaP/versions/ntbOk5ky/Telly60k.zip",
       "sha1": "e3bca0e7b3f175a2479eb3fcf9a3bac85d5fd45b",
       "size": 15422988
+    },
+    {
+      "path": "resourcepacks/1.8 AciDicBliTzz Short Sword Pack By TBNRnorton.zip",
+      "page": "https://www.mediafire.com/download/ia8x51jabwy6bka/1.8+AciDicBliTzz+Short+Sword+Pack+By+TBNRnorton.zip",
+      "sha1": "1bf01741321a3c3018d6901b34bb91f6a2394f51",
+      "size": 38520649
     }
   ]
 }
