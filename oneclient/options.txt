@@ -16,6 +16,7 @@ ao:0
 renderClouds:false
 resourcePacks:["- §5Tel§dly §6100§fK §cPack§r (§0Black §rSandstone)§0.zip","1.8 AciDicBliTzz Short Sword Pack By TBNRnorton.zip"]
 incompatibleResourcePacks:[]
+lastServer:
 lang:en_US
 chatVisibility:0
 chatColors:true

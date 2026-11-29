@@ -14,14 +14,21 @@ Usage:
   python3 setup.py                         find Prism and Java 25 by itself
   python3 setup.py --prism DIR --java PATH name them (DIR holds "instances" and "java")
   python3 setup.py --update                refresh the mods and the add-on jar of an existing instance
+  python3 setup.py --config                put these settings over an existing instance's (HUDs, key binds,
+                                           mod and Extras settings); the replaced files are saved first, and the
+                                           instance keeps its own API keys and last server
+
+To bring newer settings from your main PC into this folder, see export_config.py.
 """
 import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +114,112 @@ def install_files(game_dir):
         print("copied", "mods/" + name)
 
 
+# A JSON key whose value is a secret: blanked by export_config.py, kept from the instance by --config.
+SECRET_KEY = re.compile(r"api.?key|(access|auth|refresh|session|_)?token$|password", re.I)
+# Values tied to where you play: blanked by export_config.py, kept from the instance by --config.
+PERSONAL_JSON = {"config/redaction.json": ("lastServerIP",)}
+PERSONAL_OPTIONS = ("lastServer",)
+
+
+def kept_values(obj, personal, out):
+    """The secret and personal values an instance already has, by key."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if isinstance(v, (dict, list)):
+                kept_values(v, personal, out)
+            elif isinstance(v, str) and v and (SECRET_KEY.search(k) or k in personal):
+                out.setdefault(k, v)
+    elif isinstance(obj, list):
+        for v in obj:
+            kept_values(v, personal, out)
+    return out
+
+
+def with_local_values(rel, new, old):
+    """The new file, with the API keys and last server the instance had put back in place of the blanks."""
+    if rel == "options.txt":
+        mine = {}
+        for line in old.decode("utf-8", "replace").splitlines():
+            key, _, value = line.partition(":")
+            if key in PERSONAL_OPTIONS and value.strip():
+                mine[key] = value
+        out = []
+        for line in new.decode("utf-8").splitlines(True):
+            key, _, value = line.partition(":")
+            if key in mine and not value.strip():
+                line = key + ":" + mine[key] + ("\r\n" if line.endswith("\r\n") else "\n")
+            out.append(line)
+        return "".join(out).encode("utf-8")
+    if not rel.endswith(".json"):
+        return new
+    try:
+        mine = kept_values(json.loads(old.decode("utf-8")), PERSONAL_JSON.get(rel, ()), {})
+        text = new.decode("utf-8")
+    except ValueError:
+        return new
+    for key, value in mine.items():
+        pattern = re.compile("(" + re.escape(json.dumps(key)) + r'\s*:\s*)""')
+        text = pattern.sub(lambda m: m.group(1) + json.dumps(value, ensure_ascii=False), text)
+    return text.encode("utf-8")
+
+
+def game_running(game_dir):
+    """Whether a game is running from this folder (Linux only; elsewhere this cannot tell)."""
+    if not os.path.isdir("/proc"):
+        return False
+    needle = os.path.realpath(game_dir).encode()
+    for pid in os.listdir("/proc"):
+        try:
+            with open(os.path.join("/proc", pid, "cmdline"), "rb") as f:
+                if needle in f.read():
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def setting_files():
+    """The settings files in this folder, as paths relative to it."""
+    out = []
+    for top in ("config", "oneconfig"):
+        for root, dirs, files in os.walk(os.path.join(HERE, top)):
+            dirs.sort()
+            out += [os.path.relpath(os.path.join(root, f), HERE).replace(os.sep, "/") for f in sorted(files)]
+    return out + ["options.txt", "overflowanimations_utility.json"]
+
+
+def apply_settings(game_dir):
+    """Put this folder's settings over an existing instance's, after saving the files it replaces."""
+    backup = os.path.join(game_dir, "settings-backup", time.strftime("%Y%m%d-%H%M%S"))
+    n = 1
+    while os.path.exists(backup):
+        n += 1
+        backup = os.path.join(game_dir, "settings-backup", time.strftime("%Y%m%d-%H%M%S") + "-" + str(n))
+    changed = 0
+    for rel in setting_files():
+        src = os.path.join(HERE, *rel.split("/"))
+        dst = os.path.join(game_dir, *rel.split("/"))
+        with open(src, "rb") as f:
+            new = f.read()
+        if os.path.exists(dst):
+            with open(dst, "rb") as f:
+                old = f.read()
+            new = with_local_values(rel, new, old)
+            if new == old:
+                continue
+            os.makedirs(os.path.dirname(os.path.join(backup, *rel.split("/"))), exist_ok=True)
+            shutil.copyfile(dst, os.path.join(backup, *rel.split("/")))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst + ".part", "wb") as f:
+            f.write(new)
+        os.replace(dst + ".part", dst)
+        print("set", rel)
+        changed += 1
+    print("%d settings files changed" % changed)
+    if os.path.isdir(backup):
+        print("the files they replaced are in", backup)
+
+
 def copy_settings(game_dir):
     """Copy the settings, never over a file that is already there."""
     for top in ("config", "oneconfig"):
@@ -129,11 +242,20 @@ def main():
     ap.add_argument("--java", help="path to a Java 25 executable")
     ap.add_argument("--name", default="1.8.9-oneclient", help="instance folder name")
     ap.add_argument("--update", action="store_true", help="only refresh mods and the add-on jar of an existing instance")
+    ap.add_argument("--config", action="store_true",
+                    help="put this folder's settings over an existing instance's (backed up first)")
     a = ap.parse_args()
 
     prism = find_prism(a.prism)
     inst = os.path.join(prism, "instances", a.name)
     game = os.path.join(inst, "minecraft")
+    if a.config:
+        if not os.path.isdir(game):
+            sys.exit(inst + " does not exist yet; run without --config first")
+        if game_running(game):
+            sys.exit("the game is running from this instance; close it first (it saves its settings on exit, over these)")
+        apply_settings(game)
+        return
     if a.update:
         if not os.path.isdir(game):
             sys.exit(inst + " does not exist yet; run without --update")
