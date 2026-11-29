@@ -1,5 +1,5 @@
 {
-  "comment": "OneClient 1.8.9 (Ornithe) bundles hud, performance, qol and utility as downloaded on 2026-11-18, plus AxolotlClient 3.2.2. soundfix is installed disabled because AxolotlClient patches a different version.",
+  "comment": "OneClient 1.8.9 (Ornithe) bundles hud, performance, qol and utility as downloaded on 2026-11-18, plus AxolotlClient 3.2.2. soundfix is installed disabled because AxolotlClient patches a different version. Resource packs: NewDefault, and Telly 100K and Telly 60K from Modrinth (added 2026-11-29).",
   "files": [
     {
       "path": "mods/argentum-1.0.3-beta.13.jar",
@@ -475,6 +475,18 @@
       "url": "https://cdn.modrinth.com/data/p2rxzX0q/versions/GURKlmNL/AxolotlClient-3.2.2%2B1.8.9.jar",
       "sha1": "335a450929daa6b151a44cf39170da3619ea057e",
       "size": 12087609
+    },
+    {
+      "path": "resourcepacks/- §5Tel§dly §6100§fK §cPack§r (§0Black §rSandstone)§0.zip",
+      "url": "https://cdn.modrinth.com/data/ERWn37Ii/versions/HPFCv9j0/-%20%C2%A75Tel%C2%A7dly%20%C2%A76100%C2%A7fK%20%C2%A7cPack%C2%A7r%20%28%C2%A70Black%20%C2%A7rSandstone%29%C2%A70.zip",
+      "sha1": "d054e8edddf9e8aa4031068079d1aa921e21ac42",
+      "size": 41100875
+    },
+    {
+      "path": "resourcepacks/Telly60k.zip",
+      "url": "https://cdn.modrinth.com/data/o7XtQiaP/versions/ntbOk5ky/Telly60k.zip",
+      "sha1": "e3bca0e7b3f175a2479eb3fcf9a3bac85d5fd45b",
+      "size": 15422988
     }
   ]
 }
