@@ -272,7 +272,7 @@ final class Projectiles {
 	}
 
 	/** Block hits as {x, y, z, blockX, blockY, blockZ}. Passes through water and plants, like the projectiles do. */
-	private static Trajectory.Collider blockCollider(ClientWorld world) {
+	static Trajectory.Collider blockCollider(ClientWorld world) {
 		return (x1, y1, z1, x2, y2, z2) -> {
 			HitResult r = world.rayTrace(new Vec3d(x1, y1, z1), new Vec3d(x2, y2, z2), false, true, false);
 			if (r == null || r.type != HitResult.Type.BLOCK) {

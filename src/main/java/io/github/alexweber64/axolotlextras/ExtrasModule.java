@@ -269,9 +269,19 @@ public class ExtrasModule extends AbstractModule {
 	 * The main switch of every hack: what the emergency toggle turns off and back on, and what gets a toggle key. Their
 	 * fine-tuning switches (style, sounds, sizes) are left out: they do nothing while the hack is off.
 	 */
+	/** The bow warning (see BowWarning): a mark over enemies holding a bow, and chat lines while one is aimed near or at you. */
+	public static final BooleanOption BOW_WARNING = new BooleanOption("axolotlextras.bowWarning", false);
+	public static final BooleanOption BOW_HOLD_MARK = new BooleanOption("axolotlextras.bowHoldMark", true);
+	public static final BooleanOption BOW_AIM_CHAT = new BooleanOption("axolotlextras.bowAimChat", true);
+	/** How close (in blocks) a fully drawn bow's arrow path has to pass you to count as aimed near you. */
+	public static final IntegerOption BOW_AIM_RANGE = new IntegerOption("axolotlextras.bowAimRange", 4, 1, 16);
+	public static final BooleanOption BOW_DIRECT_CHAT = new BooleanOption("axolotlextras.bowDirectChat", true);
+	public static final BooleanOption BOW_SOUND = new BooleanOption("axolotlextras.bowSound", true);
+	public static final BooleanOption BOW_TEAMMATES = new BooleanOption("axolotlextras.bowTeammates", false);
+
 	public static final BooleanOption[] HACK_MAIN_SWITCHES = {PLAYER_ESP, ESP_TRACERS, NAMETAGS, ENEMY_ARMOR, GENERATOR_COUNTS,
 		BED_DEFENSE, OBSIDIAN_ALERT, RUSH_ALERT, FIREBALL_WARNING, PEARL_LANDING, TRAJECTORIES, NO_BLINDNESS, RADAR, INVIS_ALERT,
-		HIDDEN_TRAIL};
+		HIDDEN_TRAIL, BOW_WARNING};
 
 	/** Label sizes are sliders in percent, from {@link #LABEL_SIZE_MIN} to {@link #LABEL_SIZE_MAX}. */
 	public static final int LABEL_SIZE_MIN = LabelSizeMigration.MIN, LABEL_SIZE_MAX = LabelSizeMigration.MAX;
@@ -452,6 +462,7 @@ public class ExtrasModule extends AbstractModule {
 			INVIS_NEED_POTION, INVIS_WAYPOINTS, INVIS_SOUND, HIDDEN_TRAIL, TRAIL_TIME, TRAIL_STYLE,
 			TRAIL_LABELS, TRAIL_CHAT, RUSH_ALERT, RUSH_DISTANCE, RUSH_SOUND, RUSH_TEAMMATES,
 			FIREBALL_WARNING, FIREBALL_BLOCKS, FIREBALL_SOUND, PEARL_LANDING, TRAJECTORIES, TRAJECTORY_BOW, TRAJECTORY_THROWN,
+			BOW_WARNING, BOW_HOLD_MARK, BOW_AIM_CHAT, BOW_AIM_RANGE, BOW_DIRECT_CHAT, BOW_SOUND, BOW_TEAMMATES,
 			SIZE_GENERATORS, SIZE_BEDS, SIZE_WAYPOINTS, SIZE_NAMETAGS, SIZE_ARMOR, SIZE_PROJECTILES, NO_BLINDNESS, RADAR, RADAR_CENTER,
 			RADAR_BED_FALLBACK, 			RADAR_RANGE, RADAR_SHAPE, RADAR_SIZE, RADAR_ICON_SIZE, RADAR_OPACITY, RADAR_ROTATE,
 			RADAR_SELF, RADAR_TEAMMATES, RADAR_INVISIBLE, RADAR_EDGE, RADAR_BORDER, RADAR_NAMES, RADAR_HEIGHT, RADAR_GRID,

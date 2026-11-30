@@ -22,6 +22,9 @@ public class HacksScreen extends ExtrasScreen {
 		section("axolotlextras.section.projectiles", ExtrasModule.FIREBALL_WARNING, ExtrasModule.FIREBALL_BLOCKS,
 			ExtrasModule.FIREBALL_SOUND, ExtrasModule.PEARL_LANDING, ExtrasModule.TRAJECTORIES, ExtrasModule.TRAJECTORY_BOW,
 			ExtrasModule.TRAJECTORY_THROWN);
+		section("axolotlextras.section.bowWarning", ExtrasModule.BOW_WARNING, ExtrasModule.BOW_HOLD_MARK,
+			ExtrasModule.BOW_AIM_CHAT, ExtrasModule.BOW_AIM_RANGE, ExtrasModule.BOW_DIRECT_CHAT, ExtrasModule.BOW_SOUND,
+			ExtrasModule.BOW_TEAMMATES);
 		section("axolotlextras.section.labelSizes", ExtrasModule.SIZE_GENERATORS, ExtrasModule.SIZE_BEDS,
 			ExtrasModule.SIZE_WAYPOINTS, ExtrasModule.SIZE_NAMETAGS, ExtrasModule.SIZE_ARMOR, ExtrasModule.SIZE_PROJECTILES);
 		section("axolotlextras.section.radar", ExtrasModule.RADAR, ExtrasModule.RADAR_CENTER, ExtrasModule.RADAR_BED_FALLBACK, ExtrasModule.RADAR_RANGE, ExtrasModule.RADAR_SHAPE,

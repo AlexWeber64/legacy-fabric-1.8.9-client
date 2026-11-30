@@ -118,6 +118,7 @@ public final class HackRenderer {
 	private static final ItemStack[] RESOURCE_ICONS = new ItemStack[ResourceMath.COUNT];
 	private static List<HudLabel> generatorLabels = Collections.emptyList();
 	private static List<HudLabel> waypointLabels = Collections.emptyList();
+	private static final BowWarning BOW = new BowWarning();
 	private static int ticks;
 	/** Where your own bed was last seen in this game ({headX, y, headZ}), or null. */
 	private static int[] ownBedSpot;
@@ -149,6 +150,7 @@ public final class HackRenderer {
 		LEFT_OUT_LOGGED.clear();
 		generatorLabels = Collections.emptyList();
 		waypointLabels = Collections.emptyList();
+		BOW.reset();
 		captured = false;
 	}
 
@@ -189,6 +191,19 @@ public final class HackRenderer {
 		t = WATCH.start();
 		PROJECTILES.tick(client, world);
 		WATCH.end("fireball and pearl paths", t);
+		if (ExtrasModule.BOW_WARNING.get()) {
+			t = WATCH.start();
+			List<PlayerEntity> watched = new ArrayList<>();
+			for (PlayerEntity player : realPlayers(client)) {
+				if (ExtrasModule.BOW_TEAMMATES.get() || !isTeammate(client, player)) {
+					watched.add(player);
+				}
+			}
+			BOW.tick(client, world, watched, bowMarkRaise());
+			WATCH.end("bow warning", t);
+		} else if (!BOW.labels().isEmpty()) {
+			BOW.reset();
+		}
 		t = WATCH.start();
 		generatorLabels = ExtrasModule.GENERATOR_COUNTS.get() ? findGenerators(world) : Collections.<HudLabel>emptyList();
 		WATCH.end("generator counts", t);
@@ -868,6 +883,13 @@ public final class HackRenderer {
 
 	// ------------------------------------------------------------------------------------------------------- HUD pass
 
+	/** How high the bow mark sits over a head: above the name tag, and above the armor label when that is on. */
+	private static float bowMarkRaise() {
+		float tags = ExtrasModule.NAMETAGS.get() ? 6 * size(ExtrasModule.SIZE_NAMETAGS) + 2 : 4;
+		float armor = size(ExtrasModule.SIZE_ARMOR);
+		return ExtrasModule.ENEMY_ARMOR.get() ? tags + 10 * armor + 2 + 20 * armor : tags + 10 * armor;
+	}
+
 	/** Enemy armor over each enemy's head: their best armor piece with its Protection level, and what they hold. */
 	private static List<HudLabel> armorLabels(Minecraft client) {
 		List<HudLabel> labels = new ArrayList<>();
@@ -1005,6 +1027,9 @@ public final class HackRenderer {
 		}
 		if (ExtrasModule.ENEMY_ARMOR.get()) {
 			add(labels, armorLabels(client), ExtrasModule.SIZE_ARMOR);
+		}
+		if (ExtrasModule.BOW_WARNING.get()) {
+			add(labels, BOW.labels(), ExtrasModule.SIZE_ARMOR);
 		}
 		if (labels.isEmpty()) {
 			WATCH.end("labels (drawing)", t);
