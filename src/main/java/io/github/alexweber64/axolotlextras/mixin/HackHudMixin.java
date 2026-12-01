@@ -1,6 +1,7 @@
 package io.github.alexweber64.axolotlextras.mixin;
 
 import io.github.alexweber64.axolotlextras.hacks.HackRenderer;
+import io.github.alexweber64.axolotlextras.lyrics.Lyrics;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GameGui;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,5 +23,6 @@ public class HackHudMixin {
 		// flat 2D view here does the same job (the method sets it up again right after, which is harmless).
 		Minecraft.getInstance().gameRenderer.setupGuiState();
 		HackRenderer.renderOverlay();
+		Lyrics.renderHud();
 	}
 }

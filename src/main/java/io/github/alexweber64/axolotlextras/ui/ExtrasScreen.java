@@ -69,6 +69,8 @@ public class ExtrasScreen extends Screen {
 			ExtrasModule.ARCH_BEDWARS, ExtrasModule.ARCH_FKDR, ExtrasModule.ARCH_NAME_LOOKUP);
 		section("axolotlextras.section.alertLists", ExtrasModule.ALERT_LIST, ExtrasModule.ALERT_HACKERS_ACTION,
 			ExtrasModule.ALERT_OTHERS_ACTION, ExtrasModule.ALERT_TAB_MARKS, ExtrasModule.ALERT_SOUND, ExtrasModule.ALERT_LEAVE_IN_GAME);
+		section("axolotlextras.section.lyrics", ExtrasModule.LYRICS, ExtrasModule.LYRICS_MODE, ExtrasModule.LYRICS_DISTANCE,
+			ExtrasModule.LYRICS_SIZE, ExtrasModule.LYRICS_COLOR, ExtrasModule.LYRICS_TIMING, ExtrasModule.LYRICS_NOW_PLAYING);
 		section("axolotlextras.section.controls", ExtrasModule.TOGGLE_WITHOUT_HUD, ExtrasModule.QUICKPLAY,
 			ExtrasModule.QUICKPLAY_HYPIXEL_ONLY);
 		section("axolotlextras.section.look", ExtrasModule.MODERN_MENUS, ExtrasModule.HUD_CORNERS, ExtrasModule.NO_FOG,
