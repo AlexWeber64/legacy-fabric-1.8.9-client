@@ -70,4 +70,16 @@ class LyricsTest {
 		assertEquals("Song", LyricsText.cleanTitle("Song [Official Video]"));
 		assertEquals("Love - Me", LyricsText.cleanTitle("Love - Me"));
 	}
+
+	@Test
+	void guessesYouTubeTitles() {
+		List<String[]> g = LyricsText.guesses("The Weeknd - Blinding Lights (Official Video)", "TheWeekndVEVO");
+		assertEquals("The Weeknd - Blinding Lights (Official Video)", g.get(0)[0]);
+		assertEquals("The Weeknd - Blinding Lights", g.get(1)[0]);
+		assertEquals("TheWeeknd", g.get(1)[1]);
+		assertEquals("Blinding Lights", g.get(2)[0]);
+		assertEquals("The Weeknd", g.get(2)[1]);
+		assertEquals("Mitski", LyricsText.cleanArtist("Mitski - Topic"));
+		assertEquals(1, LyricsText.guesses("Song", "Artist").size());
+	}
 }

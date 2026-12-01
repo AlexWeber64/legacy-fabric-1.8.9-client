@@ -17,7 +17,9 @@ import com.google.gson.JsonParser;
 /**
  * Looks up lyrics on LRCLIB (lrclib.net), a free lyrics database with no key or account. Only the song's title, artist,
  * album and length are sent. The order of tries is the one the Auto Lyrics app uses: the exact song first, then a
- * search (only results within 10 seconds of the song's length), then the exact song without the album.
+ * search (only results within 10 seconds of the song's length), then the exact song without the album. For videos
+ * (YouTube in a browser: the title is "Artist - Song (Official Video)" and the artist is the channel), the searches
+ * also try the title split at the dash and a free text search.
  */
 final class LrcLib {
 
@@ -51,14 +53,22 @@ final class LrcLib {
 				return exact;
 			}
 		}
-		List<JsonObject> found = search(title, artist);
-		String cleaned = LyricsText.cleanTitle(title);
-		if (found.isEmpty() && !cleaned.equals(title)) {
-			// "Song - Remastered 2011", "Song (feat. X)": try the bare title
-			found = search(cleaned, artist);
+		List<JsonObject> found = new ArrayList<>();
+		for (String[] guess : LyricsText.guesses(title, artist)) {
+			List<JsonObject> results = search(guess[0], guess[1]);
+			for (JsonObject o : results) {
+				if (text(o, "syncedLyrics") != null && closeLength(o, seconds)) {
+					return result(o);
+				}
+			}
+			found.addAll(results);
 		}
-		for (JsonObject o : found) {
-			if (text(o, "syncedLyrics") != null && closeLength(o, seconds)) {
+		// last try: the whole (cleaned) title as free text, the way a video names the song
+		String words = LyricsText.cleanTitle(title);
+		List<JsonObject> free = fetchList(BASE + "/search?q=" + enc(words));
+		for (JsonObject o : free) {
+			// music videos often have a longer intro or ending, so a little more room here
+			if (text(o, "syncedLyrics") != null && closeLength(o, seconds, 20)) {
 				return result(o);
 			}
 		}
@@ -86,8 +96,12 @@ final class LrcLib {
 	}
 
 	private static boolean closeLength(JsonObject o, int seconds) {
+		return closeLength(o, seconds, 10);
+	}
+
+	private static boolean closeLength(JsonObject o, int seconds, int room) {
 		JsonElement d = o.get("duration");
-		return seconds <= 0 || d == null || d.isJsonNull() || Math.abs(d.getAsDouble() - seconds) <= 10;
+		return seconds <= 0 || d == null || d.isJsonNull() || Math.abs(d.getAsDouble() - seconds) <= room;
 	}
 
 	private static Result get(String title, String artist, String album, int seconds) {
@@ -104,8 +118,12 @@ final class LrcLib {
 	}
 
 	private static List<JsonObject> search(String title, String artist) {
+		return fetchList(BASE + "/search?track_name=" + enc(title) + (artist.isEmpty() ? "" : "&artist_name=" + enc(artist)));
+	}
+
+	private static List<JsonObject> fetchList(String url) {
 		List<JsonObject> out = new ArrayList<>();
-		String body = fetch(BASE + "/search?track_name=" + enc(title) + (artist.isEmpty() ? "" : "&artist_name=" + enc(artist)));
+		String body = fetch(url);
 		if (body == null) {
 			return out;
 		}
