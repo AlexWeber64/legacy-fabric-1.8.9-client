@@ -86,6 +86,22 @@ export also leaves out account files, name history, caches, logs and OneConfig's
 written, it searches the exported files for the blanked values and for the names and UUIDs of the accounts in Prism,
 and stops if it finds one.
 
+## Lyrics
+
+The Lyrics option (Extras menu, "Lyrics") shows the words of the song your computer plays, in the world or on the
+HUD. It reads the system's media controls, so Spotify, YouTube in a browser and most other players work, and gets
+synced lyrics from LRCLIB (only the title, artist, album and length are sent).
+
+- **Windows**: nothing to set up. It uses Windows PowerShell 5, which is part of Windows.
+- **Linux with Prism from Flathub**: the sandbox hides music players from the game. Close the game and run this
+  once:
+
+  ```
+  flatpak override --user --talk-name=org.mpris.MediaPlayer2.* org.prismlauncher.PrismLauncher
+  ```
+
+  Prism installed another way needs nothing.
+
 ## What is in this folder
 
 | Path | What it is |

@@ -10,6 +10,7 @@ import io.github.alexweber64.axolotlextras.bedwars.StatAnnouncer;
 import io.github.alexweber64.axolotlextras.hacks.HackPanic;
 import io.github.alexweber64.axolotlextras.hacks.HackRenderer;
 import io.github.alexweber64.axolotlextras.hacks.RadarHud;
+import io.github.alexweber64.axolotlextras.lyrics.Lyrics;
 import io.github.alexweber64.axolotlextras.perf.BenchDriver;
 import io.github.alexweber64.axolotlextras.perf.FrameBench;
 import io.github.alexweber64.axolotlextras.ui.ExtrasScreen;
@@ -351,6 +352,24 @@ public class ExtrasModule extends AbstractModule {
 	/** Leave or requeue also once the game has started (that usually counts as a loss and leaves your team short). */
 	public static final BooleanOption ALERT_LEAVE_IN_GAME = new BooleanOption("axolotlextras.alertLeaveInGame", false);
 
+	/** Lyrics of the song your computer plays, line by line as it is sung (see {@link Lyrics}). */
+	public static final BooleanOption LYRICS = new BooleanOption("axolotlextras.lyrics", false);
+	/** In the world (each line appears in front of you and stays there) or on the HUD. */
+	public static final StringArrayOption LYRICS_MODE = new StringArrayOption("axolotlextras.lyricsMode",
+		new String[] {"axolotlextras.lyricsMode.world", "axolotlextras.lyricsMode.hud"}, "axolotlextras.lyricsMode.world");
+	/** How far in front of you a line appears, in blocks (closer when a block is in the way). */
+	public static final IntegerOption LYRICS_DISTANCE = new IntegerOption("axolotlextras.lyricsDistance", 6, 2, 16);
+	/** Text size, in percent. */
+	public static final IntegerOption LYRICS_SIZE = new IntegerOption("axolotlextras.lyricsSize", 100, 40, 300);
+	public static final StringArrayOption LYRICS_COLOR = new StringArrayOption("axolotlextras.lyricsColor",
+		new String[] {"axolotlextras.lyricsColor.white", "axolotlextras.lyricsColor.pink", "axolotlextras.lyricsColor.aqua",
+			"axolotlextras.lyricsColor.gold", "axolotlextras.lyricsColor.green", "axolotlextras.lyricsColor.rainbow"},
+		"axolotlextras.lyricsColor.white");
+	/** Moves the lyrics in time, in tenths of a second: more shows them sooner. */
+	public static final IntegerOption LYRICS_TIMING = new IntegerOption("axolotlextras.lyricsTiming", 0, -50, 50);
+	/** The song's name above the hotbar when it starts, and a chat line when it has no lyrics. */
+	public static final BooleanOption LYRICS_NOW_PLAYING = new BooleanOption("axolotlextras.lyricsNowPlaying", true);
+
 	public static final BooleanOption RELIABLE_STATS = new BooleanOption("axolotlextras.reliableStats", true);
 
 	/** Removes the fog on land and under water. */
@@ -437,7 +456,8 @@ public class ExtrasModule extends AbstractModule {
 			QUICKPLAY_HYPIXEL_ONLY, OLD_BLOCK_HITTING, OLD_FIRST_PERSON, OLD_SNEAK, OLD_THIRD_PERSON, RELIABLE_STATS, HYPIXEL_API_KEY,
 			ALERT_LIST, ALERT_HACKERS, ALERT_HACKERS_ACTION, ALERT_OTHERS, ALERT_OTHERS_ACTION, ALERT_NOTES,
 			ALERT_TAB_MARKS, ALERT_SOUND,
-			ALERT_LEAVE_COMMAND, ALERT_REQUEUE_COMMAND, ALERT_LEAVE_IN_GAME);
+			ALERT_LEAVE_COMMAND, ALERT_REQUEUE_COMMAND, ALERT_LEAVE_IN_GAME,
+			LYRICS, LYRICS_MODE, LYRICS_DISTANCE, LYRICS_SIZE, LYRICS_COLOR, LYRICS_TIMING, LYRICS_NOW_PLAYING);
 		AxolotlClient.config().addCategory(CATEGORY);
 
 		HACKS.add(new GenericOption("axolotlextras.openHacks", "axolotlextras.openMenuLabel",
@@ -638,6 +658,7 @@ public class ExtrasModule extends AbstractModule {
 		FrameBench.onTick(client);
 		HackRenderer.tick(client);
 		AlertWatcher.tick(client);
+		Lyrics.tick(client);
 		if (hacksOffKey != null && hacksOffKey.consumeClick() && client.screen == null) {
 			int count = hackPanic.allOff(hackSwitches());
 			saveConfig();
