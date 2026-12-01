@@ -368,7 +368,7 @@ public class ExtrasModule extends AbstractModule {
 			"axolotlextras.lyricsColor.gold", "axolotlextras.lyricsColor.green", "axolotlextras.lyricsColor.rainbow"},
 		"axolotlextras.lyricsColor.white");
 	/** Moves the lyrics in time, in tenths of a second: more shows them sooner. */
-	public static final IntegerOption LYRICS_TIMING = new IntegerOption("axolotlextras.lyricsTiming", 0, -50, 50);
+	public static final IntegerOption LYRICS_TIMING = new IntegerOption("axolotlextras.lyricsTiming", 0, -150, 150);
 	/** The song's name above the hotbar when it starts, and a chat line when it has no lyrics. */
 	public static final BooleanOption LYRICS_NOW_PLAYING = new BooleanOption("axolotlextras.lyricsNowPlaying", true);
 
